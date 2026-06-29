@@ -1,0 +1,59 @@
+name: Release SDK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      issues: write
+    steps:
+      - uses: microsoft/setup-kiota@v0.5.0
+
+      - name: Generate token
+        id: generate_token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ steps.generate_token.outputs.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install build python-semantic-release
+
+      - name: Fetch OpenAPI spec
+        run: |
+          curl -L --fail \
+            https://salable.app/openapi.yaml \
+            -o openapi.yaml
+
+      - name: Generate SDK with Kiota
+        run: |
+          kiota generate --openapi ./openapi.yaml -o ./salable/sdk --language python --class-name Salable --clean-output
+
+      - name: Commit for semantic release
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "fix: openapi spec updated"
+
+      - name: Release
+        run: python-semantic-release publish
+        env:
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
