@@ -172,8 +172,12 @@ async def test_disallowed_host_is_not_authenticated(
     provider = client._adapter._authentication_provider  # noqa: SLF001
 
     denied = RequestInformation(Method.GET, "https://evil.example/api", {})
-    with pytest.raises(ValueError):
+    # Kiota 1.18 leaves the request unauthenticated. Earlier releases raise.
+    try:
         await provider.authenticate_request(denied)
+    except ValueError:
+        pass
+    assert denied.headers.get("Authorization") == set()
 
     allowed = RequestInformation(Method.GET, "https://salable.app/api/products", {})
     await provider.authenticate_request(allowed)
