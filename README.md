@@ -26,6 +26,12 @@ Releases before `1.0.0` are `0.x`. Those versions can still change as the OpenAP
 pip install salable-sdk
 ```
 
+Releases from the `beta` branch are prereleases. pip skips those unless you opt in:
+
+```bash
+pip install --pre salable-sdk
+```
+
 ### Initialisation
 
 Create one `Salable` client with your secret API key and reuse it. The default client calls `https://salable.app`, times out after 30 seconds, retries 429, 503, and 504, and sends a `salable-python/<version>` User-Agent.
