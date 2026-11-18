@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_group_detail_schema_data_memberships_list import GetGroupDetailSchemaDataMembershipsList
-    from .get_group_detail_schema_data_owner import GetGroupDetailSchemaDataOwner
-    from .get_group_detail_schema_data_subscription_plans_list import GetGroupDetailSchemaDataSubscriptionPlansList
+    from .get_group_detail_schema_data_memberships import GetGroupDetailSchema_data_memberships
+    from .get_group_detail_schema_data_owner import GetGroupDetailSchema_data_owner
+    from .get_group_detail_schema_data_subscription_plans import GetGroupDetailSchema_data_subscriptionPlans
 
 @dataclass
-class GetGroupDetailSchemaData(AdditionalDataHolder, Parsable):
+class GetGroupDetailSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -19,53 +19,53 @@ class GetGroupDetailSchemaData(AdditionalDataHolder, Parsable):
     # The id property
     id: Optional[str] = None
     # The memberships property
-    memberships: Optional[GetGroupDetailSchemaDataMembershipsList] = None
+    memberships: Optional[GetGroupDetailSchema_data_memberships] = None
     # The name property
     name: Optional[str] = None
     # The organisation property
     organisation: Optional[str] = None
     # The owner property
-    owner: Optional[GetGroupDetailSchemaDataOwner] = None
+    owner: Optional[GetGroupDetailSchema_data_owner] = None
     # The ownerId property
     owner_id: Optional[str] = None
     # The subscriptionPlans property
-    subscription_plans: Optional[GetGroupDetailSchemaDataSubscriptionPlansList] = None
+    subscription_plans: Optional[GetGroupDetailSchema_data_subscriptionPlans] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetGroupDetailSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetGroupDetailSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetGroupDetailSchemaData
+        Returns: GetGroupDetailSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetGroupDetailSchemaData()
+        return GetGroupDetailSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_group_detail_schema_data_memberships_list import GetGroupDetailSchemaDataMembershipsList
-        from .get_group_detail_schema_data_owner import GetGroupDetailSchemaDataOwner
-        from .get_group_detail_schema_data_subscription_plans_list import GetGroupDetailSchemaDataSubscriptionPlansList
+        from .get_group_detail_schema_data_memberships import GetGroupDetailSchema_data_memberships
+        from .get_group_detail_schema_data_owner import GetGroupDetailSchema_data_owner
+        from .get_group_detail_schema_data_subscription_plans import GetGroupDetailSchema_data_subscriptionPlans
 
-        from .get_group_detail_schema_data_memberships_list import GetGroupDetailSchemaDataMembershipsList
-        from .get_group_detail_schema_data_owner import GetGroupDetailSchemaDataOwner
-        from .get_group_detail_schema_data_subscription_plans_list import GetGroupDetailSchemaDataSubscriptionPlansList
+        from .get_group_detail_schema_data_memberships import GetGroupDetailSchema_data_memberships
+        from .get_group_detail_schema_data_owner import GetGroupDetailSchema_data_owner
+        from .get_group_detail_schema_data_subscription_plans import GetGroupDetailSchema_data_subscriptionPlans
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
-            "memberships": lambda n : setattr(self, 'memberships', n.get_object_value(GetGroupDetailSchemaDataMembershipsList)),
+            "memberships": lambda n : setattr(self, 'memberships', n.get_object_value(GetGroupDetailSchema_data_memberships)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetGroupDetailSchemaDataOwner)),
+            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetGroupDetailSchema_data_owner)),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
-            "subscriptionPlans": lambda n : setattr(self, 'subscription_plans', n.get_object_value(GetGroupDetailSchemaDataSubscriptionPlansList)),
+            "subscriptionPlans": lambda n : setattr(self, 'subscription_plans', n.get_object_value(GetGroupDetailSchema_data_subscriptionPlans)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }
         return fields

@@ -29,7 +29,7 @@ class DestinationsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/destinations{?after*,before*,eventId*,limit*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/destinations{?after*,before*,event*,eventId*,limit*}", path_parameters)
     
     def by_id(self,id: str) -> DestinationsItemRequestBuilder:
         """
@@ -59,8 +59,6 @@ class DestinationsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -111,6 +109,8 @@ class DestinationsRequestBuilder(BaseRequestBuilder):
                 return "after"
             if original_name == "before":
                 return "before"
+            if original_name == "event":
+                return "event"
             if original_name == "limit":
                 return "limit"
             return original_name
@@ -120,10 +120,13 @@ class DestinationsRequestBuilder(BaseRequestBuilder):
         before: Optional[str] = None
 
         # Returns only destinations linked to this event ID.
+        event: Optional[str] = None
+
+        # Deprecated: use `event` instead.
         event_id: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
     
     @dataclass

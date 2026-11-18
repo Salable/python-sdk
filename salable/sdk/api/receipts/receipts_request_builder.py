@@ -31,7 +31,7 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscriptionId*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscription*,subscriptionId*}", path_parameters)
     
     def by_id(self,id: str) -> ReceiptsItemRequestBuilder:
         """
@@ -61,8 +61,6 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -134,6 +132,8 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
                 return "search"
             if original_name == "sort":
                 return "sort"
+            if original_name == "subscription":
+                return "subscription"
             return original_name
         
         after: Optional[str] = None
@@ -143,17 +143,23 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
+        # Filter by line item ID. Accepts a comma-separated list of line item IDs.
         line_items: Optional[list[str]] = None
 
+        # Filter by owner ID. Accepts a comma-separated list of owner IDs.
         owner: Optional[list[str]] = None
 
+        # Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
         search: Optional[str] = None
 
         sort: Optional[str] = None
 
         # Returns only receipts linked to this subscription ID.
+        subscription: Optional[str] = None
+
+        # Deprecated: use `subscription` instead.
         subscription_id: Optional[str] = None
 
     

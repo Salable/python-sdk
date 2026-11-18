@@ -5,11 +5,11 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_subscription_detail_schema_data_owner import GetSubscriptionDetailSchemaDataOwner
-    from .subscription_plans import SubscriptionPlans
+    from .get_subscription_detail_schema_data_owner import GetSubscriptionDetailSchema_data_owner
+    from .get_subscription_detail_schema_data_subscription_plans import GetSubscriptionDetailSchema_data_subscriptionPlans
 
 @dataclass
-class GetSubscriptionDetailSchemaData(Parsable):
+class GetSubscriptionDetailSchema_data(Parsable):
     # The cancelAtPeriodEnd property
     cancel_at_period_end: Optional[bool] = None
     # The cancelledAt property
@@ -31,7 +31,7 @@ class GetSubscriptionDetailSchemaData(Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The owner property
-    owner: Optional[GetSubscriptionDetailSchemaDataOwner] = None
+    owner: Optional[GetSubscriptionDetailSchema_data_owner] = None
     # The ownerId property
     owner_id: Optional[str] = None
     # The startDate property
@@ -41,31 +41,31 @@ class GetSubscriptionDetailSchemaData(Parsable):
     # The stripeSubscriptionId property
     stripe_subscription_id: Optional[str] = None
     # The subscriptionPlans property
-    subscription_plans: Optional[SubscriptionPlans] = None
+    subscription_plans: Optional[GetSubscriptionDetailSchema_data_subscriptionPlans] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionDetailSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionDetailSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetSubscriptionDetailSchemaData
+        Returns: GetSubscriptionDetailSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetSubscriptionDetailSchemaData()
+        return GetSubscriptionDetailSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_subscription_detail_schema_data_owner import GetSubscriptionDetailSchemaDataOwner
-        from .subscription_plans import SubscriptionPlans
+        from .get_subscription_detail_schema_data_owner import GetSubscriptionDetailSchema_data_owner
+        from .get_subscription_detail_schema_data_subscription_plans import GetSubscriptionDetailSchema_data_subscriptionPlans
 
-        from .get_subscription_detail_schema_data_owner import GetSubscriptionDetailSchemaDataOwner
-        from .subscription_plans import SubscriptionPlans
+        from .get_subscription_detail_schema_data_owner import GetSubscriptionDetailSchema_data_owner
+        from .get_subscription_detail_schema_data_subscription_plans import GetSubscriptionDetailSchema_data_subscriptionPlans
 
         fields: dict[str, Callable[[Any], None]] = {
             "cancelAtPeriodEnd": lambda n : setattr(self, 'cancel_at_period_end', n.get_bool_value()),
@@ -78,12 +78,12 @@ class GetSubscriptionDetailSchemaData(Parsable):
             "isPerpetual": lambda n : setattr(self, 'is_perpetual', n.get_bool_value()),
             "isSalableOnly": lambda n : setattr(self, 'is_salable_only', n.get_bool_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetSubscriptionDetailSchemaDataOwner)),
+            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetSubscriptionDetailSchema_data_owner)),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
             "startDate": lambda n : setattr(self, 'start_date', n.get_str_value()),
             "status": lambda n : setattr(self, 'status', n.get_str_value()),
             "stripeSubscriptionId": lambda n : setattr(self, 'stripe_subscription_id', n.get_str_value()),
-            "subscriptionPlans": lambda n : setattr(self, 'subscription_plans', n.get_object_value(SubscriptionPlans)),
+            "subscriptionPlans": lambda n : setattr(self, 'subscription_plans', n.get_object_value(GetSubscriptionDetailSchema_data_subscriptionPlans)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }
         return fields

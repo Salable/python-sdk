@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_cart_list_schema_data import GetCartListSchemaData
+    from .get_cart_list_schema_data import GetCartListSchema_data
 
 @dataclass
 class GetCartListSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class GetCartListSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[list[GetCartListSchemaData]] = None
+    data: Optional[list[GetCartListSchema_data]] = None
     # The hasMore property
     has_more: Optional[bool] = None
     # The nextCursor property
@@ -39,12 +39,12 @@ class GetCartListSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_cart_list_schema_data import GetCartListSchemaData
+        from .get_cart_list_schema_data import GetCartListSchema_data
 
-        from .get_cart_list_schema_data import GetCartListSchemaData
+        from .get_cart_list_schema_data import GetCartListSchema_data
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetCartListSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetCartListSchema_data)),
             "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
             "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "previousCursor": lambda n : setattr(self, 'previous_cursor', n.get_str_value()),

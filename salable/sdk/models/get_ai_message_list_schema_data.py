@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_ai_message_list_schema_data_status import GetAiMessageListSchemaData_status
+    from .get_ai_message_list_schema_data_status import GetAiMessageListSchema_data_status
 
 @dataclass
-class GetAiMessageListSchemaData(Parsable):
+class GetAiMessageListSchema_data(Parsable):
     # The content property
     content: Optional[str] = None
     # The conversationId property
@@ -22,27 +22,27 @@ class GetAiMessageListSchemaData(Parsable):
     # The role property
     role: Optional[str] = None
     # The status property
-    status: Optional[GetAiMessageListSchemaData_status] = None
+    status: Optional[GetAiMessageListSchema_data_status] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetAiMessageListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetAiMessageListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetAiMessageListSchemaData
+        Returns: GetAiMessageListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetAiMessageListSchemaData()
+        return GetAiMessageListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_ai_message_list_schema_data_status import GetAiMessageListSchemaData_status
+        from .get_ai_message_list_schema_data_status import GetAiMessageListSchema_data_status
 
-        from .get_ai_message_list_schema_data_status import GetAiMessageListSchemaData_status
+        from .get_ai_message_list_schema_data_status import GetAiMessageListSchema_data_status
 
         fields: dict[str, Callable[[Any], None]] = {
             "content": lambda n : setattr(self, 'content', n.get_str_value()),
@@ -51,7 +51,7 @@ class GetAiMessageListSchemaData(Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "role": lambda n : setattr(self, 'role', n.get_str_value()),
-            "status": lambda n : setattr(self, 'status', n.get_object_value(GetAiMessageListSchemaData_status)),
+            "status": lambda n : setattr(self, 'status', n.get_object_value(GetAiMessageListSchema_data_status)),
         }
         return fields
     

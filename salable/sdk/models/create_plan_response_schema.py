@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_plan_response_schema_data import CreatePlanResponseSchemaData
+    from .create_plan_response_schema_data import CreatePlanResponseSchema_data
 
 @dataclass
 class CreatePlanResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreatePlanResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreatePlanResponseSchemaData] = None
+    data: Optional[CreatePlanResponseSchema_data] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreatePlanResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_plan_response_schema_data import CreatePlanResponseSchemaData
+        from .create_plan_response_schema_data import CreatePlanResponseSchema_data
 
-        from .create_plan_response_schema_data import CreatePlanResponseSchemaData
+        from .create_plan_response_schema_data import CreatePlanResponseSchema_data
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreatePlanResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CreatePlanResponseSchema_data)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

@@ -6,7 +6,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .create_cart_item_request_schema_interval import CreateCartItemRequestSchema_interval
-    from .create_cart_item_request_schema_metadata2 import CreateCartItemRequestSchemaMetadata2
+    from .create_cart_item_request_schema_metadata import CreateCartItemRequestSchema_metadata
 
 @dataclass
 class CreateCartItemRequestSchema(Parsable):
@@ -19,7 +19,7 @@ class CreateCartItemRequestSchema(Parsable):
     # The number of intervals between billing cycles. If the cart already has an interval count set, this value must match it.
     interval_count: Optional[float] = None
     # Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-    metadata: Optional[CreateCartItemRequestSchemaMetadata2] = None
+    metadata: Optional[CreateCartItemRequestSchema_metadata] = None
     # The ID of the plan to add to the cart. Each plan can only appear once per cart.
     plan_id: Optional[str] = None
     
@@ -40,17 +40,17 @@ class CreateCartItemRequestSchema(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .create_cart_item_request_schema_interval import CreateCartItemRequestSchema_interval
-        from .create_cart_item_request_schema_metadata2 import CreateCartItemRequestSchemaMetadata2
+        from .create_cart_item_request_schema_metadata import CreateCartItemRequestSchema_metadata
 
         from .create_cart_item_request_schema_interval import CreateCartItemRequestSchema_interval
-        from .create_cart_item_request_schema_metadata2 import CreateCartItemRequestSchemaMetadata2
+        from .create_cart_item_request_schema_metadata import CreateCartItemRequestSchema_metadata
 
         fields: dict[str, Callable[[Any], None]] = {
             "cartId": lambda n : setattr(self, 'cart_id', n.get_str_value()),
             "grantee": lambda n : setattr(self, 'grantee', n.get_str_value()),
-            "interval": lambda n : setattr(self, 'interval', n.get_enum_value(CreateCartItemRequestSchema_interval)),
+            "interval": lambda n : setattr(self, 'interval', n.get_object_value(CreateCartItemRequestSchema_interval)),
             "intervalCount": lambda n : setattr(self, 'interval_count', n.get_float_value()),
-            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(CreateCartItemRequestSchemaMetadata2)),
+            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(CreateCartItemRequestSchema_metadata)),
             "planId": lambda n : setattr(self, 'plan_id', n.get_str_value()),
         }
         return fields
@@ -65,7 +65,7 @@ class CreateCartItemRequestSchema(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("cartId", self.cart_id)
         writer.write_str_value("grantee", self.grantee)
-        writer.write_enum_value("interval", self.interval)
+        writer.write_object_value("interval", self.interval)
         writer.write_float_value("intervalCount", self.interval_count)
         writer.write_object_value("metadata", self.metadata)
         writer.write_str_value("planId", self.plan_id)

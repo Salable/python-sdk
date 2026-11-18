@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_api_key_list_schema_data_type import GetApiKeyListSchemaData_type
+    from .get_api_key_list_schema_data_type import GetApiKeyListSchema_data_type
 
 @dataclass
-class GetApiKeyListSchemaData(Parsable):
+class GetApiKeyListSchema_data(Parsable):
     # The createdAt property
     created_at: Optional[str] = None
     # The id property
@@ -16,37 +16,37 @@ class GetApiKeyListSchemaData(Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The type property
-    type: Optional[GetApiKeyListSchemaData_type] = None
+    type: Optional[GetApiKeyListSchema_data_type] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     # The value property
     value: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetApiKeyListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetApiKeyListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetApiKeyListSchemaData
+        Returns: GetApiKeyListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetApiKeyListSchemaData()
+        return GetApiKeyListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_api_key_list_schema_data_type import GetApiKeyListSchemaData_type
+        from .get_api_key_list_schema_data_type import GetApiKeyListSchema_data_type
 
-        from .get_api_key_list_schema_data_type import GetApiKeyListSchemaData_type
+        from .get_api_key_list_schema_data_type import GetApiKeyListSchema_data_type
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "type": lambda n : setattr(self, 'type', n.get_object_value(GetApiKeyListSchemaData_type)),
+            "type": lambda n : setattr(self, 'type', n.get_object_value(GetApiKeyListSchema_data_type)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
             "value": lambda n : setattr(self, 'value', n.get_str_value()),
         }

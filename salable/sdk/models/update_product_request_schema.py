@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .update_product_request_schema_settings import UpdateProductRequestSchemaSettings
+    from .update_product_request_schema_settings import UpdateProductRequestSchema_settings
 
 @dataclass
 class UpdateProductRequestSchema(Parsable):
@@ -14,7 +14,7 @@ class UpdateProductRequestSchema(Parsable):
     # The name of the product.
     name: Optional[str] = None
     # Product settings to update.
-    settings: Optional[UpdateProductRequestSchemaSettings] = None
+    settings: Optional[UpdateProductRequestSchema_settings] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> UpdateProductRequestSchema:
@@ -32,14 +32,14 @@ class UpdateProductRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_product_request_schema_settings import UpdateProductRequestSchemaSettings
+        from .update_product_request_schema_settings import UpdateProductRequestSchema_settings
 
-        from .update_product_request_schema_settings import UpdateProductRequestSchemaSettings
+        from .update_product_request_schema_settings import UpdateProductRequestSchema_settings
 
         fields: dict[str, Callable[[Any], None]] = {
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
-            "settings": lambda n : setattr(self, 'settings', n.get_object_value(UpdateProductRequestSchemaSettings)),
+            "settings": lambda n : setattr(self, 'settings', n.get_object_value(UpdateProductRequestSchema_settings)),
         }
         return fields
     

@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class CreateAccountSessionResponseSchemaData(AdditionalDataHolder, Parsable):
+class CreateAccountSessionResponseSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -13,15 +13,15 @@ class CreateAccountSessionResponseSchemaData(AdditionalDataHolder, Parsable):
     client_secret: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> CreateAccountSessionResponseSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> CreateAccountSessionResponseSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: CreateAccountSessionResponseSchemaData
+        Returns: CreateAccountSessionResponseSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return CreateAccountSessionResponseSchemaData()
+        return CreateAccountSessionResponseSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

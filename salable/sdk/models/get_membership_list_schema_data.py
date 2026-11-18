@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .data_group import DataGroup
+    from .get_membership_list_schema_data_group import GetMembershipListSchema_data_group
 
 @dataclass
-class GetMembershipListSchemaData(AdditionalDataHolder, Parsable):
+class GetMembershipListSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -17,7 +17,7 @@ class GetMembershipListSchemaData(AdditionalDataHolder, Parsable):
     # The granteeId property
     grantee_id: Optional[str] = None
     # The group property
-    group: Optional[DataGroup] = None
+    group: Optional[GetMembershipListSchema_data_group] = None
     # The groupId property
     group_id: Optional[str] = None
     # The id property
@@ -28,29 +28,29 @@ class GetMembershipListSchemaData(AdditionalDataHolder, Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetMembershipListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetMembershipListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetMembershipListSchemaData
+        Returns: GetMembershipListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetMembershipListSchemaData()
+        return GetMembershipListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .data_group import DataGroup
+        from .get_membership_list_schema_data_group import GetMembershipListSchema_data_group
 
-        from .data_group import DataGroup
+        from .get_membership_list_schema_data_group import GetMembershipListSchema_data_group
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "granteeId": lambda n : setattr(self, 'grantee_id', n.get_str_value()),
-            "group": lambda n : setattr(self, 'group', n.get_object_value(DataGroup)),
+            "group": lambda n : setattr(self, 'group', n.get_object_value(GetMembershipListSchema_data_group)),
             "groupId": lambda n : setattr(self, 'group_id', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),

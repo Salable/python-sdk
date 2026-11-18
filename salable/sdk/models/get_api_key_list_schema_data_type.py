@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetApiKeyListSchemaData_type(ComposedTypeWrapper, Parsable):
+class GetApiKeyListSchema_data_type(ComposedTypeWrapper, Parsable):
     """
     Composed type wrapper for classes str
     """
@@ -13,15 +13,15 @@ class GetApiKeyListSchemaData_type(ComposedTypeWrapper, Parsable):
     string: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetApiKeyListSchemaData_type:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetApiKeyListSchema_data_type:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetApiKeyListSchemaData_type
+        Returns: GetApiKeyListSchema_data_type
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        result = GetApiKeyListSchemaData_type()
+        result = GetApiKeyListSchema_data_type()
         if string_value := parse_node.get_str_value():
             result.string = string_value
         return result

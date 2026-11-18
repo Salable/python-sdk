@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_account_session_response_schema_data import CreateAccountSessionResponseSchemaData
+    from .create_account_session_response_schema_data import CreateAccountSessionResponseSchema_data
 
 @dataclass
 class CreateAccountSessionResponseSchema(Parsable):
     # The data property
-    data: Optional[CreateAccountSessionResponseSchemaData] = None
+    data: Optional[CreateAccountSessionResponseSchema_data] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class CreateAccountSessionResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_account_session_response_schema_data import CreateAccountSessionResponseSchemaData
+        from .create_account_session_response_schema_data import CreateAccountSessionResponseSchema_data
 
-        from .create_account_session_response_schema_data import CreateAccountSessionResponseSchemaData
+        from .create_account_session_response_schema_data import CreateAccountSessionResponseSchema_data
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateAccountSessionResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateAccountSessionResponseSchema_data)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

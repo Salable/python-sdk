@@ -48,8 +48,6 @@ class SaveRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,

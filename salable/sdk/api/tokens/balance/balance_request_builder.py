@@ -82,7 +82,7 @@ class BalanceRequestBuilder(BaseRequestBuilder):
         """
         Get the token balance for a specific owner, optionally filtered by token slug or source.
         """
-        # Owner value to retrieve the active token balances for.
+        # Owner value to retrieve the token balances for.
         owner: Optional[str] = None
 
         # Receipt item or Subscription plan line item ID to retrieve the token balance for.

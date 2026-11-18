@@ -29,7 +29,7 @@ class LineItemsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/line-items{?after*,before*,limit*,planId*,search*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/line-items{?after*,before*,limit*,plan*,planId*,search*}", path_parameters)
     
     def by_id(self,id: str) -> LineItemsItemRequestBuilder:
         """
@@ -59,8 +59,6 @@ class LineItemsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -113,6 +111,8 @@ class LineItemsRequestBuilder(BaseRequestBuilder):
                 return "before"
             if original_name == "limit":
                 return "limit"
+            if original_name == "plan":
+                return "plan"
             if original_name == "search":
                 return "search"
             return original_name
@@ -122,9 +122,12 @@ class LineItemsRequestBuilder(BaseRequestBuilder):
         before: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
         # Returns only line items linked to this plan ID.
+        plan: Optional[str] = None
+
+        # Deprecated: use `plan` instead.
         plan_id: Optional[str] = None
 
         search: Optional[str] = None

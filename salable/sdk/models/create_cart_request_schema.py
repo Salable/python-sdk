@@ -43,7 +43,7 @@ class CreateCartRequestSchema(Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "currency": lambda n : setattr(self, 'currency', n.get_enum_value(CreateCartRequestSchema_currency)),
-            "interval": lambda n : setattr(self, 'interval', n.get_enum_value(CreateCartRequestSchema_interval)),
+            "interval": lambda n : setattr(self, 'interval', n.get_object_value(CreateCartRequestSchema_interval)),
             "intervalCount": lambda n : setattr(self, 'interval_count', n.get_float_value()),
             "owner": lambda n : setattr(self, 'owner', n.get_str_value()),
         }
@@ -58,7 +58,7 @@ class CreateCartRequestSchema(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_enum_value("currency", self.currency)
-        writer.write_enum_value("interval", self.interval)
+        writer.write_object_value("interval", self.interval)
         writer.write_float_value("intervalCount", self.interval_count)
         writer.write_str_value("owner", self.owner)
     

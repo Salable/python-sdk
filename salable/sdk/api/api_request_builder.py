@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from .entitlements.entitlements_request_builder import EntitlementsRequestBuilder
     from .events.events_request_builder import EventsRequestBuilder
     from .event_attempts.event_attempts_request_builder import EventAttemptsRequestBuilder
+    from .event_types.event_types_request_builder import EventTypesRequestBuilder
     from .grantees.grantees_request_builder import GranteesRequestBuilder
     from .groups.groups_request_builder import GroupsRequestBuilder
     from .line_items.line_items_request_builder import LineItemsRequestBuilder
@@ -27,6 +28,7 @@ if TYPE_CHECKING:
     from .prices.prices_request_builder import PricesRequestBuilder
     from .products.products_request_builder import ProductsRequestBuilder
     from .receipts.receipts_request_builder import ReceiptsRequestBuilder
+    from .receipt_items.receipt_items_request_builder import ReceiptItemsRequestBuilder
     from .signing_keys.signing_keys_request_builder import SigningKeysRequestBuilder
     from .stripe.stripe_request_builder import StripeRequestBuilder
     from .subscriptions.subscriptions_request_builder import SubscriptionsRequestBuilder
@@ -134,6 +136,15 @@ class ApiRequestBuilder(BaseRequestBuilder):
         return EventAttemptsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
+    def event_types(self) -> EventTypesRequestBuilder:
+        """
+        The eventTypes property
+        """
+        from .event_types.event_types_request_builder import EventTypesRequestBuilder
+
+        return EventTypesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
     def events(self) -> EventsRequestBuilder:
         """
         The events property
@@ -231,6 +242,15 @@ class ApiRequestBuilder(BaseRequestBuilder):
         from .products.products_request_builder import ProductsRequestBuilder
 
         return ProductsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def receipt_items(self) -> ReceiptItemsRequestBuilder:
+        """
+        The receiptItems property
+        """
+        from .receipt_items.receipt_items_request_builder import ReceiptItemsRequestBuilder
+
+        return ReceiptItemsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def receipts(self) -> ReceiptsRequestBuilder:

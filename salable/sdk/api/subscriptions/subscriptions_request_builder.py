@@ -14,13 +14,13 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ...models.api_subscriptions_post import ApiSubscriptionsPost
-    from ...models.api_subscriptions_post_object import ApiSubscriptionsPostObject
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_subscription_list_schema import GetSubscriptionListSchema
     from .batch.batch_request_builder import BatchRequestBuilder
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
     from .item.subscriptions_item_request_builder import SubscriptionsItemRequestBuilder
+    from .subscriptions_post_request_body import SubscriptionsPostRequestBody
+    from .subscriptions_post_response import SubscriptionsPostResponse
 
 class SubscriptionsRequestBuilder(BaseRequestBuilder):
     """
@@ -33,7 +33,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,priceId*,products,search*,sort*,status*,stripePriceId*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,price*,priceId*,products,search*,sort*,status*,stripePrice*,stripePriceId*}", path_parameters)
     
     def by_id(self,id: str) -> SubscriptionsItemRequestBuilder:
         """
@@ -63,8 +63,6 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -75,12 +73,12 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetSubscriptionListSchema, error_mapping)
     
-    async def post(self,body: ApiSubscriptionsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ApiSubscriptionsPostObject]:
+    async def post(self,body: SubscriptionsPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SubscriptionsPostResponse]:
         """
         Creates a Salable Only Subscription
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[ApiSubscriptionsPostObject]
+        Returns: Optional[SubscriptionsPostResponse]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -92,17 +90,15 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ...models.api_subscriptions_post_object import ApiSubscriptionsPostObject
+        from .subscriptions_post_response import SubscriptionsPostResponse
 
-        return await self.request_adapter.send_async(request_info, ApiSubscriptionsPostObject, error_mapping)
+        return await self.request_adapter.send_async(request_info, SubscriptionsPostResponse, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[SubscriptionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
@@ -115,7 +111,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: ApiSubscriptionsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: SubscriptionsPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Creates a Salable Only Subscription
         param body: The request body
@@ -164,6 +160,8 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
                 raise TypeError("original_name cannot be null.")
             if original_name == "price_id":
                 return "priceId"
+            if original_name == "stripe_price":
+                return "stripePrice"
             if original_name == "stripe_price_id":
                 return "stripePriceId"
             if original_name == "after":
@@ -180,6 +178,8 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
                 return "owner"
             if original_name == "plans":
                 return "plans"
+            if original_name == "price":
+                return "price"
             if original_name == "products":
                 return "products"
             if original_name == "search":
@@ -203,15 +203,18 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         id: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
-        # Returns only subscriptions belonging to this owner.
+        # Returns only subscriptions belonging to this owner ID or value.
         owner: Optional[str] = None
 
         # Accepts a comma-separated list of plan IDs. Returns subscriptions that include any of the specified plan IDs.
         plans: Optional[list[str]] = None
 
         # Returns subscriptions that include a subscription plan line item linked to this price ID.
+        price: Optional[str] = None
+
+        # Deprecated: use `price` instead.
         price_id: Optional[str] = None
 
         # Accepts a comma-separated list of product IDs. Returns subscriptions that include a plan belonging to any of the specified product IDs.
@@ -227,6 +230,9 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         status: Optional[str] = None
 
         # Returns subscriptions that include a subscription plan line item with this Stripe price ID.
+        stripe_price: Optional[str] = None
+
+        # Deprecated: use `stripePrice` instead.
         stripe_price_id: Optional[str] = None
 
     

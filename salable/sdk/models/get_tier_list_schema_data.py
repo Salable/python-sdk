@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetTierListSchemaData(Parsable):
+class GetTierListSchema_data(Parsable):
     # The createdAt property
     created_at: Optional[str] = None
     # The currencyOptionId property
@@ -24,15 +24,15 @@ class GetTierListSchemaData(Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetTierListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetTierListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetTierListSchemaData
+        Returns: GetTierListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetTierListSchemaData()
+        return GetTierListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from ....models.update_plan_response_schema import UpdatePlanResponseSchema
     from .archive.archive_request_builder import ArchiveRequestBuilder
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
+    from .get_include_archived_query_parameter_type import GetIncludeArchivedQueryParameterType
 
 class PlansItemRequestBuilder(BaseRequestBuilder):
     """
@@ -197,7 +198,7 @@ class PlansItemRequestBuilder(BaseRequestBuilder):
         
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
-        include_archived: Optional[bool] = None
+        include_archived: Optional[GetIncludeArchivedQueryParameterType] = None
 
     
     @dataclass

@@ -32,7 +32,7 @@ class ConsumeRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: ConsumeTokenRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
-        Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+        Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: None
@@ -48,7 +48,6 @@ class ConsumeRequestBuilder(BaseRequestBuilder):
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
             "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "409": ErrorResponseBody,
             "422": ErrorResponseBody,
@@ -61,7 +60,7 @@ class ConsumeRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ConsumeTokenRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+        Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

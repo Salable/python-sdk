@@ -5,11 +5,11 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .receipts_list import ReceiptsList
-    from .subscriptions_list import SubscriptionsList
+    from .get_owner_list_schema_data_receipts import GetOwnerListSchema_data_receipts
+    from .get_owner_list_schema_data_subscriptions import GetOwnerListSchema_data_subscriptions
 
 @dataclass
-class GetOwnerListSchemaData(Parsable):
+class GetOwnerListSchema_data(Parsable):
     # The createdAt property
     created_at: Optional[str] = None
     # The emailAddress property
@@ -19,46 +19,46 @@ class GetOwnerListSchemaData(Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The receipts property
-    receipts: Optional[ReceiptsList] = None
+    receipts: Optional[GetOwnerListSchema_data_receipts] = None
     # The stripeCustomerId property
     stripe_customer_id: Optional[str] = None
     # The subscriptions property
-    subscriptions: Optional[SubscriptionsList] = None
+    subscriptions: Optional[GetOwnerListSchema_data_subscriptions] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     # The value property
     value: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetOwnerListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetOwnerListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetOwnerListSchemaData
+        Returns: GetOwnerListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetOwnerListSchemaData()
+        return GetOwnerListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .receipts_list import ReceiptsList
-        from .subscriptions_list import SubscriptionsList
+        from .get_owner_list_schema_data_receipts import GetOwnerListSchema_data_receipts
+        from .get_owner_list_schema_data_subscriptions import GetOwnerListSchema_data_subscriptions
 
-        from .receipts_list import ReceiptsList
-        from .subscriptions_list import SubscriptionsList
+        from .get_owner_list_schema_data_receipts import GetOwnerListSchema_data_receipts
+        from .get_owner_list_schema_data_subscriptions import GetOwnerListSchema_data_subscriptions
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "emailAddress": lambda n : setattr(self, 'email_address', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "receipts": lambda n : setattr(self, 'receipts', n.get_object_value(ReceiptsList)),
+            "receipts": lambda n : setattr(self, 'receipts', n.get_object_value(GetOwnerListSchema_data_receipts)),
             "stripeCustomerId": lambda n : setattr(self, 'stripe_customer_id', n.get_str_value()),
-            "subscriptions": lambda n : setattr(self, 'subscriptions', n.get_object_value(SubscriptionsList)),
+            "subscriptions": lambda n : setattr(self, 'subscriptions', n.get_object_value(GetOwnerListSchema_data_subscriptions)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
             "value": lambda n : setattr(self, 'value', n.get_str_value()),
         }

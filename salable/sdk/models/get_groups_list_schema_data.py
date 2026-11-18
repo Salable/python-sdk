@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_groups_list_schema_data_owner import GetGroupsListSchemaDataOwner
+    from .get_groups_list_schema_data_owner import GetGroupsListSchema_data_owner
 
 @dataclass
-class GetGroupsListSchemaData(AdditionalDataHolder, Parsable):
+class GetGroupsListSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -21,38 +21,38 @@ class GetGroupsListSchemaData(AdditionalDataHolder, Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The owner property
-    owner: Optional[GetGroupsListSchemaDataOwner] = None
+    owner: Optional[GetGroupsListSchema_data_owner] = None
     # The ownerId property
     owner_id: Optional[str] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetGroupsListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetGroupsListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetGroupsListSchemaData
+        Returns: GetGroupsListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetGroupsListSchemaData()
+        return GetGroupsListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_groups_list_schema_data_owner import GetGroupsListSchemaDataOwner
+        from .get_groups_list_schema_data_owner import GetGroupsListSchema_data_owner
 
-        from .get_groups_list_schema_data_owner import GetGroupsListSchemaDataOwner
+        from .get_groups_list_schema_data_owner import GetGroupsListSchema_data_owner
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetGroupsListSchemaDataOwner)),
+            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetGroupsListSchema_data_owner)),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }

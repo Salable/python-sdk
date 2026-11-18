@@ -28,7 +28,7 @@ class EventAttemptsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/event-attempts{?after*,before*,destinationId*,limit*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/event-attempts{?after*,before*,destination*,destinationId*,limit*}", path_parameters)
     
     async def get(self,request_configuration: Optional[RequestConfiguration[EventAttemptsRequestBuilderGetQueryParameters]] = None) -> Optional[GetEventAttemptsListSchema]:
         """
@@ -44,8 +44,6 @@ class EventAttemptsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -96,6 +94,8 @@ class EventAttemptsRequestBuilder(BaseRequestBuilder):
                 return "after"
             if original_name == "before":
                 return "before"
+            if original_name == "destination":
+                return "destination"
             if original_name == "limit":
                 return "limit"
             return original_name
@@ -104,10 +104,14 @@ class EventAttemptsRequestBuilder(BaseRequestBuilder):
 
         before: Optional[str] = None
 
+        # Filter by destination ID.
+        destination: Optional[str] = None
+
+        # Deprecated: use `destination` instead.
         destination_id: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
     
     @dataclass

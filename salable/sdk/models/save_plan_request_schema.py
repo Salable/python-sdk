@@ -6,7 +6,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .save_plan_request_schema_line_items import SavePlanRequestSchemaLineItems
+    from .save_plan_request_schema_line_items import SavePlanRequestSchema_lineItems
 
 @dataclass
 class SavePlanRequestSchema(Parsable):
@@ -21,7 +21,7 @@ class SavePlanRequestSchema(Parsable):
     # The isPerpetual property
     is_perpetual: Optional[bool] = None
     # The lineItems property
-    line_items: Optional[list[SavePlanRequestSchemaLineItems]] = None
+    line_items: Optional[list[SavePlanRequestSchema_lineItems]] = None
     # The name property
     name: Optional[str] = None
     # The productId property
@@ -47,9 +47,9 @@ class SavePlanRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .save_plan_request_schema_line_items import SavePlanRequestSchemaLineItems
+        from .save_plan_request_schema_line_items import SavePlanRequestSchema_lineItems
 
-        from .save_plan_request_schema_line_items import SavePlanRequestSchemaLineItems
+        from .save_plan_request_schema_line_items import SavePlanRequestSchema_lineItems
 
         fields: dict[str, Callable[[Any], None]] = {
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_datetime_value()),
@@ -57,7 +57,7 @@ class SavePlanRequestSchema(Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "isPerpetual": lambda n : setattr(self, 'is_perpetual', n.get_bool_value()),
-            "lineItems": lambda n : setattr(self, 'line_items', n.get_collection_of_object_values(SavePlanRequestSchemaLineItems)),
+            "lineItems": lambda n : setattr(self, 'line_items', n.get_collection_of_object_values(SavePlanRequestSchema_lineItems)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "productId": lambda n : setattr(self, 'product_id', n.get_str_value()),
             "tierTag": lambda n : setattr(self, 'tier_tag', n.get_str_value()),

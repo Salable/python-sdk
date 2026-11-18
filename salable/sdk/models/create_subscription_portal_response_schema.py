@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchemaData
+    from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchema_data
 
 @dataclass
 class CreateSubscriptionPortalResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateSubscriptionPortalResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateSubscriptionPortalResponseSchemaData] = None
+    data: Optional[CreateSubscriptionPortalResponseSchema_data] = None
     # The message property
     message: Optional[str] = None
     # The type property
@@ -35,12 +35,12 @@ class CreateSubscriptionPortalResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchemaData
+        from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchema_data
 
-        from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchemaData
+        from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchema_data
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateSubscriptionPortalResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateSubscriptionPortalResponseSchema_data)),
             "message": lambda n : setattr(self, 'message', n.get_str_value()),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }

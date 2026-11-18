@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .event_types_list import EventTypesList
+    from .get_webhook_list_schema_data_event_types import GetWebhookListSchema_data_eventTypes
 
 @dataclass
-class GetWebhookListSchemaData(AdditionalDataHolder, Parsable):
+class GetWebhookListSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -19,7 +19,7 @@ class GetWebhookListSchemaData(AdditionalDataHolder, Parsable):
     # The disabledAt property
     disabled_at: Optional[str] = None
     # The eventTypes property
-    event_types: Optional[EventTypesList] = None
+    event_types: Optional[GetWebhookListSchema_data_eventTypes] = None
     # The id property
     id: Optional[str] = None
     # The name property
@@ -32,30 +32,30 @@ class GetWebhookListSchemaData(AdditionalDataHolder, Parsable):
     url: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetWebhookListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetWebhookListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetWebhookListSchemaData
+        Returns: GetWebhookListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetWebhookListSchemaData()
+        return GetWebhookListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .event_types_list import EventTypesList
+        from .get_webhook_list_schema_data_event_types import GetWebhookListSchema_data_eventTypes
 
-        from .event_types_list import EventTypesList
+        from .get_webhook_list_schema_data_event_types import GetWebhookListSchema_data_eventTypes
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "disabledAt": lambda n : setattr(self, 'disabled_at', n.get_str_value()),
-            "eventTypes": lambda n : setattr(self, 'event_types', n.get_object_value(EventTypesList)),
+            "eventTypes": lambda n : setattr(self, 'event_types', n.get_object_value(GetWebhookListSchema_data_eventTypes)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),

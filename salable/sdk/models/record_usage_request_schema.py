@@ -10,7 +10,7 @@ class RecordUsageRequestSchema(Parsable):
     increment: Optional[int] = None
     # The meterSlug property
     meter_slug: Optional[str] = None
-    # The owner property
+    # Owner value to record usage for.
     owner: Optional[str] = None
     
     @staticmethod

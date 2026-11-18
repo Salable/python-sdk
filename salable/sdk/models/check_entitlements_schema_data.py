@@ -5,40 +5,40 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .data_entitlements import DataEntitlements
+    from .check_entitlements_schema_data_entitlements import CheckEntitlementsSchema_data_entitlements
 
 @dataclass
-class CheckEntitlementsSchemaData(AdditionalDataHolder, Parsable):
+class CheckEntitlementsSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The entitlements property
-    entitlements: Optional[list[DataEntitlements]] = None
+    entitlements: Optional[list[CheckEntitlementsSchema_data_entitlements]] = None
     # The signature property
     signature: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> CheckEntitlementsSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> CheckEntitlementsSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: CheckEntitlementsSchemaData
+        Returns: CheckEntitlementsSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return CheckEntitlementsSchemaData()
+        return CheckEntitlementsSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .data_entitlements import DataEntitlements
+        from .check_entitlements_schema_data_entitlements import CheckEntitlementsSchema_data_entitlements
 
-        from .data_entitlements import DataEntitlements
+        from .check_entitlements_schema_data_entitlements import CheckEntitlementsSchema_data_entitlements
 
         fields: dict[str, Callable[[Any], None]] = {
-            "entitlements": lambda n : setattr(self, 'entitlements', n.get_collection_of_object_values(DataEntitlements)),
+            "entitlements": lambda n : setattr(self, 'entitlements', n.get_collection_of_object_values(CheckEntitlementsSchema_data_entitlements)),
             "signature": lambda n : setattr(self, 'signature', n.get_str_value()),
         }
         return fields

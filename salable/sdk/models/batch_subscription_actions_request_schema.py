@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 class BatchSubscriptionActionsRequestSchema(Parsable):
     # The action to perform on all provided subscriptions. One of `cancel`, `enable-auto-renew`, `disable-auto-renew`, `delete`. The `delete` action is only available in test mode.
     action: Optional[BatchSubscriptionActionsRequestSchema_action] = None
-    # The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+    # The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
     subscription_ids: Optional[list[str]] = None
     
     @staticmethod

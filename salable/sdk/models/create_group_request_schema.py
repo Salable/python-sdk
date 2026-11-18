@@ -5,15 +5,15 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .grantees import Grantees
+    from .create_group_request_schema_grantees import CreateGroupRequestSchema_grantees
 
 @dataclass
 class CreateGroupRequestSchema(Parsable):
     # Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-    grantees: Optional[list[Grantees]] = None
+    grantees: Optional[list[CreateGroupRequestSchema_grantees]] = None
     # The name property
     name: Optional[str] = None
-    # The owner property
+    # An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
     owner: Optional[str] = None
     
     @staticmethod
@@ -32,12 +32,12 @@ class CreateGroupRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .grantees import Grantees
+        from .create_group_request_schema_grantees import CreateGroupRequestSchema_grantees
 
-        from .grantees import Grantees
+        from .create_group_request_schema_grantees import CreateGroupRequestSchema_grantees
 
         fields: dict[str, Callable[[Any], None]] = {
-            "grantees": lambda n : setattr(self, 'grantees', n.get_collection_of_object_values(Grantees)),
+            "grantees": lambda n : setattr(self, 'grantees', n.get_collection_of_object_values(CreateGroupRequestSchema_grantees)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "owner": lambda n : setattr(self, 'owner', n.get_str_value()),
         }

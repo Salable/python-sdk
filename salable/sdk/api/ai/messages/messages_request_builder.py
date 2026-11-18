@@ -28,7 +28,7 @@ class MessagesRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/ai/messages{?after*,before*,conversationId*,limit*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/ai/messages{?after*,before*,conversation*,conversationId*,limit*}", path_parameters)
     
     async def get(self,request_configuration: Optional[RequestConfiguration[MessagesRequestBuilderGetQueryParameters]] = None) -> Optional[GetAiMessageListSchema]:
         """
@@ -44,8 +44,6 @@ class MessagesRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -96,6 +94,8 @@ class MessagesRequestBuilder(BaseRequestBuilder):
                 return "after"
             if original_name == "before":
                 return "before"
+            if original_name == "conversation":
+                return "conversation"
             if original_name == "limit":
                 return "limit"
             return original_name
@@ -105,10 +105,13 @@ class MessagesRequestBuilder(BaseRequestBuilder):
         before: Optional[str] = None
 
         # Returns only messages belonging to this conversation ID.
+        conversation: Optional[str] = None
+
+        # Deprecated: use `conversation` instead.
         conversation_id: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
     
     @dataclass

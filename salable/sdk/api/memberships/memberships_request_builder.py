@@ -30,7 +30,7 @@ class MembershipsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/memberships{?expand}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/memberships{?after*,before*,expand,grantee*,granteeId*,limit*}", path_parameters)
     
     def by_id(self,id: str) -> MembershipsItemRequestBuilder:
         """
@@ -60,8 +60,6 @@ class MembershipsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -98,7 +96,42 @@ class MembershipsRequestBuilder(BaseRequestBuilder):
         """
         List Memberships
         """
+        def get_query_parameter(self,original_name: str) -> str:
+            """
+            Maps the query parameters names to their encoded names for the URI template parsing.
+            param original_name: The original query parameter name in the class.
+            Returns: str
+            """
+            if original_name is None:
+                raise TypeError("original_name cannot be null.")
+            if original_name == "grantee_id":
+                return "granteeId"
+            if original_name == "after":
+                return "after"
+            if original_name == "before":
+                return "before"
+            if original_name == "expand":
+                return "expand"
+            if original_name == "grantee":
+                return "grantee"
+            if original_name == "limit":
+                return "limit"
+            return original_name
+        
+        after: Optional[str] = None
+
+        before: Optional[str] = None
+
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
+
+        # Returns only memberships linked to this grantee ID.
+        grantee: Optional[str] = None
+
+        # Deprecated: use `grantee` instead.
+        grantee_id: Optional[str] = None
+
+        # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+        limit: Optional[str] = None
 
     
     @dataclass

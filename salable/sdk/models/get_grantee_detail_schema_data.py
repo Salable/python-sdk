@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .memberships_list import MembershipsList
+    from .get_grantee_detail_schema_data_memberships import GetGranteeDetailSchema_data_memberships
 
 @dataclass
-class GetGranteeDetailSchemaData(AdditionalDataHolder, Parsable):
+class GetGranteeDetailSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -19,7 +19,7 @@ class GetGranteeDetailSchemaData(AdditionalDataHolder, Parsable):
     # The id property
     id: Optional[str] = None
     # The memberships property
-    memberships: Optional[MembershipsList] = None
+    memberships: Optional[GetGranteeDetailSchema_data_memberships] = None
     # The name property
     name: Optional[str] = None
     # The organisation property
@@ -28,30 +28,30 @@ class GetGranteeDetailSchemaData(AdditionalDataHolder, Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetGranteeDetailSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetGranteeDetailSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetGranteeDetailSchemaData
+        Returns: GetGranteeDetailSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetGranteeDetailSchemaData()
+        return GetGranteeDetailSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .memberships_list import MembershipsList
+        from .get_grantee_detail_schema_data_memberships import GetGranteeDetailSchema_data_memberships
 
-        from .memberships_list import MembershipsList
+        from .get_grantee_detail_schema_data_memberships import GetGranteeDetailSchema_data_memberships
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "granteeId": lambda n : setattr(self, 'grantee_id', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
-            "memberships": lambda n : setattr(self, 'memberships', n.get_object_value(MembershipsList)),
+            "memberships": lambda n : setattr(self, 'memberships', n.get_object_value(GetGranteeDetailSchema_data_memberships)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),

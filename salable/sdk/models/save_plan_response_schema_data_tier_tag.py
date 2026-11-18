@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class SavePlanResponseSchemaDataTierTag(Parsable):
+class SavePlanResponseSchema_data_tierTag(Parsable):
     # The createdAt property
     created_at: Optional[str] = None
     # The id property
@@ -18,15 +18,15 @@ class SavePlanResponseSchemaDataTierTag(Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> SavePlanResponseSchemaDataTierTag:
+    def create_from_discriminator_value(parse_node: ParseNode) -> SavePlanResponseSchema_data_tierTag:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: SavePlanResponseSchemaDataTierTag
+        Returns: SavePlanResponseSchema_data_tierTag
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return SavePlanResponseSchemaDataTierTag()
+        return SavePlanResponseSchema_data_tierTag()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

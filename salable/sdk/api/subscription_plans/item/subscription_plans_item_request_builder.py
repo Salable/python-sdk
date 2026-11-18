@@ -15,9 +15,9 @@ from warnings import warn
 
 if TYPE_CHECKING:
     from ....models.error_response_body import ErrorResponseBody
-    from ....models.get_object import GetObject
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
     from .seats.seats_request_builder import SeatsRequestBuilder
+    from .subscription_plans_get_response import SubscriptionPlansGetResponse
 
 class SubscriptionPlansItemRequestBuilder(BaseRequestBuilder):
     """
@@ -32,11 +32,11 @@ class SubscriptionPlansItemRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/api/subscription-plans/{id}{?expand}", path_parameters)
     
-    async def get(self,request_configuration: Optional[RequestConfiguration[SubscriptionPlansItemRequestBuilderGetQueryParameters]] = None) -> Optional[GetObject]:
+    async def get(self,request_configuration: Optional[RequestConfiguration[SubscriptionPlansItemRequestBuilderGetQueryParameters]] = None) -> Optional[SubscriptionPlansGetResponse]:
         """
         Retrieves the details of an existing subscription plan.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[GetObject]
+        Returns: Optional[SubscriptionPlansGetResponse]
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -54,9 +54,9 @@ class SubscriptionPlansItemRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ....models.get_object import GetObject
+        from .subscription_plans_get_response import SubscriptionPlansGetResponse
 
-        return await self.request_adapter.send_async(request_info, GetObject, error_mapping)
+        return await self.request_adapter.send_async(request_info, SubscriptionPlansGetResponse, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[SubscriptionPlansItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """

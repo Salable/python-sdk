@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 @dataclass
 class UpdateSubscriptionItemsRequestSchema(Parsable):
-    # The list of plan changes to apply to the subscription.
+    # The list of plan changes to apply to the subscription. Maximum of 100 items per request.
     items: Optional[list[UpdateSubscriptionItemsRequestSchema_items]] = None
     # Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
     proration: Optional[UpdateSubscriptionItemsRequestSchema_proration] = None

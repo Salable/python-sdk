@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .plans_list import PlansList
+    from .get_product_list_schema_data_plans import GetProductListSchema_data_plans
 
 @dataclass
-class GetProductListSchemaData(AdditionalDataHolder, Parsable):
+class GetProductListSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -25,29 +25,29 @@ class GetProductListSchemaData(AdditionalDataHolder, Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The plans property
-    plans: Optional[PlansList] = None
+    plans: Optional[GetProductListSchema_data_plans] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetProductListSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetProductListSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetProductListSchemaData
+        Returns: GetProductListSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetProductListSchemaData()
+        return GetProductListSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .plans_list import PlansList
+        from .get_product_list_schema_data_plans import GetProductListSchema_data_plans
 
-        from .plans_list import PlansList
+        from .get_product_list_schema_data_plans import GetProductListSchema_data_plans
 
         fields: dict[str, Callable[[Any], None]] = {
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_str_value()),
@@ -56,7 +56,7 @@ class GetProductListSchemaData(AdditionalDataHolder, Parsable):
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "plans": lambda n : setattr(self, 'plans', n.get_object_value(PlansList)),
+            "plans": lambda n : setattr(self, 'plans', n.get_object_value(GetProductListSchema_data_plans)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }
         return fields

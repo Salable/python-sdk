@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from .copy_to_live_mode.copy_to_live_mode_request_builder import CopyToLiveModeRequestBuilder
     from .export.export_request_builder import ExportRequestBuilder
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
+    from .get_include_archived_query_parameter_type import GetIncludeArchivedQueryParameterType
     from .import_.import_request_builder import ImportRequestBuilder
     from .item.products_item_request_builder import ProductsItemRequestBuilder
 
@@ -65,8 +66,6 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -94,8 +93,6 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -206,10 +203,10 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # When set to `true`, includes archived products in the results. Defaults to `false`.
-        include_archived: Optional[bool] = None
+        include_archived: Optional[GetIncludeArchivedQueryParameterType] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
         # Filter products by name.
         search: Optional[str] = None

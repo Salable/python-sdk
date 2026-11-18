@@ -8,5 +8,9 @@ class GetTypesQueryParameterType(str, Enum):
     Usage_recorded = "usage_recorded"
     Receipt_created = "receipt_created"
     Owner_updated = "owner_updated"
+    Tokens_accrued = "tokens_accrued"
+    Tokens_consumed = "tokens_consumed"
+    Tokens_overage = "tokens_overage"
+    Tokens_expired = "tokens_expired"
     Ping = "ping"
 

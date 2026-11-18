@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ...models.create_grantee_response_schema import CreateGranteeResponseSchema
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_grantee_list_schema import GetGranteeListSchema
+    from .batch.batch_request_builder import BatchRequestBuilder
     from .item.grantees_item_request_builder import GranteesItemRequestBuilder
 
 class GranteesRequestBuilder(BaseRequestBuilder):
@@ -31,7 +32,7 @@ class GranteesRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/grantees{?after*,before*,groupId*,limit*,search*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*}", path_parameters)
     
     def by_id(self,id: str) -> GranteesItemRequestBuilder:
         """
@@ -61,8 +62,6 @@ class GranteesRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -90,8 +89,6 @@ class GranteesRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -138,6 +135,15 @@ class GranteesRequestBuilder(BaseRequestBuilder):
             raise TypeError("raw_url cannot be null.")
         return GranteesRequestBuilder(self.request_adapter, raw_url)
     
+    @property
+    def batch(self) -> BatchRequestBuilder:
+        """
+        The batch property
+        """
+        from .batch.batch_request_builder import BatchRequestBuilder
+
+        return BatchRequestBuilder(self.request_adapter, self.path_parameters)
+    
     @dataclass
     class GranteesRequestBuilderGetQueryParameters():
         """
@@ -157,8 +163,14 @@ class GranteesRequestBuilder(BaseRequestBuilder):
                 return "after"
             if original_name == "before":
                 return "before"
+            if original_name == "entitlement":
+                return "entitlement"
+            if original_name == "group":
+                return "group"
             if original_name == "limit":
                 return "limit"
+            if original_name == "owner":
+                return "owner"
             if original_name == "search":
                 return "search"
             return original_name
@@ -167,11 +179,20 @@ class GranteesRequestBuilder(BaseRequestBuilder):
 
         before: Optional[str] = None
 
+        # Returns grantees who have access to this entitlement.
+        entitlement: Optional[str] = None
+
         # Returns only grantees belonging to this group ID.
+        group: Optional[str] = None
+
+        # Deprecated: use `group` instead.
         group_id: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
+
+        # Returns only grantees with a membership belonging to this owner ID or value.
+        owner: Optional[str] = None
 
         search: Optional[str] = None
 

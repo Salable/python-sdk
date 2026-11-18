@@ -1,142 +1,62 @@
-from enum import Enum
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, ParseNode, ParseNodeHelper, SerializationWriter
+from typing import Any, Optional, TYPE_CHECKING, Union
 
-class UpdateCartRequestSchema_currency(str, Enum):
-    USD = "USD"
-    AED = "AED"
-    AFN = "AFN"
-    ALL = "ALL"
-    AMD = "AMD"
-    ANG = "ANG"
-    AOA = "AOA"
-    ARS = "ARS"
-    AUD = "AUD"
-    AWG = "AWG"
-    AZN = "AZN"
-    BAM = "BAM"
-    BBD = "BBD"
-    BDT = "BDT"
-    BGN = "BGN"
-    BIF = "BIF"
-    BMD = "BMD"
-    BND = "BND"
-    BOB = "BOB"
-    BRL = "BRL"
-    BSD = "BSD"
-    BWP = "BWP"
-    BYN = "BYN"
-    BZD = "BZD"
-    CAD = "CAD"
-    CDF = "CDF"
-    CHF = "CHF"
-    CLP = "CLP"
-    CNY = "CNY"
-    COP = "COP"
-    CRC = "CRC"
-    CVE = "CVE"
-    CZK = "CZK"
-    DJF = "DJF"
-    DKK = "DKK"
-    DOP = "DOP"
-    DZD = "DZD"
-    EGP = "EGP"
-    ETB = "ETB"
-    EUR = "EUR"
-    FJD = "FJD"
-    FKP = "FKP"
-    GBP = "GBP"
-    GEL = "GEL"
-    GIP = "GIP"
-    GMD = "GMD"
-    GNF = "GNF"
-    GTQ = "GTQ"
-    GYD = "GYD"
-    HKD = "HKD"
-    HNL = "HNL"
-    HTG = "HTG"
-    HUF = "HUF"
-    IDR = "IDR"
-    ILS = "ILS"
-    INR = "INR"
-    ISK = "ISK"
-    JMD = "JMD"
-    JPY = "JPY"
-    KES = "KES"
-    KGS = "KGS"
-    KHR = "KHR"
-    KMF = "KMF"
-    KRW = "KRW"
-    KYD = "KYD"
-    KZT = "KZT"
-    LAK = "LAK"
-    LBP = "LBP"
-    LKR = "LKR"
-    LRD = "LRD"
-    LSL = "LSL"
-    MAD = "MAD"
-    MDL = "MDL"
-    MGA = "MGA"
-    MKD = "MKD"
-    MMK = "MMK"
-    MNT = "MNT"
-    MOP = "MOP"
-    MUR = "MUR"
-    MVR = "MVR"
-    MWK = "MWK"
-    MXN = "MXN"
-    MYR = "MYR"
-    MZN = "MZN"
-    NAD = "NAD"
-    NGN = "NGN"
-    NIO = "NIO"
-    NOK = "NOK"
-    NPR = "NPR"
-    NZD = "NZD"
-    PAB = "PAB"
-    PEN = "PEN"
-    PGK = "PGK"
-    PHP = "PHP"
-    PKR = "PKR"
-    PLN = "PLN"
-    PYG = "PYG"
-    QAR = "QAR"
-    RON = "RON"
-    RSD = "RSD"
-    RUB = "RUB"
-    RWF = "RWF"
-    SAR = "SAR"
-    SBD = "SBD"
-    SCR = "SCR"
-    SEK = "SEK"
-    SGD = "SGD"
-    SHP = "SHP"
-    SLE = "SLE"
-    SOS = "SOS"
-    SRD = "SRD"
-    STD = "STD"
-    SZL = "SZL"
-    THB = "THB"
-    TJS = "TJS"
-    TOP = "TOP"
-    TRY_ = "TRY"
-    TTD = "TTD"
-    TWD = "TWD"
-    TZS = "TZS"
-    UAH = "UAH"
-    UGX = "UGX"
-    UYU = "UYU"
-    UZS = "UZS"
-    VND = "VND"
-    VUV = "VUV"
-    WST = "WST"
-    XAF = "XAF"
-    XCD = "XCD"
-    XCG = "XCG"
-    XOF = "XOF"
-    XPF = "XPF"
-    YER = "YER"
-    ZAR = "ZAR"
-    ZMW = "ZMW"
-    BHD = "BHD"
-    KWD = "KWD"
-    OMR = "OMR"
+if TYPE_CHECKING:
+    from .update_cart_request_schema_currency_member1 import UpdateCartRequestSchema_currencyMember1
+
+@dataclass
+class UpdateCartRequestSchema_currency(ComposedTypeWrapper, Parsable):
+    """
+    Composed type wrapper for classes str, UpdateCartRequestSchema_currencyMember1
+    """
+    # Composed type representation for type str
+    string: Optional[str] = None
+    # Composed type representation for type UpdateCartRequestSchema_currencyMember1
+    update_cart_request_schema_currency_member1: Optional[UpdateCartRequestSchema_currencyMember1] = None
+    
+    @staticmethod
+    def create_from_discriminator_value(parse_node: ParseNode) -> UpdateCartRequestSchema_currency:
+        """
+        Creates a new instance of the appropriate class based on discriminator value
+        param parse_node: The parse node to use to read the discriminator value and create the object
+        Returns: UpdateCartRequestSchema_currency
+        """
+        if parse_node is None:
+            raise TypeError("parse_node cannot be null.")
+        result = UpdateCartRequestSchema_currency()
+        if string_value := parse_node.get_str_value():
+            result.string = string_value
+        else:
+            from .update_cart_request_schema_currency_member1 import UpdateCartRequestSchema_currencyMember1
+
+            result.update_cart_request_schema_currency_member1 = UpdateCartRequestSchema_currencyMember1()
+        return result
+    
+    def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
+        """
+        The deserialization information for the current model
+        Returns: dict[str, Callable[[ParseNode], None]]
+        """
+        from .update_cart_request_schema_currency_member1 import UpdateCartRequestSchema_currencyMember1
+
+        if self.update_cart_request_schema_currency_member1:
+            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.update_cart_request_schema_currency_member1)
+        return {}
+    
+    def serialize(self,writer: SerializationWriter) -> None:
+        """
+        Serializes information the current object
+        param writer: Serialization writer to use to serialize this model
+        Returns: None
+        """
+        if writer is None:
+            raise TypeError("writer cannot be null.")
+        if self.string:
+            writer.write_str_value(None, self.string)
+        else:
+            writer.write_object_value(None, self.update_cart_request_schema_currency_member1)
+    
 

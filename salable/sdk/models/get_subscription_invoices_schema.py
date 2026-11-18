@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_subscription_invoices_schema_data import GetSubscriptionInvoicesSchemaData
+    from .get_subscription_invoices_schema_data import GetSubscriptionInvoicesSchema_data
 
 @dataclass
 class GetSubscriptionInvoicesSchema(Parsable):
     # The data property
-    data: Optional[list[GetSubscriptionInvoicesSchemaData]] = None
+    data: Optional[list[GetSubscriptionInvoicesSchema_data]] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionInvoicesSchema:
@@ -28,12 +28,12 @@ class GetSubscriptionInvoicesSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_subscription_invoices_schema_data import GetSubscriptionInvoicesSchemaData
+        from .get_subscription_invoices_schema_data import GetSubscriptionInvoicesSchema_data
 
-        from .get_subscription_invoices_schema_data import GetSubscriptionInvoicesSchemaData
+        from .get_subscription_invoices_schema_data import GetSubscriptionInvoicesSchema_data
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetSubscriptionInvoicesSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetSubscriptionInvoicesSchema_data)),
         }
         return fields
     

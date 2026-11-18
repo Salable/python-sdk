@@ -5,11 +5,11 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_product_detail_schema_data_plans_list import GetProductDetailSchemaDataPlansList
-    from .settings import Settings
+    from .get_product_detail_schema_data_plans import GetProductDetailSchema_data_plans
+    from .get_product_detail_schema_data_settings import GetProductDetailSchema_data_settings
 
 @dataclass
-class GetProductDetailSchemaData(AdditionalDataHolder, Parsable):
+class GetProductDetailSchema_data(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -26,33 +26,33 @@ class GetProductDetailSchemaData(AdditionalDataHolder, Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The plans property
-    plans: Optional[GetProductDetailSchemaDataPlansList] = None
+    plans: Optional[GetProductDetailSchema_data_plans] = None
     # The settings property
-    settings: Optional[Settings] = None
+    settings: Optional[GetProductDetailSchema_data_settings] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetProductDetailSchemaData:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetProductDetailSchema_data:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetProductDetailSchemaData
+        Returns: GetProductDetailSchema_data
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetProductDetailSchemaData()
+        return GetProductDetailSchema_data()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_product_detail_schema_data_plans_list import GetProductDetailSchemaDataPlansList
-        from .settings import Settings
+        from .get_product_detail_schema_data_plans import GetProductDetailSchema_data_plans
+        from .get_product_detail_schema_data_settings import GetProductDetailSchema_data_settings
 
-        from .get_product_detail_schema_data_plans_list import GetProductDetailSchemaDataPlansList
-        from .settings import Settings
+        from .get_product_detail_schema_data_plans import GetProductDetailSchema_data_plans
+        from .get_product_detail_schema_data_settings import GetProductDetailSchema_data_settings
 
         fields: dict[str, Callable[[Any], None]] = {
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_str_value()),
@@ -61,8 +61,8 @@ class GetProductDetailSchemaData(AdditionalDataHolder, Parsable):
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "plans": lambda n : setattr(self, 'plans', n.get_object_value(GetProductDetailSchemaDataPlansList)),
-            "settings": lambda n : setattr(self, 'settings', n.get_object_value(Settings)),
+            "plans": lambda n : setattr(self, 'plans', n.get_object_value(GetProductDetailSchema_data_plans)),
+            "settings": lambda n : setattr(self, 'settings', n.get_object_value(GetProductDetailSchema_data_settings)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }
         return fields

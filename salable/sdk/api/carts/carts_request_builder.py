@@ -34,7 +34,7 @@ class CartsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,ownerId,search*,status}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}", path_parameters)
     
     def by_id(self,id: str) -> CartsItemRequestBuilder:
         """
@@ -64,8 +64,6 @@ class CartsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -93,8 +91,6 @@ class CartsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
-            "403": ErrorResponseBody,
-            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -173,6 +169,8 @@ class CartsRequestBuilder(BaseRequestBuilder):
                 return "expand"
             if original_name == "limit":
                 return "limit"
+            if original_name == "owner":
+                return "owner"
             if original_name == "search":
                 return "search"
             if original_name == "status":
@@ -189,9 +187,12 @@ class CartsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[int] = None
+        limit: Optional[str] = None
 
         # Filter by owner ID. Accepts a comma-separated list of owner IDs.
+        owner: Optional[list[str]] = None
+
+        # Deprecated: use `owner` instead.
         owner_id: Optional[list[str]] = None
 
         # Search carts by ID.

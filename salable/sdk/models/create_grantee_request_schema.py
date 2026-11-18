@@ -6,9 +6,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class CreateGranteeRequestSchema(Parsable):
-    # The granteeId property
+    # The ID of the entity receiving access in your system, like a user ID or workspace ID.
     grantee_id: Optional[str] = None
-    # The name property
+    # A readable name to identify the grantee.
     name: Optional[str] = None
     
     @staticmethod

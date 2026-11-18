@@ -3,13 +3,16 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
+from warnings import warn
 
 @dataclass
 class UpdateOwnerRequestSchema(Parsable):
     # The email property
     email: Optional[str] = None
-    # The owner property
+    # Deprecated: use `value` instead.
     owner: Optional[str] = None
+    # The unique value used to identify the owner.
+    value: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> UpdateOwnerRequestSchema:
@@ -30,6 +33,7 @@ class UpdateOwnerRequestSchema(Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "email": lambda n : setattr(self, 'email', n.get_str_value()),
             "owner": lambda n : setattr(self, 'owner', n.get_str_value()),
+            "value": lambda n : setattr(self, 'value', n.get_str_value()),
         }
         return fields
     
@@ -43,5 +47,6 @@ class UpdateOwnerRequestSchema(Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("email", self.email)
         writer.write_str_value("owner", self.owner)
+        writer.write_str_value("value", self.value)
     
 

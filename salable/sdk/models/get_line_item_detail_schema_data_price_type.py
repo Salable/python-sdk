@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetLineItemDetailSchemaData_priceType(ComposedTypeWrapper, Parsable):
+class GetLineItemDetailSchema_data_priceType(ComposedTypeWrapper, Parsable):
     """
     Composed type wrapper for classes str
     """
@@ -13,15 +13,15 @@ class GetLineItemDetailSchemaData_priceType(ComposedTypeWrapper, Parsable):
     string: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetLineItemDetailSchemaData_priceType:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetLineItemDetailSchema_data_priceType:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetLineItemDetailSchemaData_priceType
+        Returns: GetLineItemDetailSchema_data_priceType
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        result = GetLineItemDetailSchemaData_priceType()
+        result = GetLineItemDetailSchema_data_priceType()
         if string_value := parse_node.get_str_value():
             result.string = string_value
         return result
