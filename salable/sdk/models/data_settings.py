@@ -1,0 +1,100 @@
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
+from typing import Any, Optional, TYPE_CHECKING, Union
+
+if TYPE_CHECKING:
+    from .data_settings_cancel_url import DataSettings_cancelUrl
+    from .data_settings_product_id import DataSettings_productId
+    from .data_settings_success_url import DataSettings_successUrl
+
+@dataclass
+class DataSettings(Parsable):
+    # The allowPromoCodes property
+    allow_promo_codes: Optional[bool] = None
+    # The automaticTax property
+    automatic_tax: Optional[bool] = None
+    # The cancelUrl property
+    cancel_url: Optional[DataSettings_cancelUrl] = None
+    # The collectBillingAddress property
+    collect_billing_address: Optional[bool] = None
+    # The collectShippingAddress property
+    collect_shipping_address: Optional[bool] = None
+    # The createdAt property
+    created_at: Optional[str] = None
+    # The id property
+    id: Optional[str] = None
+    # The organisation property
+    organisation: Optional[str] = None
+    # The pastDueEntitlements property
+    past_due_entitlements: Optional[bool] = None
+    # The productId property
+    product_id: Optional[DataSettings_productId] = None
+    # The successUrl property
+    success_url: Optional[DataSettings_successUrl] = None
+    # The updatedAt property
+    updated_at: Optional[str] = None
+    
+    @staticmethod
+    def create_from_discriminator_value(parse_node: ParseNode) -> DataSettings:
+        """
+        Creates a new instance of the appropriate class based on discriminator value
+        param parse_node: The parse node to use to read the discriminator value and create the object
+        Returns: DataSettings
+        """
+        if parse_node is None:
+            raise TypeError("parse_node cannot be null.")
+        return DataSettings()
+    
+    def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
+        """
+        The deserialization information for the current model
+        Returns: dict[str, Callable[[ParseNode], None]]
+        """
+        from .data_settings_cancel_url import DataSettings_cancelUrl
+        from .data_settings_product_id import DataSettings_productId
+        from .data_settings_success_url import DataSettings_successUrl
+
+        from .data_settings_cancel_url import DataSettings_cancelUrl
+        from .data_settings_product_id import DataSettings_productId
+        from .data_settings_success_url import DataSettings_successUrl
+
+        fields: dict[str, Callable[[Any], None]] = {
+            "allowPromoCodes": lambda n : setattr(self, 'allow_promo_codes', n.get_bool_value()),
+            "automaticTax": lambda n : setattr(self, 'automatic_tax', n.get_bool_value()),
+            "cancelUrl": lambda n : setattr(self, 'cancel_url', n.get_object_value(DataSettings_cancelUrl)),
+            "collectBillingAddress": lambda n : setattr(self, 'collect_billing_address', n.get_bool_value()),
+            "collectShippingAddress": lambda n : setattr(self, 'collect_shipping_address', n.get_bool_value()),
+            "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
+            "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
+            "pastDueEntitlements": lambda n : setattr(self, 'past_due_entitlements', n.get_bool_value()),
+            "productId": lambda n : setattr(self, 'product_id', n.get_object_value(DataSettings_productId)),
+            "successUrl": lambda n : setattr(self, 'success_url', n.get_object_value(DataSettings_successUrl)),
+            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
+        }
+        return fields
+    
+    def serialize(self,writer: SerializationWriter) -> None:
+        """
+        Serializes information the current object
+        param writer: Serialization writer to use to serialize this model
+        Returns: None
+        """
+        if writer is None:
+            raise TypeError("writer cannot be null.")
+        writer.write_bool_value("allowPromoCodes", self.allow_promo_codes)
+        writer.write_bool_value("automaticTax", self.automatic_tax)
+        writer.write_object_value("cancelUrl", self.cancel_url)
+        writer.write_bool_value("collectBillingAddress", self.collect_billing_address)
+        writer.write_bool_value("collectShippingAddress", self.collect_shipping_address)
+        writer.write_str_value("createdAt", self.created_at)
+        writer.write_str_value("id", self.id)
+        writer.write_str_value("organisation", self.organisation)
+        writer.write_bool_value("pastDueEntitlements", self.past_due_entitlements)
+        writer.write_object_value("productId", self.product_id)
+        writer.write_object_value("successUrl", self.success_url)
+        writer.write_str_value("updatedAt", self.updated_at)
+    
+

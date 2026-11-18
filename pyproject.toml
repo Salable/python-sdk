@@ -1,31 +1,81 @@
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "salable-sdk"
 version = "0.1.0"
 description = "Official Python SDK for the Salable API"
 readme = "README.md"
-license = { file = "LICENSE" }
-requires-python = ">=3.8"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 authors = [{ name = "Salable" }]
+keywords = ["salable", "sdk", "subscriptions", "billing", "entitlements"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
 dependencies = [
-    "microsoft-kiota-abstractions>=1.0.0",
-    "microsoft-kiota-http-httpx-library>=1.0.0",
-    "microsoft-kiota-serialization-json>=1.0.0",
-    "microsoft-kiota-serialization-text>=1.0.0",
-    "microsoft-kiota-serialization-form>=1.0.0",
-    "microsoft-kiota-serialization-multipart>=1.0.0",
+    "httpx>=0.27",
+    "microsoft-kiota-abstractions>=1.11.7",
+    "microsoft-kiota-http>=1.11.7",
+    "microsoft-kiota-serialization-json>=1.11.7",
+    "microsoft-kiota-serialization-text>=1.11.7",
+    "microsoft-kiota-serialization-form>=1.11.7",
+    "microsoft-kiota-serialization-multipart>=1.11.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
 ]
 
 [project.urls]
-Repository = "https://github.com/Salable/sdk-python"
+Homepage = "https://salable.app"
+Documentation = "https://github.com/Salable/python-sdk#readme"
+Repository = "https://github.com/Salable/python-sdk"
+Issues = "https://github.com/Salable/python-sdk/issues"
+Changelog = "https://github.com/Salable/python-sdk/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["salable*"]
-exclude = ["salable/sdk*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+salable = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore:GetQueryParameters is deprecated:DeprecationWarning",
+    "ignore:This class is deprecated. Please use the generic RequestConfiguration:DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["salable/__init__.py"]
+follow_imports = "skip"
 
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
