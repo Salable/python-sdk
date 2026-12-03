@@ -26,6 +26,7 @@ from .sdk.salable import Salable as SalableClient
 
 DEFAULT_BASE_URL = "https://salable.app"
 DEFAULT_TIMEOUT = 30.0
+PINNED_API_VERSION = "v1"
 _PRODUCT_NAME = "salable-python"
 
 
@@ -47,6 +48,7 @@ __version__ = version()
 __all__ = [
     "DEFAULT_BASE_URL",
     "DEFAULT_TIMEOUT",
+    "PINNED_API_VERSION",
     "ErrorResponseBody",
     "Salable",
     "__version__",
@@ -88,6 +90,24 @@ def _validate_base_url(base_url: str) -> str:
     return base_url.rstrip("/")
 
 
+def _resolve_api_version(api_version: str | None) -> str:
+    if api_version is None:
+        return PINNED_API_VERSION
+    chosen = api_version.strip()
+    if chosen == "":
+        raise ValueError("salable: api version is empty")
+    return chosen
+
+
+def _pin_version_header(client: httpx.AsyncClient, api_version: str) -> None:
+    """Send ``version`` on every request from this client, including a caller-supplied one."""
+
+    async def add_version(request: httpx.Request) -> None:
+        request.headers["version"] = api_version
+
+    client.event_hooks["request"].append(add_version)
+
+
 def _allowed_hosts(base_url: str) -> list[str]:
     hosts = ["salable.app"]
     host = urlparse(base_url).hostname
@@ -121,11 +141,13 @@ class Salable:
     Resource calls use the Kiota request builders on ``api``. Those methods are
     async and must be awaited. The default client calls ``https://salable.app``,
     times out after 30 seconds, retries 429, 503, and 504, and sends a
-    ``salable-python/<version>`` User-Agent.
+    ``salable-python/<version>`` User-Agent. Every request sends the API
+    version on the ``version`` header. The default is ``v1``. Pass ``version``
+    to send another version string.
 
     A client passed as ``http_client`` replaces the default timeout, retries,
-    and User-Agent. ``transport`` sits under that default middleware and is for
-    tests. Do not pass both.
+    and User-Agent. It still sends the version header. ``transport`` sits under
+    that default middleware and is for tests. Do not pass both.
     """
 
     def __init__(
@@ -135,6 +157,7 @@ class Salable:
         base_url: str | None = None,
         http_client: httpx.AsyncClient | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        version: str | None = None,
     ) -> None:
         if api_key.strip() == "":
             raise ValueError("salable: api key is required")
@@ -143,10 +166,12 @@ class Salable:
         if http_client is not None and not isinstance(http_client, httpx.AsyncClient):
             raise TypeError("salable: http client must be an httpx.AsyncClient")
 
+        self.api_version = _resolve_api_version(version)
         origin = _validate_base_url(base_url if base_url is not None else DEFAULT_BASE_URL)
         self._http_client = (
             http_client if http_client is not None else _default_http_client(transport)
         )
+        _pin_version_header(self._http_client, self.api_version)
         auth_provider = ApiKeyAuthenticationProvider(
             KeyLocation.Header,
             f"Bearer {api_key}",
