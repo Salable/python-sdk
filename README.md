@@ -53,7 +53,18 @@ asyncio.run(main())
 
 Your API key is sent as a `Bearer` token on every request. Keep it out of source control.
 
-Pass `base_url` for another origin. Pass `http_client` for your own `httpx.AsyncClient`. A client passed as `http_client` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them. `aclose()` closes that client too.
+The default version is `v1`, the release pin. Every request sends that value on the `version` header, and the client reports it on `api_version`. Moving the pin is a new release.
+
+Pass `version` with the version string you want. The client sends that string on the `version` header of every request. The server answers with that version's routes, or falls back to any version it determines to be stable when the version is unknown or not yet live. The same call works for any later version identifier. No SDK change is required when a new version ships.
+
+```python
+salable = Salable("your-api-key", version="version number")
+# e.g. v1, v2, v3, or any version the server supports
+```
+
+Before you switch, read the OpenAPI description for the version you are passing. The published spec is `https://salable.app/openapi.yaml`. Use that spec, or the spec for a later version once it is published, and confirm the routes and behaviour match what you need.
+
+Pass `base_url` for another origin. Pass `http_client` for your own `httpx.AsyncClient`. A client passed as `http_client` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them. It still sends the version header. `aclose()` closes that client too.
 
 ```python
 import httpx

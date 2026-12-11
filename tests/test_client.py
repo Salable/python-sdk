@@ -16,6 +16,7 @@ from kiota_http.middleware.user_agent_handler import UserAgentHandler
 
 from salable import (
     DEFAULT_TIMEOUT,
+    PINNED_API_VERSION,
     ErrorResponseBody,
     Salable,
     version,
@@ -42,6 +43,106 @@ def test_rejects_empty_api_key() -> None:
     for api_key in ("", "   "):
         with pytest.raises(ValueError, match="api key is required"):
             Salable(api_key)
+
+
+def test_rejects_empty_api_version() -> None:
+    with pytest.raises(ValueError, match="api version is empty"):
+        Salable("key", version="  ")
+
+
+async def test_default_client_sends_pinned_version(
+    open_client: Callable[..., Salable],
+) -> None:
+    seen: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["version"] = request.headers.get("version", "")
+        seen["auth"] = request.headers.get("Authorization", "")
+        return httpx.Response(
+            200,
+            headers={"Content-Type": "application/json"},
+            json={"data": [], "hasMore": False},
+        )
+
+    client = open_client("secret-key", transport=httpx.MockTransport(handler))
+    await client.api.products.get()
+
+    assert client.api_version == PINNED_API_VERSION
+    assert seen["version"] == PINNED_API_VERSION
+    assert seen["auth"] == "Bearer secret-key"
+
+
+async def test_version_sends_chosen_string(open_client: Callable[..., Salable]) -> None:
+    seen: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["version"] = request.headers.get("version", "")
+        seen["auth"] = request.headers.get("Authorization", "")
+        return httpx.Response(
+            200,
+            headers={"Content-Type": "application/json"},
+            json={"data": [], "hasMore": False},
+        )
+
+    client = open_client("secret-key", version="v2", transport=httpx.MockTransport(handler))
+    await client.api.products.get()
+
+    assert client.api_version == "v2"
+    assert seen["version"] == "v2"
+    assert seen["auth"] == "Bearer secret-key"
+
+
+async def test_two_clients_send_their_own_versions() -> None:
+    seen: list[tuple[str, str]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(
+            (
+                request.headers.get("version", ""),
+                request.headers.get("Authorization", ""),
+            )
+        )
+        return httpx.Response(
+            200,
+            headers={"Content-Type": "application/json"},
+            json={"data": [], "hasMore": False},
+        )
+
+    transport = httpx.MockTransport(handler)
+    other = httpx.MockTransport(handler)
+    first = Salable("first-key", transport=transport)
+    second = Salable("second-key", version="v2", transport=other)
+    try:
+        await first.api.products.get()
+        await second.api.products.get()
+    finally:
+        await first.aclose()
+        await second.aclose()
+
+    assert seen == [("v1", "Bearer first-key"), ("v2", "Bearer second-key")]
+
+
+async def test_custom_http_client_sends_version_header() -> None:
+    seen: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["version"] = request.headers.get("version", "")
+        seen["auth"] = request.headers.get("Authorization", "")
+        return httpx.Response(
+            200,
+            headers={"Content-Type": "application/json"},
+            json={"data": [], "hasMore": False},
+        )
+
+    custom = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    client = Salable("secret-key", version="v2", http_client=custom)
+    try:
+        await client.api.products.get()
+    finally:
+        await client.aclose()
+
+    assert seen["version"] == "v2"
+    assert seen["auth"] == "Bearer secret-key"
 
 
 def test_rejects_invalid_base_url() -> None:
