@@ -9,9 +9,79 @@ on:
 permissions:
   contents: read
 
+# The follow-up run from the generated-client commit waits until this run
+# finishes, then checks the prepared spec.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  sync:
+    name: Prepare spec and commit generated client
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+    steps:
+      - name: Generate token
+        id: generate_token
+        if: vars.APP_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+
+      - uses: actions/checkout@v6
+        with:
+          token: ${{ steps.generate_token.outputs.token || github.token }}
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: microsoft/setup-kiota@v0.5.0
+        with:
+          version: v1.35.0
+
+      - name: Fetch the published OpenAPI document
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          curl -fsSL --fail \
+            https://salable.app/openapi.yaml \
+            -o openapi.yaml
+
+      - name: Prepare the spec and regenerate the client
+        run: |
+          ruby scripts/prepare-openapi.rb
+          ./scripts/generate.sh
+
+      - name: Commit prepared spec and generated client
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add openapi.yaml salable/sdk
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            git commit -m "fix: openapi spec updated"
+          else
+            git commit -m "chore: regenerate the Python client from the prepared OpenAPI description"
+          fi
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
   test:
     name: Test Python ${{ matrix.python-version }}
+    needs: sync
+    if: needs.sync.outputs.pushed != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -38,9 +108,15 @@ jobs:
 
   drift:
     name: Generated client matches pinned spec
+    needs: sync
+    if: needs.sync.outputs.pushed != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
 
       - uses: actions/setup-python@v5
         with:
@@ -50,8 +126,9 @@ jobs:
         with:
           version: v1.35.0
 
-      - name: Regenerate and fail on drift
+      - name: Prepare, regenerate, and fail on drift
         run: |
+          ruby scripts/prepare-openapi.rb
           ./scripts/generate.sh
           if [ -n "$(git status --porcelain)" ]; then
             git status --porcelain
@@ -61,11 +138,13 @@ jobs:
 
   release:
     name: Release
-    needs: [test, drift]
+    needs: [sync, test, drift]
+    if: |
+      always() &&
+      needs.sync.outputs.pushed != 'true' &&
+      needs.test.result == 'success' &&
+      needs.drift.result == 'success'
     runs-on: ubuntu-latest
-    concurrency:
-      group: release-${{ github.ref }}
-      cancel-in-progress: false
     permissions:
       contents: write
     outputs:
@@ -92,40 +171,6 @@ jobs:
 
       - name: Install semantic-release
         run: pip install "python-semantic-release==10.7.0" build
-
-      - uses: microsoft/setup-kiota@v0.5.0
-        if: github.event_name == 'workflow_dispatch'
-        with:
-          version: v1.35.0
-
-      - name: Fetch OpenAPI spec
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          curl -fsSL --fail \
-            https://salable.app/openapi.yaml \
-            -o openapi.yaml
-          SOURCE=openapi.yaml ruby scripts/prepare-openapi.rb
-
-      - name: Generate SDK with Kiota
-        if: github.event_name == 'workflow_dispatch'
-        run: ./scripts/generate.sh
-
-      - name: Test generated client
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          pip install -e ".[dev]"
-          ruff check salable/__init__.py tests
-          ruff format --check salable/__init__.py tests
-          mypy
-          pytest -q
-
-      - name: Commit for semantic release
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A openapi.yaml salable/sdk
-          git commit --allow-empty -m "fix: openapi spec updated"
 
       - name: Release
         id: release
