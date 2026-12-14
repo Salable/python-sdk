@@ -1188,6 +1188,10 @@ components:
                                 type: 'string'
                               value:
                                 type: 'string'
+                              name:
+                                anyOf:
+                                  - type: 'null'
+                                  - type: 'string'
                               stripeCustomerId:
                                 anyOf:
                                   - type: 'null'
@@ -1204,6 +1208,7 @@ components:
                               - 'id'
                               - 'organisation'
                               - 'value'
+                              - 'name'
                               - 'stripeCustomerId'
                               - 'emailAddress'
                               - 'createdAt'
@@ -2363,6 +2368,10 @@ components:
                     type: 'string'
                   value:
                     type: 'string'
+                  name:
+                    type:
+                      - 'string'
+                      - 'null'
                   stripeCustomerId:
                     type:
                       - 'string'
@@ -2379,6 +2388,7 @@ components:
                   - 'id'
                   - 'organisation'
                   - 'value'
+                  - 'name'
                   - 'stripeCustomerId'
                   - 'emailAddress'
                   - 'createdAt'
@@ -2489,6 +2499,10 @@ components:
                   type: 'string'
                 value:
                   type: 'string'
+                name:
+                  type:
+                    - 'string'
+                    - 'null'
                 stripeCustomerId:
                   type:
                     - 'string'
@@ -2505,6 +2519,7 @@ components:
                 - 'id'
                 - 'organisation'
                 - 'value'
+                - 'name'
                 - 'stripeCustomerId'
                 - 'emailAddress'
                 - 'createdAt'
@@ -4365,6 +4380,10 @@ components:
                     type: 'string'
                   value:
                     type: 'string'
+                  name:
+                    type:
+                      - 'string'
+                      - 'null'
                   stripeCustomerId:
                     type:
                       - 'string'
@@ -4381,6 +4400,7 @@ components:
                   - 'id'
                   - 'organisation'
                   - 'value'
+                  - 'name'
                   - 'stripeCustomerId'
                   - 'emailAddress'
                   - 'createdAt'
@@ -4442,6 +4462,10 @@ components:
                   type: 'string'
                 value:
                   type: 'string'
+                name:
+                  type:
+                    - 'string'
+                    - 'null'
                 stripeCustomerId:
                   type:
                     - 'string'
@@ -4458,6 +4482,7 @@ components:
                 - 'id'
                 - 'organisation'
                 - 'value'
+                - 'name'
                 - 'stripeCustomerId'
                 - 'emailAddress'
                 - 'createdAt'
@@ -5844,6 +5869,10 @@ components:
                 type: 'string'
               value:
                 type: 'string'
+              name:
+                type:
+                  - 'string'
+                  - 'null'
               stripeCustomerId:
                 type:
                   - 'string'
@@ -6007,6 +6036,7 @@ components:
               - 'id'
               - 'organisation'
               - 'value'
+              - 'name'
               - 'stripeCustomerId'
               - 'emailAddress'
               - 'createdAt'
@@ -6044,6 +6074,10 @@ components:
               type: 'string'
             value:
               type: 'string'
+            name:
+              type:
+                - 'string'
+                - 'null'
             stripeCustomerId:
               type:
                 - 'string'
@@ -6056,19 +6090,15 @@ components:
               type: 'string'
             updatedAt:
               type: 'string'
-            name:
-              type:
-                - 'string'
-                - 'null'
           required:
             - 'id'
             - 'organisation'
             - 'value'
+            - 'name'
             - 'stripeCustomerId'
             - 'emailAddress'
             - 'createdAt'
             - 'updatedAt'
-            - 'name'
       required:
         - 'type'
         - 'data'
@@ -6088,6 +6118,10 @@ components:
               type: 'string'
             value:
               type: 'string'
+            name:
+              type:
+                - 'string'
+                - 'null'
             stripeCustomerId:
               type:
                 - 'string'
@@ -6386,6 +6420,7 @@ components:
             - 'id'
             - 'organisation'
             - 'value'
+            - 'name'
             - 'stripeCustomerId'
             - 'emailAddress'
             - 'createdAt'
@@ -6675,6 +6710,10 @@ components:
                     type: 'string'
                   value:
                     type: 'string'
+                  name:
+                    type:
+                      - 'string'
+                      - 'null'
                   stripeCustomerId:
                     type:
                       - 'string'
@@ -6691,6 +6730,7 @@ components:
                   - 'id'
                   - 'organisation'
                   - 'value'
+                  - 'name'
                   - 'stripeCustomerId'
                   - 'emailAddress'
                   - 'createdAt'
@@ -6752,6 +6792,10 @@ components:
                   type: 'string'
                 value:
                   type: 'string'
+                name:
+                  type:
+                    - 'string'
+                    - 'null'
                 stripeCustomerId:
                   type:
                     - 'string'
@@ -6768,6 +6812,7 @@ components:
                 - 'id'
                 - 'organisation'
                 - 'value'
+                - 'name'
                 - 'stripeCustomerId'
                 - 'emailAddress'
                 - 'createdAt'
@@ -7293,6 +7338,10 @@ components:
                   type: 'string'
                 value:
                   type: 'string'
+                name:
+                  type:
+                    - 'string'
+                    - 'null'
                 stripeCustomerId:
                   type:
                     - 'string'
@@ -7309,6 +7358,7 @@ components:
                 - 'id'
                 - 'organisation'
                 - 'value'
+                - 'name'
                 - 'stripeCustomerId'
                 - 'emailAddress'
                 - 'createdAt'
@@ -7621,6 +7671,10 @@ components:
                     type: 'string'
                   value:
                     type: 'string'
+                  name:
+                    type:
+                      - 'string'
+                      - 'null'
                   stripeCustomerId:
                     type:
                       - 'string'
@@ -7637,6 +7691,7 @@ components:
                   - 'id'
                   - 'organisation'
                   - 'value'
+                  - 'name'
                   - 'stripeCustomerId'
                   - 'emailAddress'
                   - 'createdAt'
@@ -8086,6 +8141,10 @@ components:
                   type: 'string'
                 value:
                   type: 'string'
+                name:
+                  type:
+                    - 'string'
+                    - 'null'
                 stripeCustomerId:
                   type:
                     - 'string'
@@ -8102,6 +8161,7 @@ components:
                 - 'id'
                 - 'organisation'
                 - 'value'
+                - 'name'
                 - 'stripeCustomerId'
                 - 'emailAddress'
                 - 'createdAt'
@@ -10877,6 +10937,19 @@ components:
                         required:
                           - 'kind'
                           - 'proposal'
+                      - additionalProperties: false
+                        description: 'A past proposal that can no longer be applied because its schema has changed since it was drafted.'
+                        type: 'object'
+                        properties:
+                          kind:
+                            const: 'outdated_proposal'
+                            type: 'string'
+                          proposalKind:
+                            description: 'The kind of the stored proposal that no longer satisfies its schema and must be regenerated before it can be applied.'
+                            type: 'string'
+                        required:
+                          - 'kind'
+                          - 'proposalKind'
                       - type: 'object'
                         properties:
                           kind:
@@ -11317,6 +11390,19 @@ components:
                                 required:
                                   - 'kind'
                                   - 'proposal'
+                              - additionalProperties: false
+                                description: 'A past proposal that can no longer be applied because its schema has changed since it was drafted.'
+                                type: 'object'
+                                properties:
+                                  kind:
+                                    const: 'outdated_proposal'
+                                    type: 'string'
+                                  proposalKind:
+                                    description: 'The kind of the stored proposal that no longer satisfies its schema and must be regenerated before it can be applied.'
+                                    type: 'string'
+                                required:
+                                  - 'kind'
+                                  - 'proposalKind'
                               - type: 'object'
                                 properties:
                                   kind:
@@ -11594,12 +11680,15 @@ components:
             name:
               type: 'string'
               minLength: 1
+              maxLength: 191
             slug:
               type: 'string'
               minLength: 1
+              maxLength: 191
               pattern: '^[a-z0-9_]+$'
             nickname:
               type: 'string'
+              maxLength: 191
               default: ''
             priceType:
               type: 'string'
@@ -11662,12 +11751,15 @@ components:
             name:
               type: 'string'
               minLength: 1
+              maxLength: 191
             slug:
               type: 'string'
               minLength: 1
+              maxLength: 191
               pattern: '^[a-z0-9_]+$'
             nickname:
               type: 'string'
+              maxLength: 191
               default: ''
             priceType:
               type: 'string'
@@ -11735,12 +11827,15 @@ components:
             name:
               type: 'string'
               minLength: 1
+              maxLength: 191
             slug:
               type: 'string'
               minLength: 1
+              maxLength: 191
               pattern: '^[a-z0-9_]+$'
             nickname:
               type: 'string'
+              maxLength: 191
               default: ''
             priceType:
               type: 'string'
@@ -11775,6 +11870,7 @@ components:
             meterSlug:
               type: 'string'
               minLength: 1
+              maxLength: 100
               pattern: '^[a-z0-9_]+$'
             tiersMode:
               anyOf:
@@ -11787,6 +11883,7 @@ components:
               type: 'integer'
               minimum: 1
             unitLabel:
+              maxLength: 191
               type:
                 - 'string'
                 - 'null'
@@ -11812,12 +11909,15 @@ components:
             name:
               type: 'string'
               minLength: 1
+              maxLength: 191
             slug:
               type: 'string'
               minLength: 1
+              maxLength: 191
               pattern: '^[a-z0-9_]+$'
             nickname:
               type: 'string'
+              maxLength: 191
               default: ''
             priceType:
               type: 'string'
@@ -11866,6 +11966,7 @@ components:
             tokenSlug:
               type: 'string'
               minLength: 1
+              maxLength: 191
               pattern: '^[a-z0-9_]+$'
             tokenQuantity:
               type: 'integer'
@@ -11949,12 +12050,15 @@ components:
               name:
                 type: 'string'
                 minLength: 1
+                maxLength: 191
               slug:
                 type: 'string'
                 minLength: 1
+                maxLength: 191
                 pattern: '^[a-z0-9_]+$'
               nickname:
                 type: 'string'
+                maxLength: 191
                 default: ''
               priceType:
                 type: 'string'
@@ -12005,16 +12109,19 @@ components:
                   - 'string'
                   - 'null'
                 minLength: 1
+                maxLength: 100
                 pattern: '^[a-z0-9_]+$'
               unitLabel:
                 type:
                   - 'string'
                   - 'null'
+                maxLength: 191
               tokenSlug:
                 type:
                   - 'string'
                   - 'null'
                 minLength: 1
+                maxLength: 191
                 pattern: '^[a-z0-9_]+$'
               tokenQuantity:
                 type:
@@ -13184,9 +13291,21 @@ components:
           minItems: 1
           maxItems: 500
           description: 'The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.'
+        prorate:
+          type: 'boolean'
+          default: true
+          description: 'For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.'
       required:
         - 'action'
         - 'subscriptionIds'
+      additionalProperties: false
+      $schema: 'http://json-schema.org/draft-07/schema#'
+    CancelSubscriptionRequestSchema:
+      type: 'object'
+      properties:
+        prorate:
+          type: 'boolean'
+          description: 'Whether Stripe should create a prorated refund when the subscription is canceled. Defaults to true when omitted. Not applicable for Salable Only and Perpetual Subscriptions.'
       additionalProperties: false
       $schema: 'http://json-schema.org/draft-07/schema#'
     BatchCartActionsRequestSchema:
@@ -13489,6 +13608,9 @@ components:
     UpdateOwnerRequestSchema:
       type: 'object'
       properties:
+        name:
+          type: 'string'
+          description: 'A readable name to identify the owner.'
         value:
           type: 'string'
           minLength: 1
@@ -13517,6 +13639,7 @@ components:
       properties:
         name:
           type: 'string'
+          description: 'A readable name to identify the owner.'
         value:
           type: 'string'
           minLength: 1
@@ -14073,7 +14196,7 @@ paths:
       tags:
         - 'Carts'
       summary: 'List Carts'
-      description: 'Returns a list of active carts in reverse chronological order by creation date.'
+      description: 'Returns a list of active carts. By default, carts are sorted by creation date in descending order.'
       operationId: 'listCarts'
       parameters:
         - name: 'expand'
@@ -14135,6 +14258,12 @@ paths:
           schema:
             type: 'string'
           description: 'Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc, status:asc, status:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -15339,6 +15468,12 @@ paths:
           required: false
           schema:
             type: 'string'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -15805,7 +15940,7 @@ paths:
         - 'Events'
       summary: 'List Events'
       operationId: 'listEvents'
-      description: 'Response is sorted by createdAt in descending order.'
+      description: 'By default, the response is sorted by createdAt in descending order.'
       parameters:
         - name: 'types'
           in: 'query'
@@ -15839,6 +15974,12 @@ paths:
           required: false
           schema:
             type: 'string'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, type:asc, type:desc, createdAt:asc, createdAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -15997,6 +16138,12 @@ paths:
           required: false
           schema:
             type: 'string'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, granteeId:asc, granteeId:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -16354,6 +16501,12 @@ paths:
                 - 'owner'
           style: 'form'
           explode: false
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -17257,6 +17410,12 @@ paths:
           required: false
           schema:
             type: 'string'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, value:asc, value:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -18022,6 +18181,12 @@ paths:
             enum:
               - 'true'
               - 'false'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -18710,7 +18875,7 @@ paths:
         - 'Products'
       operationId: 'listProducts'
       summary: 'List Products'
-      description: 'Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.'
+      description: 'Returns a list of your products. By default, products are sorted by `createdAt` in descending order.'
       parameters:
         - name: 'expand'
           in: 'query'
@@ -18752,6 +18917,12 @@ paths:
               - 'true'
               - 'false'
           description: 'When set to `true`, includes archived products in the results. Defaults to `false`.'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'limit'
           in: 'query'
           required: false
@@ -19248,6 +19419,7 @@ paths:
           required: false
           schema:
             type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc.'
         - name: 'owner'
           in: 'query'
           required: false
@@ -19850,6 +20022,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponseBody'
+        '409':
+          description: 'Conflict'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseBody'
         '429':
           description: 'Rate limit exceeded'
           content:
@@ -19867,7 +20045,7 @@ paths:
         - 'Subscriptions'
       summary: 'List Subscriptions'
       operationId: 'listSubscriptions'
-      description: 'Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.'
+      description: 'Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.'
       parameters:
         - name: 'owner'
           in: 'query'
@@ -19938,7 +20116,7 @@ paths:
           required: false
           schema:
             type: 'string'
-          description: 'Sort results by a field and direction. Format: `field:direction` (eg `createdAt:asc`).'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, stripeSubscriptionId:asc, stripeSubscriptionId:desc, owner:asc, owner:desc, status:asc, status:desc, cancelAtPeriodEnd:asc, cancelAtPeriodEnd:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
         - name: 'search'
           in: 'query'
           required: false
@@ -20184,6 +20362,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponseBody'
+        '409':
+          description: 'Conflict'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseBody'
         '429':
           description: 'Rate limit exceeded'
           content:
@@ -20402,10 +20586,15 @@ paths:
       tags:
         - 'Subscriptions'
       summary: 'Cancel Subscription'
-      description: 'Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.'
+      description: 'Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.'
       operationId: 'cancelSubscription'
       parameters:
         - $ref: '#/components/parameters/ResourceIdPathParam'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelSubscriptionRequestSchema'
       responses:
         '204':
           description: 'Successfully canceled subscription'
@@ -20456,7 +20645,7 @@ paths:
       tags:
         - 'Subscriptions'
       summary: 'Batch Subscription Actions'
-      description: 'Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).'
+      description: 'Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).'
       operationId: 'batchSubscriptionActions'
       requestBody:
         required: true
@@ -21054,6 +21243,10 @@ paths:
                             type: 'string'
                           value:
                             type: 'string'
+                          name:
+                            type:
+                              - 'string'
+                              - 'null'
                           stripeCustomerId:
                             type:
                               - 'string'
@@ -21070,6 +21263,7 @@ paths:
                           - 'id'
                           - 'organisation'
                           - 'value'
+                          - 'name'
                           - 'stripeCustomerId'
                           - 'emailAddress'
                           - 'createdAt'
@@ -22513,7 +22707,7 @@ paths:
         - 'Webhooks'
       summary: 'List Webhook Destinations'
       operationId: 'listWebhookDestinations'
-      description: 'Response is sorted by createdAt in descending order. The pagination is cursor based.'
+      description: 'Response defaults to createdAt in descending order. The pagination is cursor based.'
       parameters:
         - name: 'expand'
           in: 'query'
@@ -22523,9 +22717,33 @@ paths:
             items:
               type: 'string'
               enum:
-                - 'destinations'
+                - 'eventTypes'
           style: 'form'
           explode: false
+        - name: 'after'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.'
+        - name: 'before'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.'
+        - name: 'sort'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, url:asc, url:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.'
+        - name: 'limit'
+          in: 'query'
+          required: false
+          schema:
+            type: 'string'
+          description: 'The number of records returned in a response. Value between 1 and 100. Defaults to 25.'
       responses:
         '200':
           description: 'Successfully retrieved webhook destinations'
