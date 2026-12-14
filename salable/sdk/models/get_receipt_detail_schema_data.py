@@ -5,11 +5,11 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_receipt_detail_schema_data_owner import GetReceiptDetailSchema_data_owner
-    from .get_receipt_detail_schema_data_receipt_items import GetReceiptDetailSchema_data_receiptItems
+    from .get_receipt_detail_schema_data_owner import GetReceiptDetailSchemaDataOwner
+    from .receipt_items_list import ReceiptItemsList
 
 @dataclass
-class GetReceiptDetailSchema_data(AdditionalDataHolder, Parsable):
+class GetReceiptDetailSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -20,45 +20,45 @@ class GetReceiptDetailSchema_data(AdditionalDataHolder, Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The owner property
-    owner: Optional[GetReceiptDetailSchema_data_owner] = None
+    owner: Optional[GetReceiptDetailSchemaDataOwner] = None
     # The ownerId property
     owner_id: Optional[str] = None
     # The receiptItems property
-    receipt_items: Optional[GetReceiptDetailSchema_data_receiptItems] = None
+    receipt_items: Optional[ReceiptItemsList] = None
     # The subscriptionId property
     subscription_id: Optional[str] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetReceiptDetailSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetReceiptDetailSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetReceiptDetailSchema_data
+        Returns: GetReceiptDetailSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetReceiptDetailSchema_data()
+        return GetReceiptDetailSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_receipt_detail_schema_data_owner import GetReceiptDetailSchema_data_owner
-        from .get_receipt_detail_schema_data_receipt_items import GetReceiptDetailSchema_data_receiptItems
+        from .get_receipt_detail_schema_data_owner import GetReceiptDetailSchemaDataOwner
+        from .receipt_items_list import ReceiptItemsList
 
-        from .get_receipt_detail_schema_data_owner import GetReceiptDetailSchema_data_owner
-        from .get_receipt_detail_schema_data_receipt_items import GetReceiptDetailSchema_data_receiptItems
+        from .get_receipt_detail_schema_data_owner import GetReceiptDetailSchemaDataOwner
+        from .receipt_items_list import ReceiptItemsList
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetReceiptDetailSchema_data_owner)),
+            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetReceiptDetailSchemaDataOwner)),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
-            "receiptItems": lambda n : setattr(self, 'receipt_items', n.get_object_value(GetReceiptDetailSchema_data_receiptItems)),
+            "receiptItems": lambda n : setattr(self, 'receipt_items', n.get_object_value(ReceiptItemsList)),
             "subscriptionId": lambda n : setattr(self, 'subscription_id', n.get_str_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }

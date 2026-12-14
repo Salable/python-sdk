@@ -34,7 +34,7 @@ class CartsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,sort*,status}", path_parameters)
     
     def by_id(self,id: str) -> CartsItemRequestBuilder:
         """
@@ -52,7 +52,7 @@ class CartsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[CartsRequestBuilderGetQueryParameters]] = None) -> Optional[GetCartListSchema]:
         """
-        Returns a list of active carts in reverse chronological order by creation date.
+        Returns a list of active carts. By default, carts are sorted by creation date in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GetCartListSchema]
         """
@@ -64,6 +64,8 @@ class CartsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -91,6 +93,8 @@ class CartsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -103,7 +107,7 @@ class CartsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[CartsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns a list of active carts in reverse chronological order by creation date.
+        Returns a list of active carts. By default, carts are sorted by creation date in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -149,7 +153,7 @@ class CartsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class CartsRequestBuilderGetQueryParameters():
         """
-        Returns a list of active carts in reverse chronological order by creation date.
+        Returns a list of active carts. By default, carts are sorted by creation date in descending order.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -173,6 +177,8 @@ class CartsRequestBuilder(BaseRequestBuilder):
                 return "owner"
             if original_name == "search":
                 return "search"
+            if original_name == "sort":
+                return "sort"
             if original_name == "status":
                 return "status"
             return original_name
@@ -187,7 +193,7 @@ class CartsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Filter by owner ID. Accepts a comma-separated list of owner IDs.
         owner: Optional[list[str]] = None
@@ -197,6 +203,9 @@ class CartsRequestBuilder(BaseRequestBuilder):
 
         # Search carts by ID.
         search: Optional[str] = None
+
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc, status:asc, status:desc.
+        sort: Optional[str] = None
 
         # Filter by cart status. Accepts a comma-separated list. One of `active`, `abandoned`, `complete`.
         status: list[GetStatusQueryParameterType] = field(default_factory=list)

@@ -32,7 +32,7 @@ class GroupsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*,sort*}", path_parameters)
     
     def by_id(self,id: str) -> GroupsItemRequestBuilder:
         """
@@ -62,6 +62,8 @@ class GroupsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -89,6 +91,8 @@ class GroupsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -147,13 +151,16 @@ class GroupsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Filter by owner ID or value.
         owner: Optional[str] = None
 
         # Search by group name.
         search: Optional[str] = None
+
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+        sort: Optional[str] = None
 
     
     @dataclass

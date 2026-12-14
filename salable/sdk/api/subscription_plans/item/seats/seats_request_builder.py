@@ -15,7 +15,7 @@ from warnings import warn
 
 if TYPE_CHECKING:
     from .....models.error_response_body import ErrorResponseBody
-    from .seats_put_request_body import SeatsPutRequestBody
+    from .....models.put import Put
 
 class SeatsRequestBuilder(BaseRequestBuilder):
     """
@@ -30,7 +30,7 @@ class SeatsRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/api/subscription-plans/{id}/seats", path_parameters)
     
-    async def put(self,body: SeatsPutRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
+    async def put(self,body: Put, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
         Updates the seat quantity on a per-seat subscription plan. The new quantity must be within the line item's minimum and maximum limits and cannot be less than the number of current grantees on the group.
         param body: The request body
@@ -57,7 +57,7 @@ class SeatsRequestBuilder(BaseRequestBuilder):
             raise Exception("Http core is null") 
         return await self.request_adapter.send_no_response_content_async(request_info, error_mapping)
     
-    def to_put_request_information(self,body: SeatsPutRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_put_request_information(self,body: Put, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Updates the seat quantity on a per-seat subscription plan. The new quantity must be within the line item's minimum and maximum limits and cannot be less than the number of current grantees on the group.
         param body: The request body

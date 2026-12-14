@@ -5,14 +5,14 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .batch_receipt_actions_response_schema_data_results import BatchReceiptActionsResponseSchema_data_results
+    from .data_results import DataResults
 
 @dataclass
-class BatchReceiptActionsResponseSchema_data(Parsable):
+class BatchReceiptActionsResponseSchemaData(Parsable):
     # The failed property
     failed: Optional[float] = None
     # The results property
-    results: Optional[list[BatchReceiptActionsResponseSchema_data_results]] = None
+    results: Optional[list[DataResults]] = None
     # The skipped property
     skipped: Optional[float] = None
     # The succeeded property
@@ -21,28 +21,28 @@ class BatchReceiptActionsResponseSchema_data(Parsable):
     total: Optional[float] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> BatchReceiptActionsResponseSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> BatchReceiptActionsResponseSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: BatchReceiptActionsResponseSchema_data
+        Returns: BatchReceiptActionsResponseSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return BatchReceiptActionsResponseSchema_data()
+        return BatchReceiptActionsResponseSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .batch_receipt_actions_response_schema_data_results import BatchReceiptActionsResponseSchema_data_results
+        from .data_results import DataResults
 
-        from .batch_receipt_actions_response_schema_data_results import BatchReceiptActionsResponseSchema_data_results
+        from .data_results import DataResults
 
         fields: dict[str, Callable[[Any], None]] = {
             "failed": lambda n : setattr(self, 'failed', n.get_float_value()),
-            "results": lambda n : setattr(self, 'results', n.get_collection_of_object_values(BatchReceiptActionsResponseSchema_data_results)),
+            "results": lambda n : setattr(self, 'results', n.get_collection_of_object_values(DataResults)),
             "skipped": lambda n : setattr(self, 'skipped', n.get_float_value()),
             "succeeded": lambda n : setattr(self, 'succeeded', n.get_float_value()),
             "total": lambda n : setattr(self, 'total', n.get_float_value()),

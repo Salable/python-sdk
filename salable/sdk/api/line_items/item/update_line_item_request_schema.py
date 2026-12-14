@@ -5,24 +5,24 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from ....models.update_line_item_request_schema_member1 import UpdateLineItemRequestSchemaMember1
-    from ....models.update_line_item_request_schema_member2 import UpdateLineItemRequestSchemaMember2
-    from ....models.update_line_item_request_schema_member3 import UpdateLineItemRequestSchemaMember3
-    from ....models.update_line_item_request_schema_member4 import UpdateLineItemRequestSchemaMember4
+    from ....models.update_line_item_request_schema_flat_rate import UpdateLineItemRequestSchemaFlatRate
+    from ....models.update_line_item_request_schema_metered import UpdateLineItemRequestSchemaMetered
+    from ....models.update_line_item_request_schema_per_seat import UpdateLineItemRequestSchemaPerSeat
+    from ....models.update_line_item_request_schema_token import UpdateLineItemRequestSchemaToken
 
 @dataclass
 class UpdateLineItemRequestSchema(ComposedTypeWrapper, Parsable):
     """
-    Composed type wrapper for classes UpdateLineItemRequestSchemaMember1, UpdateLineItemRequestSchemaMember2, UpdateLineItemRequestSchemaMember3, UpdateLineItemRequestSchemaMember4
+    Composed type wrapper for classes UpdateLineItemRequestSchemaFlatRate, UpdateLineItemRequestSchemaMetered, UpdateLineItemRequestSchemaPerSeat, UpdateLineItemRequestSchemaToken
     """
-    # Composed type representation for type UpdateLineItemRequestSchemaMember1
-    update_line_item_request_schema_member1: Optional[UpdateLineItemRequestSchemaMember1] = None
-    # Composed type representation for type UpdateLineItemRequestSchemaMember2
-    update_line_item_request_schema_member2: Optional[UpdateLineItemRequestSchemaMember2] = None
-    # Composed type representation for type UpdateLineItemRequestSchemaMember3
-    update_line_item_request_schema_member3: Optional[UpdateLineItemRequestSchemaMember3] = None
-    # Composed type representation for type UpdateLineItemRequestSchemaMember4
-    update_line_item_request_schema_member4: Optional[UpdateLineItemRequestSchemaMember4] = None
+    # Composed type representation for type UpdateLineItemRequestSchemaFlatRate
+    update_line_item_request_schema_flat_rate: Optional[UpdateLineItemRequestSchemaFlatRate] = None
+    # Composed type representation for type UpdateLineItemRequestSchemaMetered
+    update_line_item_request_schema_metered: Optional[UpdateLineItemRequestSchemaMetered] = None
+    # Composed type representation for type UpdateLineItemRequestSchemaPerSeat
+    update_line_item_request_schema_per_seat: Optional[UpdateLineItemRequestSchemaPerSeat] = None
+    # Composed type representation for type UpdateLineItemRequestSchemaToken
+    update_line_item_request_schema_token: Optional[UpdateLineItemRequestSchemaToken] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> UpdateLineItemRequestSchema:
@@ -34,18 +34,18 @@ class UpdateLineItemRequestSchema(ComposedTypeWrapper, Parsable):
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
         result = UpdateLineItemRequestSchema()
-        from ....models.update_line_item_request_schema_member1 import UpdateLineItemRequestSchemaMember1
+        from ....models.update_line_item_request_schema_flat_rate import UpdateLineItemRequestSchemaFlatRate
 
-        result.update_line_item_request_schema_member1 = UpdateLineItemRequestSchemaMember1()
-        from ....models.update_line_item_request_schema_member2 import UpdateLineItemRequestSchemaMember2
+        result.update_line_item_request_schema_flat_rate = UpdateLineItemRequestSchemaFlatRate()
+        from ....models.update_line_item_request_schema_metered import UpdateLineItemRequestSchemaMetered
 
-        result.update_line_item_request_schema_member2 = UpdateLineItemRequestSchemaMember2()
-        from ....models.update_line_item_request_schema_member3 import UpdateLineItemRequestSchemaMember3
+        result.update_line_item_request_schema_metered = UpdateLineItemRequestSchemaMetered()
+        from ....models.update_line_item_request_schema_per_seat import UpdateLineItemRequestSchemaPerSeat
 
-        result.update_line_item_request_schema_member3 = UpdateLineItemRequestSchemaMember3()
-        from ....models.update_line_item_request_schema_member4 import UpdateLineItemRequestSchemaMember4
+        result.update_line_item_request_schema_per_seat = UpdateLineItemRequestSchemaPerSeat()
+        from ....models.update_line_item_request_schema_token import UpdateLineItemRequestSchemaToken
 
-        result.update_line_item_request_schema_member4 = UpdateLineItemRequestSchemaMember4()
+        result.update_line_item_request_schema_token = UpdateLineItemRequestSchemaToken()
         return result
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
@@ -53,13 +53,13 @@ class UpdateLineItemRequestSchema(ComposedTypeWrapper, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from ....models.update_line_item_request_schema_member1 import UpdateLineItemRequestSchemaMember1
-        from ....models.update_line_item_request_schema_member2 import UpdateLineItemRequestSchemaMember2
-        from ....models.update_line_item_request_schema_member3 import UpdateLineItemRequestSchemaMember3
-        from ....models.update_line_item_request_schema_member4 import UpdateLineItemRequestSchemaMember4
+        from ....models.update_line_item_request_schema_flat_rate import UpdateLineItemRequestSchemaFlatRate
+        from ....models.update_line_item_request_schema_metered import UpdateLineItemRequestSchemaMetered
+        from ....models.update_line_item_request_schema_per_seat import UpdateLineItemRequestSchemaPerSeat
+        from ....models.update_line_item_request_schema_token import UpdateLineItemRequestSchemaToken
 
-        if self.update_line_item_request_schema_member1 or self.update_line_item_request_schema_member2 or self.update_line_item_request_schema_member3 or self.update_line_item_request_schema_member4:
-            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.update_line_item_request_schema_member1, self.update_line_item_request_schema_member2, self.update_line_item_request_schema_member3, self.update_line_item_request_schema_member4)
+        if self.update_line_item_request_schema_flat_rate or self.update_line_item_request_schema_metered or self.update_line_item_request_schema_per_seat or self.update_line_item_request_schema_token:
+            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.update_line_item_request_schema_flat_rate, self.update_line_item_request_schema_metered, self.update_line_item_request_schema_per_seat, self.update_line_item_request_schema_token)
         return {}
     
     def serialize(self,writer: SerializationWriter) -> None:
@@ -70,6 +70,6 @@ class UpdateLineItemRequestSchema(ComposedTypeWrapper, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value(None, self.update_line_item_request_schema_member1, self.update_line_item_request_schema_member2, self.update_line_item_request_schema_member3, self.update_line_item_request_schema_member4)
+        writer.write_object_value(None, self.update_line_item_request_schema_flat_rate, self.update_line_item_request_schema_metered, self.update_line_item_request_schema_per_seat, self.update_line_item_request_schema_token)
     
 

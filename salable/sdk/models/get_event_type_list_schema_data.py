@@ -5,16 +5,16 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_event_type_list_schema_data_event import GetEventTypeListSchema_data_event
+    from .get_event_type_list_schema_data_event import GetEventTypeListSchemaData_event
 
 @dataclass
-class GetEventTypeListSchema_data(Parsable):
+class GetEventTypeListSchemaData(Parsable):
     # The createdAt property
     created_at: Optional[str] = None
     # The deletedAt property
     deleted_at: Optional[str] = None
     # The event property
-    event: Optional[GetEventTypeListSchema_data_event] = None
+    event: Optional[GetEventTypeListSchemaData_event] = None
     # The id property
     id: Optional[str] = None
     # The organisation property
@@ -25,29 +25,29 @@ class GetEventTypeListSchema_data(Parsable):
     webhook_id: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventTypeListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventTypeListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetEventTypeListSchema_data
+        Returns: GetEventTypeListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetEventTypeListSchema_data()
+        return GetEventTypeListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_event_type_list_schema_data_event import GetEventTypeListSchema_data_event
+        from .get_event_type_list_schema_data_event import GetEventTypeListSchemaData_event
 
-        from .get_event_type_list_schema_data_event import GetEventTypeListSchema_data_event
+        from .get_event_type_list_schema_data_event import GetEventTypeListSchemaData_event
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "deletedAt": lambda n : setattr(self, 'deleted_at', n.get_str_value()),
-            "event": lambda n : setattr(self, 'event', n.get_object_value(GetEventTypeListSchema_data_event)),
+            "event": lambda n : setattr(self, 'event', n.get_object_value(GetEventTypeListSchemaData_event)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),

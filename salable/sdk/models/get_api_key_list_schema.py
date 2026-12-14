@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_api_key_list_schema_data import GetApiKeyListSchema_data
+    from .get_api_key_list_schema_data import GetApiKeyListSchemaData
 
 @dataclass
 class GetApiKeyListSchema(Parsable):
     # The data property
-    data: Optional[list[GetApiKeyListSchema_data]] = None
+    data: Optional[list[GetApiKeyListSchemaData]] = None
     # The hasMore property
     has_more: Optional[bool] = None
     # The nextCursor property
@@ -36,12 +36,12 @@ class GetApiKeyListSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_api_key_list_schema_data import GetApiKeyListSchema_data
+        from .get_api_key_list_schema_data import GetApiKeyListSchemaData
 
-        from .get_api_key_list_schema_data import GetApiKeyListSchema_data
+        from .get_api_key_list_schema_data import GetApiKeyListSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetApiKeyListSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetApiKeyListSchemaData)),
             "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
             "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "previousCursor": lambda n : setattr(self, 'previous_cursor', n.get_str_value()),

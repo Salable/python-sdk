@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetAiMessageListSchema_data_status(ComposedTypeWrapper, Parsable):
+class GetAiMessageListSchemaData_status(ComposedTypeWrapper, Parsable):
     """
     Composed type wrapper for classes str
     """
@@ -13,15 +13,15 @@ class GetAiMessageListSchema_data_status(ComposedTypeWrapper, Parsable):
     string: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetAiMessageListSchema_data_status:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetAiMessageListSchemaData_status:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetAiMessageListSchema_data_status
+        Returns: GetAiMessageListSchemaData_status
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        result = GetAiMessageListSchema_data_status()
+        result = GetAiMessageListSchemaData_status()
         if string_value := parse_node.get_str_value():
             result.string = string_value
         return result

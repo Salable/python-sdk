@@ -14,10 +14,10 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.api_payment_integrations_post import ApiPaymentIntegrationsPost
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_payment_integration_list_schema import GetPaymentIntegrationListSchema
     from .item.payment_integrations_item_request_builder import PaymentIntegrationsItemRequestBuilder
-    from .payment_integrations_post_request_body import PaymentIntegrationsPostRequestBody
 
 class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
     """
@@ -61,6 +61,7 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
             "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -71,7 +72,7 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetPaymentIntegrationListSchema, error_mapping)
     
-    async def post(self,body: PaymentIntegrationsPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
+    async def post(self,body: ApiPaymentIntegrationsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
         Create a new Stripe standard account for the organisation
         param body: The request body
@@ -89,6 +90,7 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
             "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -108,7 +110,7 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: PaymentIntegrationsPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: ApiPaymentIntegrationsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Create a new Stripe standard account for the organisation
         param body: The request body
@@ -143,7 +145,7 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
         before: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
     
     @dataclass

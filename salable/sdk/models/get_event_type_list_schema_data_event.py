@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetEventTypeListSchema_data_event(ComposedTypeWrapper, Parsable):
+class GetEventTypeListSchemaData_event(ComposedTypeWrapper, Parsable):
     """
     Composed type wrapper for classes str
     """
@@ -13,15 +13,15 @@ class GetEventTypeListSchema_data_event(ComposedTypeWrapper, Parsable):
     string: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventTypeListSchema_data_event:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventTypeListSchemaData_event:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetEventTypeListSchema_data_event
+        Returns: GetEventTypeListSchemaData_event
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        result = GetEventTypeListSchema_data_event()
+        result = GetEventTypeListSchemaData_event()
         if string_value := parse_node.get_str_value():
             result.string = string_value
         return result

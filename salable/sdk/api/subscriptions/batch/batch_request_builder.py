@@ -33,7 +33,7 @@ class BatchRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: BatchSubscriptionActionsRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[BatchSubscriptionActionsResponseSchema]:
         """
-        Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+        Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[BatchSubscriptionActionsResponseSchema]
@@ -62,7 +62,7 @@ class BatchRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: BatchSubscriptionActionsRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+        Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

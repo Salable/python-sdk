@@ -14,9 +14,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.api_checkout_post_object import ApiCheckoutPostObject
     from ...models.error_response_body import ErrorResponseBody
-    from .checkout_post_request_body import CheckoutPostRequestBody
-    from .checkout_post_response import CheckoutPostResponse
+    from ...models.post import Post
 
 class CheckoutRequestBuilder(BaseRequestBuilder):
     """
@@ -31,12 +31,12 @@ class CheckoutRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/api/checkout", path_parameters)
     
-    async def post(self,body: CheckoutPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CheckoutPostResponse]:
+    async def post(self,body: Post, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ApiCheckoutPostObject]:
         """
         Generate Quick Checkout Link
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[CheckoutPostResponse]
+        Returns: Optional[ApiCheckoutPostObject]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -56,11 +56,11 @@ class CheckoutRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from .checkout_post_response import CheckoutPostResponse
+        from ...models.api_checkout_post_object import ApiCheckoutPostObject
 
-        return await self.request_adapter.send_async(request_info, CheckoutPostResponse, error_mapping)
+        return await self.request_adapter.send_async(request_info, ApiCheckoutPostObject, error_mapping)
     
-    def to_post_request_information(self,body: CheckoutPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: Post, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Generate Quick Checkout Link
         param body: The request body

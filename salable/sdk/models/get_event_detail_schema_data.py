@@ -5,17 +5,17 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_event_detail_schema_data_destinations import GetEventDetailSchema_data_destinations
+    from .destinations_list import DestinationsList
 
 @dataclass
-class GetEventDetailSchema_data(AdditionalDataHolder, Parsable):
+class GetEventDetailSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The createdAt property
     created_at: Optional[str] = None
     # The destinations property
-    destinations: Optional[GetEventDetailSchema_data_destinations] = None
+    destinations: Optional[DestinationsList] = None
     # The id property
     id: Optional[str] = None
     # The organisation property
@@ -26,28 +26,28 @@ class GetEventDetailSchema_data(AdditionalDataHolder, Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventDetailSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventDetailSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetEventDetailSchema_data
+        Returns: GetEventDetailSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetEventDetailSchema_data()
+        return GetEventDetailSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_event_detail_schema_data_destinations import GetEventDetailSchema_data_destinations
+        from .destinations_list import DestinationsList
 
-        from .get_event_detail_schema_data_destinations import GetEventDetailSchema_data_destinations
+        from .destinations_list import DestinationsList
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
-            "destinations": lambda n : setattr(self, 'destinations', n.get_object_value(GetEventDetailSchema_data_destinations)),
+            "destinations": lambda n : setattr(self, 'destinations', n.get_object_value(DestinationsList)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),

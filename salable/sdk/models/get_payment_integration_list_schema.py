@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_payment_integration_list_schema_data import GetPaymentIntegrationListSchema_data
+    from .get_payment_integration_list_schema_data import GetPaymentIntegrationListSchemaData
 
 @dataclass
 class GetPaymentIntegrationListSchema(Parsable):
     # The data property
-    data: Optional[list[GetPaymentIntegrationListSchema_data]] = None
+    data: Optional[list[GetPaymentIntegrationListSchemaData]] = None
     # The hasMore property
     has_more: Optional[bool] = None
     # The nextCursor property
@@ -36,12 +36,12 @@ class GetPaymentIntegrationListSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_payment_integration_list_schema_data import GetPaymentIntegrationListSchema_data
+        from .get_payment_integration_list_schema_data import GetPaymentIntegrationListSchemaData
 
-        from .get_payment_integration_list_schema_data import GetPaymentIntegrationListSchema_data
+        from .get_payment_integration_list_schema_data import GetPaymentIntegrationListSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetPaymentIntegrationListSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetPaymentIntegrationListSchemaData)),
             "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
             "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "previousCursor": lambda n : setattr(self, 'previous_cursor', n.get_str_value()),

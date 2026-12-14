@@ -20,7 +20,6 @@ if TYPE_CHECKING:
     from ...models.plan_request_schema import PlanRequestSchema
     from .get_currency_query_parameter_type import GetCurrencyQueryParameterType
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
-    from .get_include_archived_query_parameter_type import GetIncludeArchivedQueryParameterType
     from .get_include_filter_options_query_parameter_type import GetIncludeFilterOptionsQueryParameterType
     from .get_interval_query_parameter_type import GetIntervalQueryParameterType
     from .item.plans_item_request_builder import PlansItemRequestBuilder
@@ -37,7 +36,7 @@ class PlansRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,product,productId,search*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,product,productId,search*,sort*}", path_parameters)
     
     def by_id(self,id: str) -> PlansItemRequestBuilder:
         """
@@ -67,6 +66,8 @@ class PlansRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -95,6 +96,7 @@ class PlansRequestBuilder(BaseRequestBuilder):
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
             "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -189,6 +191,8 @@ class PlansRequestBuilder(BaseRequestBuilder):
                 return "product"
             if original_name == "search":
                 return "search"
+            if original_name == "sort":
+                return "sort"
             return original_name
         
         after: Optional[str] = None
@@ -199,7 +203,7 @@ class PlansRequestBuilder(BaseRequestBuilder):
 
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
-        include_archived: Optional[GetIncludeArchivedQueryParameterType] = None
+        include_archived: Optional[bool] = None
 
         include_filter_options: Optional[GetIncludeFilterOptionsQueryParameterType] = None
 
@@ -210,7 +214,7 @@ class PlansRequestBuilder(BaseRequestBuilder):
         is_active: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Accepts a comma-separated list of product IDs. Returns plans belonging to any of the specified product IDs.
         product: Optional[list[str]] = None
@@ -219,6 +223,9 @@ class PlansRequestBuilder(BaseRequestBuilder):
         product_id: Optional[list[str]] = None
 
         search: Optional[str] = None
+
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+        sort: Optional[str] = None
 
     
     @dataclass

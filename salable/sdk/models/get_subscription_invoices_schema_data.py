@@ -5,19 +5,19 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_subscription_invoices_schema_data_automatic_tax import GetSubscriptionInvoicesSchema_data_automatic_tax
-    from .get_subscription_invoices_schema_data_customer_address import GetSubscriptionInvoicesSchema_data_customer_address
-    from .get_subscription_invoices_schema_data_issuer import GetSubscriptionInvoicesSchema_data_issuer
-    from .get_subscription_invoices_schema_data_lines import GetSubscriptionInvoicesSchema_data_lines
-    from .get_subscription_invoices_schema_data_metadata import GetSubscriptionInvoicesSchema_data_metadata
-    from .get_subscription_invoices_schema_data_parent import GetSubscriptionInvoicesSchema_data_parent
-    from .get_subscription_invoices_schema_data_payment_settings import GetSubscriptionInvoicesSchema_data_payment_settings
-    from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchema_data_status
-    from .get_subscription_invoices_schema_data_status_transitions import GetSubscriptionInvoicesSchema_data_status_transitions
-    from .get_subscription_invoices_schema_data_subscription_details import GetSubscriptionInvoicesSchema_data_subscription_details
+    from .automatic_tax import AutomaticTax
+    from .customer_address import CustomerAddress
+    from .data_metadata import DataMetadata
+    from .data_parent import DataParent
+    from .data_subscription_details import DataSubscriptionDetails
+    from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchemaData_status
+    from .issuer import Issuer
+    from .lines import Lines
+    from .payment_settings import PaymentSettings
+    from .status_transitions import StatusTransitions
 
 @dataclass
-class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
+class GetSubscriptionInvoicesSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -44,7 +44,7 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
     # The auto_advance property
     auto_advance: Optional[bool] = None
     # The automatic_tax property
-    automatic_tax: Optional[GetSubscriptionInvoicesSchema_data_automatic_tax] = None
+    automatic_tax: Optional[AutomaticTax] = None
     # The billing_reason property
     billing_reason: Optional[str] = None
     # The collection_method property
@@ -56,7 +56,7 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
     # The customer property
     customer: Optional[str] = None
     # The customer_address property
-    customer_address: Optional[GetSubscriptionInvoicesSchema_data_customer_address] = None
+    customer_address: Optional[CustomerAddress] = None
     # The customer_email property
     customer_email: Optional[str] = None
     # The customer_name property
@@ -74,13 +74,13 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
     # The invoice_pdf property
     invoice_pdf: Optional[str] = None
     # The issuer property
-    issuer: Optional[GetSubscriptionInvoicesSchema_data_issuer] = None
+    issuer: Optional[Issuer] = None
     # The lines property
-    lines: Optional[GetSubscriptionInvoicesSchema_data_lines] = None
+    lines: Optional[Lines] = None
     # The livemode property
     livemode: Optional[bool] = None
     # The metadata property
-    metadata: Optional[GetSubscriptionInvoicesSchema_data_metadata] = None
+    metadata: Optional[DataMetadata] = None
     # The number property
     number: Optional[str] = None
     # The object property
@@ -90,9 +90,9 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
     # The paid_out_of_band property
     paid_out_of_band: Optional[bool] = None
     # The parent property
-    parent: Optional[GetSubscriptionInvoicesSchema_data_parent] = None
+    parent: Optional[DataParent] = None
     # The payment_settings property
-    payment_settings: Optional[GetSubscriptionInvoicesSchema_data_payment_settings] = None
+    payment_settings: Optional[PaymentSettings] = None
     # The period_end property
     period_end: Optional[int] = None
     # The period_start property
@@ -104,13 +104,13 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
     # The starting_balance property
     starting_balance: Optional[int] = None
     # The status property
-    status: Optional[GetSubscriptionInvoicesSchema_data_status] = None
+    status: Optional[GetSubscriptionInvoicesSchemaData_status] = None
     # The status_transitions property
-    status_transitions: Optional[GetSubscriptionInvoicesSchema_data_status_transitions] = None
+    status_transitions: Optional[StatusTransitions] = None
     # The subscription property
     subscription: Optional[str] = None
     # The subscription_details property
-    subscription_details: Optional[GetSubscriptionInvoicesSchema_data_subscription_details] = None
+    subscription_details: Optional[DataSubscriptionDetails] = None
     # The subtotal property
     subtotal: Optional[int] = None
     # The subtotal_excluding_tax property
@@ -123,42 +123,42 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
     webhooks_delivered_at: Optional[int] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionInvoicesSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionInvoicesSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetSubscriptionInvoicesSchema_data
+        Returns: GetSubscriptionInvoicesSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetSubscriptionInvoicesSchema_data()
+        return GetSubscriptionInvoicesSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_subscription_invoices_schema_data_automatic_tax import GetSubscriptionInvoicesSchema_data_automatic_tax
-        from .get_subscription_invoices_schema_data_customer_address import GetSubscriptionInvoicesSchema_data_customer_address
-        from .get_subscription_invoices_schema_data_issuer import GetSubscriptionInvoicesSchema_data_issuer
-        from .get_subscription_invoices_schema_data_lines import GetSubscriptionInvoicesSchema_data_lines
-        from .get_subscription_invoices_schema_data_metadata import GetSubscriptionInvoicesSchema_data_metadata
-        from .get_subscription_invoices_schema_data_parent import GetSubscriptionInvoicesSchema_data_parent
-        from .get_subscription_invoices_schema_data_payment_settings import GetSubscriptionInvoicesSchema_data_payment_settings
-        from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchema_data_status
-        from .get_subscription_invoices_schema_data_status_transitions import GetSubscriptionInvoicesSchema_data_status_transitions
-        from .get_subscription_invoices_schema_data_subscription_details import GetSubscriptionInvoicesSchema_data_subscription_details
+        from .automatic_tax import AutomaticTax
+        from .customer_address import CustomerAddress
+        from .data_metadata import DataMetadata
+        from .data_parent import DataParent
+        from .data_subscription_details import DataSubscriptionDetails
+        from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchemaData_status
+        from .issuer import Issuer
+        from .lines import Lines
+        from .payment_settings import PaymentSettings
+        from .status_transitions import StatusTransitions
 
-        from .get_subscription_invoices_schema_data_automatic_tax import GetSubscriptionInvoicesSchema_data_automatic_tax
-        from .get_subscription_invoices_schema_data_customer_address import GetSubscriptionInvoicesSchema_data_customer_address
-        from .get_subscription_invoices_schema_data_issuer import GetSubscriptionInvoicesSchema_data_issuer
-        from .get_subscription_invoices_schema_data_lines import GetSubscriptionInvoicesSchema_data_lines
-        from .get_subscription_invoices_schema_data_metadata import GetSubscriptionInvoicesSchema_data_metadata
-        from .get_subscription_invoices_schema_data_parent import GetSubscriptionInvoicesSchema_data_parent
-        from .get_subscription_invoices_schema_data_payment_settings import GetSubscriptionInvoicesSchema_data_payment_settings
-        from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchema_data_status
-        from .get_subscription_invoices_schema_data_status_transitions import GetSubscriptionInvoicesSchema_data_status_transitions
-        from .get_subscription_invoices_schema_data_subscription_details import GetSubscriptionInvoicesSchema_data_subscription_details
+        from .automatic_tax import AutomaticTax
+        from .customer_address import CustomerAddress
+        from .data_metadata import DataMetadata
+        from .data_parent import DataParent
+        from .data_subscription_details import DataSubscriptionDetails
+        from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchemaData_status
+        from .issuer import Issuer
+        from .lines import Lines
+        from .payment_settings import PaymentSettings
+        from .status_transitions import StatusTransitions
 
         fields: dict[str, Callable[[Any], None]] = {
             "account_country": lambda n : setattr(self, 'account_country', n.get_str_value()),
@@ -172,13 +172,13 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
             "attempt_count": lambda n : setattr(self, 'attempt_count', n.get_int_value()),
             "attempted": lambda n : setattr(self, 'attempted', n.get_bool_value()),
             "auto_advance": lambda n : setattr(self, 'auto_advance', n.get_bool_value()),
-            "automatic_tax": lambda n : setattr(self, 'automatic_tax', n.get_object_value(GetSubscriptionInvoicesSchema_data_automatic_tax)),
+            "automatic_tax": lambda n : setattr(self, 'automatic_tax', n.get_object_value(AutomaticTax)),
             "billing_reason": lambda n : setattr(self, 'billing_reason', n.get_str_value()),
             "collection_method": lambda n : setattr(self, 'collection_method', n.get_str_value()),
             "created": lambda n : setattr(self, 'created', n.get_int_value()),
             "currency": lambda n : setattr(self, 'currency', n.get_str_value()),
             "customer": lambda n : setattr(self, 'customer', n.get_str_value()),
-            "customer_address": lambda n : setattr(self, 'customer_address', n.get_object_value(GetSubscriptionInvoicesSchema_data_customer_address)),
+            "customer_address": lambda n : setattr(self, 'customer_address', n.get_object_value(CustomerAddress)),
             "customer_email": lambda n : setattr(self, 'customer_email', n.get_str_value()),
             "customer_name": lambda n : setattr(self, 'customer_name', n.get_str_value()),
             "customer_tax_exempt": lambda n : setattr(self, 'customer_tax_exempt', n.get_str_value()),
@@ -187,25 +187,25 @@ class GetSubscriptionInvoicesSchema_data(AdditionalDataHolder, Parsable):
             "hosted_invoice_url": lambda n : setattr(self, 'hosted_invoice_url', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "invoice_pdf": lambda n : setattr(self, 'invoice_pdf', n.get_str_value()),
-            "issuer": lambda n : setattr(self, 'issuer', n.get_object_value(GetSubscriptionInvoicesSchema_data_issuer)),
-            "lines": lambda n : setattr(self, 'lines', n.get_object_value(GetSubscriptionInvoicesSchema_data_lines)),
+            "issuer": lambda n : setattr(self, 'issuer', n.get_object_value(Issuer)),
+            "lines": lambda n : setattr(self, 'lines', n.get_object_value(Lines)),
             "livemode": lambda n : setattr(self, 'livemode', n.get_bool_value()),
-            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(GetSubscriptionInvoicesSchema_data_metadata)),
+            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(DataMetadata)),
             "number": lambda n : setattr(self, 'number', n.get_str_value()),
             "object": lambda n : setattr(self, 'object', n.get_str_value()),
             "paid": lambda n : setattr(self, 'paid', n.get_bool_value()),
             "paid_out_of_band": lambda n : setattr(self, 'paid_out_of_band', n.get_bool_value()),
-            "parent": lambda n : setattr(self, 'parent', n.get_object_value(GetSubscriptionInvoicesSchema_data_parent)),
-            "payment_settings": lambda n : setattr(self, 'payment_settings', n.get_object_value(GetSubscriptionInvoicesSchema_data_payment_settings)),
+            "parent": lambda n : setattr(self, 'parent', n.get_object_value(DataParent)),
+            "payment_settings": lambda n : setattr(self, 'payment_settings', n.get_object_value(PaymentSettings)),
             "period_end": lambda n : setattr(self, 'period_end', n.get_int_value()),
             "period_start": lambda n : setattr(self, 'period_start', n.get_int_value()),
             "post_payment_credit_notes_amount": lambda n : setattr(self, 'post_payment_credit_notes_amount', n.get_int_value()),
             "pre_payment_credit_notes_amount": lambda n : setattr(self, 'pre_payment_credit_notes_amount', n.get_int_value()),
             "starting_balance": lambda n : setattr(self, 'starting_balance', n.get_int_value()),
-            "status": lambda n : setattr(self, 'status', n.get_object_value(GetSubscriptionInvoicesSchema_data_status)),
-            "status_transitions": lambda n : setattr(self, 'status_transitions', n.get_object_value(GetSubscriptionInvoicesSchema_data_status_transitions)),
+            "status": lambda n : setattr(self, 'status', n.get_object_value(GetSubscriptionInvoicesSchemaData_status)),
+            "status_transitions": lambda n : setattr(self, 'status_transitions', n.get_object_value(StatusTransitions)),
             "subscription": lambda n : setattr(self, 'subscription', n.get_str_value()),
-            "subscription_details": lambda n : setattr(self, 'subscription_details', n.get_object_value(GetSubscriptionInvoicesSchema_data_subscription_details)),
+            "subscription_details": lambda n : setattr(self, 'subscription_details', n.get_object_value(DataSubscriptionDetails)),
             "subtotal": lambda n : setattr(self, 'subtotal', n.get_int_value()),
             "subtotal_excluding_tax": lambda n : setattr(self, 'subtotal_excluding_tax', n.get_int_value()),
             "total": lambda n : setattr(self, 'total', n.get_int_value()),

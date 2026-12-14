@@ -32,7 +32,7 @@ class EntitlementsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,plan*,planId*,search*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,plan*,planId*,search*,sort*}", path_parameters)
     
     def by_id(self,id: str) -> EntitlementsItemRequestBuilder:
         """
@@ -62,6 +62,8 @@ class EntitlementsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -89,6 +91,8 @@ class EntitlementsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -169,6 +173,8 @@ class EntitlementsRequestBuilder(BaseRequestBuilder):
                 return "plan"
             if original_name == "search":
                 return "search"
+            if original_name == "sort":
+                return "sort"
             return original_name
         
         after: Optional[str] = None
@@ -176,7 +182,7 @@ class EntitlementsRequestBuilder(BaseRequestBuilder):
         before: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Returns only entitlements linked to this plan ID.
         plan: Optional[str] = None
@@ -185,6 +191,9 @@ class EntitlementsRequestBuilder(BaseRequestBuilder):
         plan_id: Optional[str] = None
 
         search: Optional[str] = None
+
+        # Sort results by a field and direction. Supported values: name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+        sort: Optional[str] = None
 
     
     @dataclass

@@ -21,7 +21,6 @@ if TYPE_CHECKING:
     from .copy_to_live_mode.copy_to_live_mode_request_builder import CopyToLiveModeRequestBuilder
     from .export.export_request_builder import ExportRequestBuilder
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
-    from .get_include_archived_query_parameter_type import GetIncludeArchivedQueryParameterType
     from .import_.import_request_builder import ImportRequestBuilder
     from .item.products_item_request_builder import ProductsItemRequestBuilder
 
@@ -36,7 +35,7 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*,sort*}", path_parameters)
     
     def by_id(self,id: str) -> ProductsItemRequestBuilder:
         """
@@ -54,7 +53,7 @@ class ProductsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[ProductsRequestBuilderGetQueryParameters]] = None) -> Optional[GetProductListSchema]:
         """
-        Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+        Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GetProductListSchema]
         """
@@ -66,6 +65,8 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -93,6 +94,8 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -105,7 +108,7 @@ class ProductsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ProductsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+        Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -169,7 +172,7 @@ class ProductsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class ProductsRequestBuilderGetQueryParameters():
         """
-        Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+        Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -191,6 +194,8 @@ class ProductsRequestBuilder(BaseRequestBuilder):
                 return "limit"
             if original_name == "search":
                 return "search"
+            if original_name == "sort":
+                return "sort"
             return original_name
         
         # Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
@@ -203,13 +208,16 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # When set to `true`, includes archived products in the results. Defaults to `false`.
-        include_archived: Optional[GetIncludeArchivedQueryParameterType] = None
+        include_archived: Optional[bool] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Filter products by name.
         search: Optional[str] = None
+
+        # Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+        sort: Optional[str] = None
 
     
     @dataclass

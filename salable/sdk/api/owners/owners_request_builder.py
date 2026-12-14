@@ -32,7 +32,7 @@ class OwnersRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomer*,stripeCustomerId*}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,sort*,stripeCustomer*,stripeCustomerId*}", path_parameters)
     
     def by_id(self,id: str) -> OwnersItemRequestBuilder:
         """
@@ -62,6 +62,8 @@ class OwnersRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -89,6 +91,8 @@ class OwnersRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "409": ErrorResponseBody,
             "429": ErrorResponseBody,
@@ -163,6 +167,8 @@ class OwnersRequestBuilder(BaseRequestBuilder):
                 return "limit"
             if original_name == "search":
                 return "search"
+            if original_name == "sort":
+                return "sort"
             return original_name
         
         after: Optional[str] = None
@@ -172,9 +178,12 @@ class OwnersRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         search: Optional[str] = None
+
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, value:asc, value:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+        sort: Optional[str] = None
 
         # Filter by Stripe customer ID.
         stripe_customer: Optional[str] = None

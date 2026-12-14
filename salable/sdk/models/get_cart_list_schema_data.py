@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_cart_list_schema_data_owner import GetCartListSchema_data_owner
+    from .data_owner import DataOwner
 
 @dataclass
-class GetCartListSchema_data(AdditionalDataHolder, Parsable):
+class GetCartListSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -23,31 +23,31 @@ class GetCartListSchema_data(AdditionalDataHolder, Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The owner property
-    owner: Optional[GetCartListSchema_data_owner] = None
+    owner: Optional[DataOwner] = None
     # The ownerId property
     owner_id: Optional[str] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetCartListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetCartListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetCartListSchema_data
+        Returns: GetCartListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetCartListSchema_data()
+        return GetCartListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_cart_list_schema_data_owner import GetCartListSchema_data_owner
+        from .data_owner import DataOwner
 
-        from .get_cart_list_schema_data_owner import GetCartListSchema_data_owner
+        from .data_owner import DataOwner
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
@@ -55,7 +55,7 @@ class GetCartListSchema_data(AdditionalDataHolder, Parsable):
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "intervalCount": lambda n : setattr(self, 'interval_count', n.get_int_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "owner": lambda n : setattr(self, 'owner', n.get_object_value(GetCartListSchema_data_owner)),
+            "owner": lambda n : setattr(self, 'owner', n.get_object_value(DataOwner)),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }

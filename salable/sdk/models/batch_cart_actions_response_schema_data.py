@@ -5,14 +5,14 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .batch_cart_actions_response_schema_data_results import BatchCartActionsResponseSchema_data_results
+    from .results import Results
 
 @dataclass
-class BatchCartActionsResponseSchema_data(Parsable):
+class BatchCartActionsResponseSchemaData(Parsable):
     # The failed property
     failed: Optional[float] = None
     # The results property
-    results: Optional[list[BatchCartActionsResponseSchema_data_results]] = None
+    results: Optional[list[Results]] = None
     # The skipped property
     skipped: Optional[float] = None
     # The succeeded property
@@ -21,28 +21,28 @@ class BatchCartActionsResponseSchema_data(Parsable):
     total: Optional[float] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> BatchCartActionsResponseSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> BatchCartActionsResponseSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: BatchCartActionsResponseSchema_data
+        Returns: BatchCartActionsResponseSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return BatchCartActionsResponseSchema_data()
+        return BatchCartActionsResponseSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .batch_cart_actions_response_schema_data_results import BatchCartActionsResponseSchema_data_results
+        from .results import Results
 
-        from .batch_cart_actions_response_schema_data_results import BatchCartActionsResponseSchema_data_results
+        from .results import Results
 
         fields: dict[str, Callable[[Any], None]] = {
             "failed": lambda n : setattr(self, 'failed', n.get_float_value()),
-            "results": lambda n : setattr(self, 'results', n.get_collection_of_object_values(BatchCartActionsResponseSchema_data_results)),
+            "results": lambda n : setattr(self, 'results', n.get_collection_of_object_values(Results)),
             "skipped": lambda n : setattr(self, 'skipped', n.get_float_value()),
             "succeeded": lambda n : setattr(self, 'succeeded', n.get_float_value()),
             "total": lambda n : setattr(self, 'total', n.get_float_value()),

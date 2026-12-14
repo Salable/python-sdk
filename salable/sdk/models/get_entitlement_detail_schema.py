@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_entitlement_detail_schema_data import GetEntitlementDetailSchema_data
+    from .get_entitlement_detail_schema_data import GetEntitlementDetailSchemaData
 
 @dataclass
 class GetEntitlementDetailSchema(Parsable):
     # The data property
-    data: Optional[GetEntitlementDetailSchema_data] = None
+    data: Optional[GetEntitlementDetailSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class GetEntitlementDetailSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_entitlement_detail_schema_data import GetEntitlementDetailSchema_data
+        from .get_entitlement_detail_schema_data import GetEntitlementDetailSchemaData
 
-        from .get_entitlement_detail_schema_data import GetEntitlementDetailSchema_data
+        from .get_entitlement_detail_schema_data import GetEntitlementDetailSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(GetEntitlementDetailSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(GetEntitlementDetailSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

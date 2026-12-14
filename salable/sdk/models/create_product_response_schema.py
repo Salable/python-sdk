@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_product_response_schema_data import CreateProductResponseSchema_data
+    from .data import Data
 
 @dataclass
 class CreateProductResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateProductResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateProductResponseSchema_data] = None
+    data: Optional[Data] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateProductResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_product_response_schema_data import CreateProductResponseSchema_data
+        from .data import Data
 
-        from .create_product_response_schema_data import CreateProductResponseSchema_data
+        from .data import Data
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateProductResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(Data)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

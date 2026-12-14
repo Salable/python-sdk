@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_webhook_detail_schema_data import GetWebhookDetailSchema_data
+    from .get_webhook_detail_schema_data import GetWebhookDetailSchemaData
 
 @dataclass
 class GetWebhookDetailSchema(Parsable):
     # The data property
-    data: Optional[GetWebhookDetailSchema_data] = None
+    data: Optional[GetWebhookDetailSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class GetWebhookDetailSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_webhook_detail_schema_data import GetWebhookDetailSchema_data
+        from .get_webhook_detail_schema_data import GetWebhookDetailSchemaData
 
-        from .get_webhook_detail_schema_data import GetWebhookDetailSchema_data
+        from .get_webhook_detail_schema_data import GetWebhookDetailSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(GetWebhookDetailSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(GetWebhookDetailSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

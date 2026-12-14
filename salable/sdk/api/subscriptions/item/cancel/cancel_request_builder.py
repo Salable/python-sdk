@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from .....models.cancel_subscription_request_schema import CancelSubscriptionRequestSchema
     from .....models.error_response_body import ErrorResponseBody
 
 class CancelRequestBuilder(BaseRequestBuilder):
@@ -29,14 +30,17 @@ class CancelRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/api/subscriptions/{id}/cancel", path_parameters)
     
-    async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
+    async def post(self,body: CancelSubscriptionRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
-        Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.
+        Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.
+        param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: None
         """
+        if body is None:
+            raise TypeError("body cannot be null.")
         request_info = self.to_post_request_information(
-            request_configuration
+            body, request_configuration
         )
         from .....models.error_response_body import ErrorResponseBody
 
@@ -53,15 +57,19 @@ class CancelRequestBuilder(BaseRequestBuilder):
             raise Exception("Http core is null") 
         return await self.request_adapter.send_no_response_content_async(request_info, error_mapping)
     
-    def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: CancelSubscriptionRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.
+        Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.
+        param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
+        if body is None:
+            raise TypeError("body cannot be null.")
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
         request_info.headers.try_add("Accept", "application/json")
+        request_info.set_content_from_parsable(self.request_adapter, "application/json", body)
         return request_info
     
     def with_url(self,raw_url: str) -> CancelRequestBuilder:

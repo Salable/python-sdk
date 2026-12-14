@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .batch_cart_actions_response_schema_data import BatchCartActionsResponseSchema_data
+    from .batch_cart_actions_response_schema_data import BatchCartActionsResponseSchemaData
 
 @dataclass
 class BatchCartActionsResponseSchema(Parsable):
     # The data property
-    data: Optional[BatchCartActionsResponseSchema_data] = None
+    data: Optional[BatchCartActionsResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class BatchCartActionsResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .batch_cart_actions_response_schema_data import BatchCartActionsResponseSchema_data
+        from .batch_cart_actions_response_schema_data import BatchCartActionsResponseSchemaData
 
-        from .batch_cart_actions_response_schema_data import BatchCartActionsResponseSchema_data
+        from .batch_cart_actions_response_schema_data import BatchCartActionsResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(BatchCartActionsResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(BatchCartActionsResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

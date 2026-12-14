@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .update_line_item_response_schema_data import UpdateLineItemResponseSchema_data
+    from .update_line_item_response_schema_data import UpdateLineItemResponseSchemaData
 
 @dataclass
 class UpdateLineItemResponseSchema(Parsable):
     # The data property
-    data: Optional[UpdateLineItemResponseSchema_data] = None
+    data: Optional[UpdateLineItemResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class UpdateLineItemResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_line_item_response_schema_data import UpdateLineItemResponseSchema_data
+        from .update_line_item_response_schema_data import UpdateLineItemResponseSchemaData
 
-        from .update_line_item_response_schema_data import UpdateLineItemResponseSchema_data
+        from .update_line_item_response_schema_data import UpdateLineItemResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(UpdateLineItemResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(UpdateLineItemResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

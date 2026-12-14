@@ -5,11 +5,11 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_subscription_plan_line_item_schema_data_line_item_prices import GetSubscriptionPlanLineItemSchema_data_lineItem_prices
-    from .get_subscription_plan_line_item_schema_data_line_item_price_type import GetSubscriptionPlanLineItemSchema_data_lineItem_priceType
+    from .get_subscription_plan_line_item_schema_data_line_item_price_type import GetSubscriptionPlanLineItemSchemaDataLineItem_priceType
+    from .line_item_prices import LineItemPrices
 
 @dataclass
-class GetSubscriptionPlanLineItemSchema_data_lineItem(AdditionalDataHolder, Parsable):
+class GetSubscriptionPlanLineItemSchemaDataLineItem(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -40,9 +40,9 @@ class GetSubscriptionPlanLineItemSchema_data_lineItem(AdditionalDataHolder, Pars
     # The planId property
     plan_id: Optional[str] = None
     # The priceType property
-    price_type: Optional[GetSubscriptionPlanLineItemSchema_data_lineItem_priceType] = None
+    price_type: Optional[GetSubscriptionPlanLineItemSchemaDataLineItem_priceType] = None
     # The prices property
-    prices: Optional[GetSubscriptionPlanLineItemSchema_data_lineItem_prices] = None
+    prices: Optional[LineItemPrices] = None
     # The slug property
     slug: Optional[str] = None
     # The stripeProductId property
@@ -59,26 +59,26 @@ class GetSubscriptionPlanLineItemSchema_data_lineItem(AdditionalDataHolder, Pars
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionPlanLineItemSchema_data_lineItem:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionPlanLineItemSchemaDataLineItem:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetSubscriptionPlanLineItemSchema_data_lineItem
+        Returns: GetSubscriptionPlanLineItemSchemaDataLineItem
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetSubscriptionPlanLineItemSchema_data_lineItem()
+        return GetSubscriptionPlanLineItemSchemaDataLineItem()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_subscription_plan_line_item_schema_data_line_item_prices import GetSubscriptionPlanLineItemSchema_data_lineItem_prices
-        from .get_subscription_plan_line_item_schema_data_line_item_price_type import GetSubscriptionPlanLineItemSchema_data_lineItem_priceType
+        from .get_subscription_plan_line_item_schema_data_line_item_price_type import GetSubscriptionPlanLineItemSchemaDataLineItem_priceType
+        from .line_item_prices import LineItemPrices
 
-        from .get_subscription_plan_line_item_schema_data_line_item_prices import GetSubscriptionPlanLineItemSchema_data_lineItem_prices
-        from .get_subscription_plan_line_item_schema_data_line_item_price_type import GetSubscriptionPlanLineItemSchema_data_lineItem_priceType
+        from .get_subscription_plan_line_item_schema_data_line_item_price_type import GetSubscriptionPlanLineItemSchemaDataLineItem_priceType
+        from .line_item_prices import LineItemPrices
 
         fields: dict[str, Callable[[Any], None]] = {
             "allowChangingQuantity": lambda n : setattr(self, 'allow_changing_quantity', n.get_bool_value()),
@@ -94,8 +94,8 @@ class GetSubscriptionPlanLineItemSchema_data_lineItem(AdditionalDataHolder, Pars
             "nickname": lambda n : setattr(self, 'nickname', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "planId": lambda n : setattr(self, 'plan_id', n.get_str_value()),
-            "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(GetSubscriptionPlanLineItemSchema_data_lineItem_priceType)),
-            "prices": lambda n : setattr(self, 'prices', n.get_object_value(GetSubscriptionPlanLineItemSchema_data_lineItem_prices)),
+            "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(GetSubscriptionPlanLineItemSchemaDataLineItem_priceType)),
+            "prices": lambda n : setattr(self, 'prices', n.get_object_value(LineItemPrices)),
             "slug": lambda n : setattr(self, 'slug', n.get_str_value()),
             "stripeProductId": lambda n : setattr(self, 'stripe_product_id', n.get_str_value()),
             "tokenExpiryDays": lambda n : setattr(self, 'token_expiry_days', n.get_int_value()),

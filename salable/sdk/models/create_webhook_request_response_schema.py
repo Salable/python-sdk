@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_webhook_request_response_schema_data import CreateWebhookRequestResponseSchema_data
+    from .create_webhook_request_response_schema_data import CreateWebhookRequestResponseSchemaData
 
 @dataclass
 class CreateWebhookRequestResponseSchema(Parsable):
     # The data property
-    data: Optional[CreateWebhookRequestResponseSchema_data] = None
+    data: Optional[CreateWebhookRequestResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class CreateWebhookRequestResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_webhook_request_response_schema_data import CreateWebhookRequestResponseSchema_data
+        from .create_webhook_request_response_schema_data import CreateWebhookRequestResponseSchemaData
 
-        from .create_webhook_request_response_schema_data import CreateWebhookRequestResponseSchema_data
+        from .create_webhook_request_response_schema_data import CreateWebhookRequestResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateWebhookRequestResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateWebhookRequestResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

@@ -6,7 +6,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class CreateOwnerRequestSchema(Parsable):
-    # The name property
+    # A readable name to identify the owner.
     name: Optional[str] = None
     # The unique value used to identify the owner.
     value: Optional[str] = None

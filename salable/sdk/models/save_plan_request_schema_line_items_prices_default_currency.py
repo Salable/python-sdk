@@ -1,6 +1,6 @@
 from enum import Enum
 
-class SavePlanRequestSchema_lineItems_prices_defaultCurrency(str, Enum):
+class SavePlanRequestSchemaLineItems_prices_defaultCurrency(str, Enum):
     USD = "USD"
     AED = "AED"
     AFN = "AFN"

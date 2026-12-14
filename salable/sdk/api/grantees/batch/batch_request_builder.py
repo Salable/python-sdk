@@ -14,7 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ....models.batch_create_grantees_request_schema import BatchCreateGranteesRequestSchema
+    from ....models.batch_create_grantees_request_schema2 import BatchCreateGranteesRequestSchema2
     from ....models.batch_create_grantees_response_schema import BatchCreateGranteesResponseSchema
     from ....models.error_response_body import ErrorResponseBody
 
@@ -31,7 +31,7 @@ class BatchRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/api/grantees/batch", path_parameters)
     
-    async def post(self,body: list[BatchCreateGranteesRequestSchema], request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[BatchCreateGranteesResponseSchema]:
+    async def post(self,body: list[BatchCreateGranteesRequestSchema2], request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[BatchCreateGranteesResponseSchema]:
         """
         Creates up to 500 grantees in a single request. Duplicate granteeIds in the request, grantees that already exist in the organisation, and grantees created concurrently are skipped. For repeated request entries, the first occurrence is used for creation.
         param body: The request body
@@ -48,6 +48,8 @@ class BatchRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -58,7 +60,7 @@ class BatchRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, BatchCreateGranteesResponseSchema, error_mapping)
     
-    def to_post_request_information(self,body: list[BatchCreateGranteesRequestSchema], request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: list[BatchCreateGranteesRequestSchema2], request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Creates up to 500 grantees in a single request. Duplicate granteeIds in the request, grantees that already exist in the organisation, and grantees created concurrently are skipped. For repeated request entries, the first occurrence is used for creation.
         param body: The request body

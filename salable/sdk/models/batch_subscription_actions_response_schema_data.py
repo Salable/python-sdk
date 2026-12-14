@@ -5,14 +5,14 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .batch_subscription_actions_response_schema_data_results import BatchSubscriptionActionsResponseSchema_data_results
+    from .batch_subscription_actions_response_schema_data_result import BatchSubscriptionActionsResponseSchemaDataResult
 
 @dataclass
-class BatchSubscriptionActionsResponseSchema_data(Parsable):
+class BatchSubscriptionActionsResponseSchemaData(Parsable):
     # The failed property
     failed: Optional[float] = None
     # The results property
-    results: Optional[list[BatchSubscriptionActionsResponseSchema_data_results]] = None
+    results: Optional[list[BatchSubscriptionActionsResponseSchemaDataResult]] = None
     # The skipped property
     skipped: Optional[float] = None
     # The succeeded property
@@ -21,28 +21,28 @@ class BatchSubscriptionActionsResponseSchema_data(Parsable):
     total: Optional[float] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> BatchSubscriptionActionsResponseSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> BatchSubscriptionActionsResponseSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: BatchSubscriptionActionsResponseSchema_data
+        Returns: BatchSubscriptionActionsResponseSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return BatchSubscriptionActionsResponseSchema_data()
+        return BatchSubscriptionActionsResponseSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .batch_subscription_actions_response_schema_data_results import BatchSubscriptionActionsResponseSchema_data_results
+        from .batch_subscription_actions_response_schema_data_result import BatchSubscriptionActionsResponseSchemaDataResult
 
-        from .batch_subscription_actions_response_schema_data_results import BatchSubscriptionActionsResponseSchema_data_results
+        from .batch_subscription_actions_response_schema_data_result import BatchSubscriptionActionsResponseSchemaDataResult
 
         fields: dict[str, Callable[[Any], None]] = {
             "failed": lambda n : setattr(self, 'failed', n.get_float_value()),
-            "results": lambda n : setattr(self, 'results', n.get_collection_of_object_values(BatchSubscriptionActionsResponseSchema_data_results)),
+            "results": lambda n : setattr(self, 'results', n.get_collection_of_object_values(BatchSubscriptionActionsResponseSchemaDataResult)),
             "skipped": lambda n : setattr(self, 'skipped', n.get_float_value()),
             "succeeded": lambda n : setattr(self, 'succeeded', n.get_float_value()),
             "total": lambda n : setattr(self, 'total', n.get_float_value()),

@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_membership_list_schema_data import GetMembershipListSchema_data
+    from .get_membership_list_schema_data import GetMembershipListSchemaData
 
 @dataclass
 class GetMembershipListSchema(Parsable):
     # The data property
-    data: Optional[list[GetMembershipListSchema_data]] = None
+    data: Optional[list[GetMembershipListSchemaData]] = None
     # The hasMore property
     has_more: Optional[bool] = None
     # The nextCursor property
@@ -36,12 +36,12 @@ class GetMembershipListSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_membership_list_schema_data import GetMembershipListSchema_data
+        from .get_membership_list_schema_data import GetMembershipListSchemaData
 
-        from .get_membership_list_schema_data import GetMembershipListSchema_data
+        from .get_membership_list_schema_data import GetMembershipListSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetMembershipListSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetMembershipListSchemaData)),
             "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
             "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "previousCursor": lambda n : setattr(self, 'previous_cursor', n.get_str_value()),

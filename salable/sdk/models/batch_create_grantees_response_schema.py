@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .batch_create_grantees_response_schema_data import BatchCreateGranteesResponseSchema_data
+    from .batch_create_grantees_response_schema_data import BatchCreateGranteesResponseSchemaData
 
 @dataclass
 class BatchCreateGranteesResponseSchema(Parsable):
     # The data property
-    data: Optional[BatchCreateGranteesResponseSchema_data] = None
+    data: Optional[BatchCreateGranteesResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class BatchCreateGranteesResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .batch_create_grantees_response_schema_data import BatchCreateGranteesResponseSchema_data
+        from .batch_create_grantees_response_schema_data import BatchCreateGranteesResponseSchemaData
 
-        from .batch_create_grantees_response_schema_data import BatchCreateGranteesResponseSchema_data
+        from .batch_create_grantees_response_schema_data import BatchCreateGranteesResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(BatchCreateGranteesResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(BatchCreateGranteesResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

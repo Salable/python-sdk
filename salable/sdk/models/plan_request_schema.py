@@ -12,6 +12,8 @@ class PlanRequestSchema(Parsable):
     is_perpetual: Optional[bool] = None
     # The name property
     name: Optional[str] = None
+    # The productId property
+    product_id: Optional[str] = None
     # The tierTag property
     tier_tag: Optional[str] = None
     # The trialPeriodDays property
@@ -37,6 +39,7 @@ class PlanRequestSchema(Parsable):
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "isPerpetual": lambda n : setattr(self, 'is_perpetual', n.get_bool_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
+            "productId": lambda n : setattr(self, 'product_id', n.get_str_value()),
             "tierTag": lambda n : setattr(self, 'tier_tag', n.get_str_value()),
             "trialPeriodDays": lambda n : setattr(self, 'trial_period_days', n.get_float_value()),
         }
@@ -53,6 +56,7 @@ class PlanRequestSchema(Parsable):
         writer.write_bool_value("isActive", self.is_active)
         writer.write_bool_value("isPerpetual", self.is_perpetual)
         writer.write_str_value("name", self.name)
+        writer.write_str_value("productId", self.product_id)
         writer.write_str_value("tierTag", self.tier_tag)
         writer.write_float_value("trialPeriodDays", self.trial_period_days)
     

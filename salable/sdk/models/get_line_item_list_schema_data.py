@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_line_item_list_schema_data_price_type import GetLineItemListSchema_data_priceType
+    from .get_line_item_list_schema_data_price_type import GetLineItemListSchemaData_priceType
 
 @dataclass
-class GetLineItemListSchema_data(Parsable):
+class GetLineItemListSchemaData(Parsable):
     # The allowChangingQuantity property
     allow_changing_quantity: Optional[bool] = None
     # The archivedAt property
@@ -36,7 +36,7 @@ class GetLineItemListSchema_data(Parsable):
     # The planId property
     plan_id: Optional[str] = None
     # The priceType property
-    price_type: Optional[GetLineItemListSchema_data_priceType] = None
+    price_type: Optional[GetLineItemListSchemaData_priceType] = None
     # The slug property
     slug: Optional[str] = None
     # The stripeProductId property
@@ -53,24 +53,24 @@ class GetLineItemListSchema_data(Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetLineItemListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetLineItemListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetLineItemListSchema_data
+        Returns: GetLineItemListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetLineItemListSchema_data()
+        return GetLineItemListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_line_item_list_schema_data_price_type import GetLineItemListSchema_data_priceType
+        from .get_line_item_list_schema_data_price_type import GetLineItemListSchemaData_priceType
 
-        from .get_line_item_list_schema_data_price_type import GetLineItemListSchema_data_priceType
+        from .get_line_item_list_schema_data_price_type import GetLineItemListSchemaData_priceType
 
         fields: dict[str, Callable[[Any], None]] = {
             "allowChangingQuantity": lambda n : setattr(self, 'allow_changing_quantity', n.get_bool_value()),
@@ -86,7 +86,7 @@ class GetLineItemListSchema_data(Parsable):
             "nickname": lambda n : setattr(self, 'nickname', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "planId": lambda n : setattr(self, 'plan_id', n.get_str_value()),
-            "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(GetLineItemListSchema_data_priceType)),
+            "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(GetLineItemListSchemaData_priceType)),
             "slug": lambda n : setattr(self, 'slug', n.get_str_value()),
             "stripeProductId": lambda n : setattr(self, 'stripe_product_id', n.get_str_value()),
             "tokenExpiryDays": lambda n : setattr(self, 'token_expiry_days', n.get_int_value()),

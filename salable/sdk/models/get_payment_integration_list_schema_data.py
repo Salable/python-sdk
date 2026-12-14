@@ -5,15 +5,15 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_payment_integration_list_schema_data_account_type import GetPaymentIntegrationListSchema_data_accountType
-    from .get_payment_integration_list_schema_data_status import GetPaymentIntegrationListSchema_data_status
+    from .get_payment_integration_list_schema_data_account_type import GetPaymentIntegrationListSchemaData_accountType
+    from .get_payment_integration_list_schema_data_status import GetPaymentIntegrationListSchemaData_status
 
 @dataclass
-class GetPaymentIntegrationListSchema_data(Parsable):
+class GetPaymentIntegrationListSchemaData(Parsable):
     # The accountId property
     account_id: Optional[str] = None
     # The accountType property
-    account_type: Optional[GetPaymentIntegrationListSchema_data_accountType] = None
+    account_type: Optional[GetPaymentIntegrationListSchemaData_accountType] = None
     # The country property
     country: Optional[str] = None
     # The createdAt property
@@ -23,40 +23,40 @@ class GetPaymentIntegrationListSchema_data(Parsable):
     # The organisation property
     organisation: Optional[str] = None
     # The status property
-    status: Optional[GetPaymentIntegrationListSchema_data_status] = None
+    status: Optional[GetPaymentIntegrationListSchemaData_status] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetPaymentIntegrationListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetPaymentIntegrationListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetPaymentIntegrationListSchema_data
+        Returns: GetPaymentIntegrationListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetPaymentIntegrationListSchema_data()
+        return GetPaymentIntegrationListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_payment_integration_list_schema_data_account_type import GetPaymentIntegrationListSchema_data_accountType
-        from .get_payment_integration_list_schema_data_status import GetPaymentIntegrationListSchema_data_status
+        from .get_payment_integration_list_schema_data_account_type import GetPaymentIntegrationListSchemaData_accountType
+        from .get_payment_integration_list_schema_data_status import GetPaymentIntegrationListSchemaData_status
 
-        from .get_payment_integration_list_schema_data_account_type import GetPaymentIntegrationListSchema_data_accountType
-        from .get_payment_integration_list_schema_data_status import GetPaymentIntegrationListSchema_data_status
+        from .get_payment_integration_list_schema_data_account_type import GetPaymentIntegrationListSchemaData_accountType
+        from .get_payment_integration_list_schema_data_status import GetPaymentIntegrationListSchemaData_status
 
         fields: dict[str, Callable[[Any], None]] = {
             "accountId": lambda n : setattr(self, 'account_id', n.get_str_value()),
-            "accountType": lambda n : setattr(self, 'account_type', n.get_object_value(GetPaymentIntegrationListSchema_data_accountType)),
+            "accountType": lambda n : setattr(self, 'account_type', n.get_object_value(GetPaymentIntegrationListSchemaData_accountType)),
             "country": lambda n : setattr(self, 'country', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "status": lambda n : setattr(self, 'status', n.get_object_value(GetPaymentIntegrationListSchema_data_status)),
+            "status": lambda n : setattr(self, 'status', n.get_object_value(GetPaymentIntegrationListSchemaData_status)),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }
         return fields

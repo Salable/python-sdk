@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetEventAttemptsListSchema_data(Parsable):
+class GetEventAttemptsListSchemaData(Parsable):
     # The attempt property
     attempt: Optional[int] = None
     # The createdAt property
@@ -30,15 +30,15 @@ class GetEventAttemptsListSchema_data(Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventAttemptsListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetEventAttemptsListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetEventAttemptsListSchema_data
+        Returns: GetEventAttemptsListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetEventAttemptsListSchema_data()
+        return GetEventAttemptsListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

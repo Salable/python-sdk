@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_entitlement_response_schema_data import CreateEntitlementResponseSchema_data
+    from .create_entitlement_response_schema_data import CreateEntitlementResponseSchemaData
 
 @dataclass
 class CreateEntitlementResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateEntitlementResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateEntitlementResponseSchema_data] = None
+    data: Optional[CreateEntitlementResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateEntitlementResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_entitlement_response_schema_data import CreateEntitlementResponseSchema_data
+        from .create_entitlement_response_schema_data import CreateEntitlementResponseSchemaData
 
-        from .create_entitlement_response_schema_data import CreateEntitlementResponseSchema_data
+        from .create_entitlement_response_schema_data import CreateEntitlementResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateEntitlementResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateEntitlementResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

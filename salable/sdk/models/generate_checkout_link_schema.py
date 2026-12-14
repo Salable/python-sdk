@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .generate_checkout_link_schema_data import GenerateCheckoutLinkSchema_data
+    from .generate_checkout_link_schema_data import GenerateCheckoutLinkSchemaData
 
 @dataclass
 class GenerateCheckoutLinkSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class GenerateCheckoutLinkSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[GenerateCheckoutLinkSchema_data] = None
+    data: Optional[GenerateCheckoutLinkSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class GenerateCheckoutLinkSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .generate_checkout_link_schema_data import GenerateCheckoutLinkSchema_data
+        from .generate_checkout_link_schema_data import GenerateCheckoutLinkSchemaData
 
-        from .generate_checkout_link_schema_data import GenerateCheckoutLinkSchema_data
+        from .generate_checkout_link_schema_data import GenerateCheckoutLinkSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(GenerateCheckoutLinkSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(GenerateCheckoutLinkSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

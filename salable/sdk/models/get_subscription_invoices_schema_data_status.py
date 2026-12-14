@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class GetSubscriptionInvoicesSchema_data_status(ComposedTypeWrapper, Parsable):
+class GetSubscriptionInvoicesSchemaData_status(ComposedTypeWrapper, Parsable):
     """
     Composed type wrapper for classes str
     """
@@ -13,15 +13,15 @@ class GetSubscriptionInvoicesSchema_data_status(ComposedTypeWrapper, Parsable):
     string: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionInvoicesSchema_data_status:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetSubscriptionInvoicesSchemaData_status:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetSubscriptionInvoicesSchema_data_status
+        Returns: GetSubscriptionInvoicesSchemaData_status
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        result = GetSubscriptionInvoicesSchema_data_status()
+        result = GetSubscriptionInvoicesSchemaData_status()
         if string_value := parse_node.get_str_value():
             result.string = string_value
         return result

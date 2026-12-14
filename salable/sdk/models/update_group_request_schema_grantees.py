@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class UpdateGroupRequestSchema_grantees(Parsable):
+class UpdateGroupRequestSchemaGrantees(Parsable):
     # The granteeId property
     grantee_id: Optional[str] = None
     # The id property
@@ -14,15 +14,15 @@ class UpdateGroupRequestSchema_grantees(Parsable):
     name: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> UpdateGroupRequestSchema_grantees:
+    def create_from_discriminator_value(parse_node: ParseNode) -> UpdateGroupRequestSchemaGrantees:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: UpdateGroupRequestSchema_grantees
+        Returns: UpdateGroupRequestSchemaGrantees
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return UpdateGroupRequestSchema_grantees()
+        return UpdateGroupRequestSchemaGrantees()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

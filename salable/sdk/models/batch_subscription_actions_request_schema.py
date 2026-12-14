@@ -9,6 +9,8 @@ if TYPE_CHECKING:
 
 @dataclass
 class BatchSubscriptionActionsRequestSchema(Parsable):
+    # For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+    prorate: Optional[bool] = True
     # The action to perform on all provided subscriptions. One of `cancel`, `enable-auto-renew`, `disable-auto-renew`, `delete`. The `delete` action is only available in test mode.
     action: Optional[BatchSubscriptionActionsRequestSchema_action] = None
     # The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
@@ -36,6 +38,7 @@ class BatchSubscriptionActionsRequestSchema(Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "action": lambda n : setattr(self, 'action', n.get_enum_value(BatchSubscriptionActionsRequestSchema_action)),
+            "prorate": lambda n : setattr(self, 'prorate', n.get_bool_value()),
             "subscriptionIds": lambda n : setattr(self, 'subscription_ids', n.get_collection_of_primitive_values(str)),
         }
         return fields
@@ -49,6 +52,7 @@ class BatchSubscriptionActionsRequestSchema(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_enum_value("action", self.action)
+        writer.write_bool_value("prorate", self.prorate)
         writer.write_collection_of_primitive_values("subscriptionIds", self.subscription_ids)
     
 

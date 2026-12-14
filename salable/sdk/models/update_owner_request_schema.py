@@ -9,6 +9,8 @@ from warnings import warn
 class UpdateOwnerRequestSchema(Parsable):
     # The email property
     email: Optional[str] = None
+    # A readable name to identify the owner.
+    name: Optional[str] = None
     # Deprecated: use `value` instead.
     owner: Optional[str] = None
     # The unique value used to identify the owner.
@@ -32,6 +34,7 @@ class UpdateOwnerRequestSchema(Parsable):
         """
         fields: dict[str, Callable[[Any], None]] = {
             "email": lambda n : setattr(self, 'email', n.get_str_value()),
+            "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "owner": lambda n : setattr(self, 'owner', n.get_str_value()),
             "value": lambda n : setattr(self, 'value', n.get_str_value()),
         }
@@ -46,6 +49,7 @@ class UpdateOwnerRequestSchema(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_str_value("email", self.email)
+        writer.write_str_value("name", self.name)
         writer.write_str_value("owner", self.owner)
         writer.write_str_value("value", self.value)
     

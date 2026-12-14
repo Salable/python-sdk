@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_grantee_response_schema_data import CreateGranteeResponseSchema_data
+    from .create_grantee_response_schema_data import CreateGranteeResponseSchemaData
 
 @dataclass
 class CreateGranteeResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateGranteeResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateGranteeResponseSchema_data] = None
+    data: Optional[CreateGranteeResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateGranteeResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_grantee_response_schema_data import CreateGranteeResponseSchema_data
+        from .create_grantee_response_schema_data import CreateGranteeResponseSchemaData
 
-        from .create_grantee_response_schema_data import CreateGranteeResponseSchema_data
+        from .create_grantee_response_schema_data import CreateGranteeResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateGranteeResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateGranteeResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

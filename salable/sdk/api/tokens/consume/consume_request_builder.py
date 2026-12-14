@@ -48,6 +48,7 @@ class ConsumeRequestBuilder(BaseRequestBuilder):
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
             "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "409": ErrorResponseBody,
             "422": ErrorResponseBody,

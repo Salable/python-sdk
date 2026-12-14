@@ -14,13 +14,13 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.api_subscriptions_post import ApiSubscriptionsPost
+    from ...models.api_subscriptions_post_object import ApiSubscriptionsPostObject
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_subscription_list_schema import GetSubscriptionListSchema
     from .batch.batch_request_builder import BatchRequestBuilder
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
     from .item.subscriptions_item_request_builder import SubscriptionsItemRequestBuilder
-    from .subscriptions_post_request_body import SubscriptionsPostRequestBody
-    from .subscriptions_post_response import SubscriptionsPostResponse
 
 class SubscriptionsRequestBuilder(BaseRequestBuilder):
     """
@@ -51,7 +51,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[SubscriptionsRequestBuilderGetQueryParameters]] = None) -> Optional[GetSubscriptionListSchema]:
         """
-        Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+        Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GetSubscriptionListSchema]
         """
@@ -63,6 +63,8 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -73,12 +75,12 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetSubscriptionListSchema, error_mapping)
     
-    async def post(self,body: SubscriptionsPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[SubscriptionsPostResponse]:
+    async def post(self,body: ApiSubscriptionsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ApiSubscriptionsPostObject]:
         """
         Creates a Salable Only Subscription
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[SubscriptionsPostResponse]
+        Returns: Optional[ApiSubscriptionsPostObject]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -90,19 +92,22 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
+            "409": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from .subscriptions_post_response import SubscriptionsPostResponse
+        from ...models.api_subscriptions_post_object import ApiSubscriptionsPostObject
 
-        return await self.request_adapter.send_async(request_info, SubscriptionsPostResponse, error_mapping)
+        return await self.request_adapter.send_async(request_info, ApiSubscriptionsPostObject, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[SubscriptionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+        Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -111,7 +116,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: SubscriptionsPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: ApiSubscriptionsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Creates a Salable Only Subscription
         param body: The request body
@@ -148,7 +153,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class SubscriptionsRequestBuilderGetQueryParameters():
         """
-        Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+        Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
@@ -203,7 +208,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         id: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Returns only subscriptions belonging to this owner ID or value.
         owner: Optional[str] = None
@@ -223,7 +228,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         # Search across subscription IDs, Stripe subscription IDs, owner values, plan IDs, plan names, product IDs, product names, price IDs, and Stripe price IDs.
         search: Optional[str] = None
 
-        # Sort results by a field and direction. Format: `field:direction` (eg `createdAt:asc`).
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, stripeSubscriptionId:asc, stripeSubscriptionId:desc, owner:asc, owner:desc, status:asc, status:desc, cancelAtPeriodEnd:asc, cancelAtPeriodEnd:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
         sort: Optional[str] = None
 
         # Accepts a comma-separated list of statuses (eg `active,canceled`).

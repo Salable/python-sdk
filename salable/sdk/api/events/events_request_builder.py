@@ -30,7 +30,7 @@ class EventsRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/events{?after*,before*,limit*,types}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/events{?after*,before*,limit*,sort*,types}", path_parameters)
     
     def by_id(self,id: str) -> EventsItemRequestBuilder:
         """
@@ -48,7 +48,7 @@ class EventsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[EventsRequestBuilderGetQueryParameters]] = None) -> Optional[GetEventListSchema]:
         """
-        Response is sorted by createdAt in descending order.
+        By default, the response is sorted by createdAt in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GetEventListSchema]
         """
@@ -60,6 +60,8 @@ class EventsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -72,7 +74,7 @@ class EventsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[EventsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Response is sorted by createdAt in descending order.
+        By default, the response is sorted by createdAt in descending order.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -94,14 +96,17 @@ class EventsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class EventsRequestBuilderGetQueryParameters():
         """
-        Response is sorted by createdAt in descending order.
+        By default, the response is sorted by createdAt in descending order.
         """
         after: Optional[str] = None
 
         before: Optional[str] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
+
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, type:asc, type:desc, createdAt:asc, createdAt:desc.
+        sort: Optional[str] = None
 
         types: list[GetTypesQueryParameterType] = field(default_factory=list)
 

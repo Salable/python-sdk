@@ -32,7 +32,7 @@ class WebhooksRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/webhooks{?expand}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/webhooks{?after*,before*,expand,limit*,sort*}", path_parameters)
     
     def by_id(self,id: str) -> WebhooksItemRequestBuilder:
         """
@@ -50,7 +50,7 @@ class WebhooksRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[WebhooksRequestBuilderGetQueryParameters]] = None) -> Optional[GetWebhookListSchema]:
         """
-        Response is sorted by createdAt in descending order. The pagination is cursor based.
+        Response defaults to createdAt in descending order. The pagination is cursor based.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GetWebhookListSchema]
         """
@@ -62,6 +62,8 @@ class WebhooksRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -89,6 +91,8 @@ class WebhooksRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -101,7 +105,7 @@ class WebhooksRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[WebhooksRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Response is sorted by createdAt in descending order. The pagination is cursor based.
+        Response defaults to createdAt in descending order. The pagination is cursor based.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -138,9 +142,21 @@ class WebhooksRequestBuilder(BaseRequestBuilder):
     @dataclass
     class WebhooksRequestBuilderGetQueryParameters():
         """
-        Response is sorted by createdAt in descending order. The pagination is cursor based.
+        Response defaults to createdAt in descending order. The pagination is cursor based.
         """
+        # Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
+        after: Optional[str] = None
+
+        # Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
+        before: Optional[str] = None
+
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
+
+        # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+        limit: Optional[int] = None
+
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, url:asc, url:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+        sort: Optional[str] = None
 
     
     @dataclass

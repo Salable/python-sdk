@@ -5,10 +5,10 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_currency_options_list_schema_data_tiers import GetCurrencyOptionsListSchema_data_tiers
+    from .get_currency_options_list_schema_data_tiers_list import GetCurrencyOptionsListSchemaDataTiersList
 
 @dataclass
-class GetCurrencyOptionsListSchema_data(AdditionalDataHolder, Parsable):
+class GetCurrencyOptionsListSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -25,31 +25,31 @@ class GetCurrencyOptionsListSchema_data(AdditionalDataHolder, Parsable):
     # The priceId property
     price_id: Optional[str] = None
     # The tiers property
-    tiers: Optional[GetCurrencyOptionsListSchema_data_tiers] = None
+    tiers: Optional[GetCurrencyOptionsListSchemaDataTiersList] = None
     # The unitAmount property
     unit_amount: Optional[float] = None
     # The updatedAt property
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetCurrencyOptionsListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetCurrencyOptionsListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetCurrencyOptionsListSchema_data
+        Returns: GetCurrencyOptionsListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetCurrencyOptionsListSchema_data()
+        return GetCurrencyOptionsListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_currency_options_list_schema_data_tiers import GetCurrencyOptionsListSchema_data_tiers
+        from .get_currency_options_list_schema_data_tiers_list import GetCurrencyOptionsListSchemaDataTiersList
 
-        from .get_currency_options_list_schema_data_tiers import GetCurrencyOptionsListSchema_data_tiers
+        from .get_currency_options_list_schema_data_tiers_list import GetCurrencyOptionsListSchemaDataTiersList
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
@@ -58,7 +58,7 @@ class GetCurrencyOptionsListSchema_data(AdditionalDataHolder, Parsable):
             "isDefault": lambda n : setattr(self, 'is_default', n.get_bool_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "priceId": lambda n : setattr(self, 'price_id', n.get_str_value()),
-            "tiers": lambda n : setattr(self, 'tiers', n.get_object_value(GetCurrencyOptionsListSchema_data_tiers)),
+            "tiers": lambda n : setattr(self, 'tiers', n.get_object_value(GetCurrencyOptionsListSchemaDataTiersList)),
             "unitAmount": lambda n : setattr(self, 'unit_amount', n.get_float_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }

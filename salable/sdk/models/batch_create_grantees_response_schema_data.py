@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class BatchCreateGranteesResponseSchema_data(Parsable):
+class BatchCreateGranteesResponseSchemaData(Parsable):
     # The number of duplicate or existing grantees that were not created.
     skipped: Optional[float] = None
     # The number of grantees that were created.
@@ -14,15 +14,15 @@ class BatchCreateGranteesResponseSchema_data(Parsable):
     total: Optional[float] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> BatchCreateGranteesResponseSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> BatchCreateGranteesResponseSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: BatchCreateGranteesResponseSchema_data
+        Returns: BatchCreateGranteesResponseSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return BatchCreateGranteesResponseSchema_data()
+        return BatchCreateGranteesResponseSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

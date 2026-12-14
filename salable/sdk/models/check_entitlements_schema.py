@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .check_entitlements_schema_data import CheckEntitlementsSchema_data
+    from .check_entitlements_schema_data import CheckEntitlementsSchemaData
 
 @dataclass
 class CheckEntitlementsSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CheckEntitlementsSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CheckEntitlementsSchema_data] = None
+    data: Optional[CheckEntitlementsSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CheckEntitlementsSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .check_entitlements_schema_data import CheckEntitlementsSchema_data
+        from .check_entitlements_schema_data import CheckEntitlementsSchemaData
 
-        from .check_entitlements_schema_data import CheckEntitlementsSchema_data
+        from .check_entitlements_schema_data import CheckEntitlementsSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CheckEntitlementsSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CheckEntitlementsSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

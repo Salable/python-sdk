@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .generate_onboarding_link_response_schema_data import GenerateOnboardingLinkResponseSchema_data
+    from .generate_onboarding_link_response_schema_data import GenerateOnboardingLinkResponseSchemaData
 
 @dataclass
 class GenerateOnboardingLinkResponseSchema(Parsable):
     # The data property
-    data: Optional[GenerateOnboardingLinkResponseSchema_data] = None
+    data: Optional[GenerateOnboardingLinkResponseSchemaData] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class GenerateOnboardingLinkResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .generate_onboarding_link_response_schema_data import GenerateOnboardingLinkResponseSchema_data
+        from .generate_onboarding_link_response_schema_data import GenerateOnboardingLinkResponseSchemaData
 
-        from .generate_onboarding_link_response_schema_data import GenerateOnboardingLinkResponseSchema_data
+        from .generate_onboarding_link_response_schema_data import GenerateOnboardingLinkResponseSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(GenerateOnboardingLinkResponseSchema_data)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(GenerateOnboardingLinkResponseSchemaData)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

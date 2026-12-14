@@ -61,6 +61,8 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
         error_mapping: dict[str, type[ParsableFactory]] = {
             "400": ErrorResponseBody,
             "401": ErrorResponseBody,
+            "403": ErrorResponseBody,
+            "404": ErrorResponseBody,
             "405": ErrorResponseBody,
             "429": ErrorResponseBody,
             "500": ErrorResponseBody,
@@ -143,7 +145,7 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
-        limit: Optional[str] = None
+        limit: Optional[int] = None
 
         # Filter by line item ID. Accepts a comma-separated list of line item IDs.
         line_items: Optional[list[str]] = None
@@ -154,6 +156,7 @@ class ReceiptsRequestBuilder(BaseRequestBuilder):
         # Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
         search: Optional[str] = None
 
+        # Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc.
         sort: Optional[str] = None
 
         # Returns only receipts linked to this subscription ID.

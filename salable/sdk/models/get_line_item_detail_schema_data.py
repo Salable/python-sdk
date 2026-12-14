@@ -5,11 +5,11 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_line_item_detail_schema_data_prices import GetLineItemDetailSchema_data_prices
-    from .get_line_item_detail_schema_data_price_type import GetLineItemDetailSchema_data_priceType
+    from .get_line_item_detail_schema_data_prices_list import GetLineItemDetailSchemaDataPricesList
+    from .get_line_item_detail_schema_data_price_type import GetLineItemDetailSchemaData_priceType
 
 @dataclass
-class GetLineItemDetailSchema_data(AdditionalDataHolder, Parsable):
+class GetLineItemDetailSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -40,9 +40,9 @@ class GetLineItemDetailSchema_data(AdditionalDataHolder, Parsable):
     # The planId property
     plan_id: Optional[str] = None
     # The priceType property
-    price_type: Optional[GetLineItemDetailSchema_data_priceType] = None
+    price_type: Optional[GetLineItemDetailSchemaData_priceType] = None
     # The prices property
-    prices: Optional[GetLineItemDetailSchema_data_prices] = None
+    prices: Optional[GetLineItemDetailSchemaDataPricesList] = None
     # The slug property
     slug: Optional[str] = None
     # The stripeProductId property
@@ -59,26 +59,26 @@ class GetLineItemDetailSchema_data(AdditionalDataHolder, Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetLineItemDetailSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetLineItemDetailSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetLineItemDetailSchema_data
+        Returns: GetLineItemDetailSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetLineItemDetailSchema_data()
+        return GetLineItemDetailSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_line_item_detail_schema_data_prices import GetLineItemDetailSchema_data_prices
-        from .get_line_item_detail_schema_data_price_type import GetLineItemDetailSchema_data_priceType
+        from .get_line_item_detail_schema_data_prices_list import GetLineItemDetailSchemaDataPricesList
+        from .get_line_item_detail_schema_data_price_type import GetLineItemDetailSchemaData_priceType
 
-        from .get_line_item_detail_schema_data_prices import GetLineItemDetailSchema_data_prices
-        from .get_line_item_detail_schema_data_price_type import GetLineItemDetailSchema_data_priceType
+        from .get_line_item_detail_schema_data_prices_list import GetLineItemDetailSchemaDataPricesList
+        from .get_line_item_detail_schema_data_price_type import GetLineItemDetailSchemaData_priceType
 
         fields: dict[str, Callable[[Any], None]] = {
             "allowChangingQuantity": lambda n : setattr(self, 'allow_changing_quantity', n.get_bool_value()),
@@ -94,8 +94,8 @@ class GetLineItemDetailSchema_data(AdditionalDataHolder, Parsable):
             "nickname": lambda n : setattr(self, 'nickname', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
             "planId": lambda n : setattr(self, 'plan_id', n.get_str_value()),
-            "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(GetLineItemDetailSchema_data_priceType)),
-            "prices": lambda n : setattr(self, 'prices', n.get_object_value(GetLineItemDetailSchema_data_prices)),
+            "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(GetLineItemDetailSchemaData_priceType)),
+            "prices": lambda n : setattr(self, 'prices', n.get_object_value(GetLineItemDetailSchemaDataPricesList)),
             "slug": lambda n : setattr(self, 'slug', n.get_str_value()),
             "stripeProductId": lambda n : setattr(self, 'stripe_product_id', n.get_str_value()),
             "tokenExpiryDays": lambda n : setattr(self, 'token_expiry_days', n.get_int_value()),

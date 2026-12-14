@@ -5,13 +5,13 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_plan_list_schema_data_entitlements import GetPlanListSchema_data_entitlements
-    from .get_plan_list_schema_data_line_items import GetPlanListSchema_data_lineItems
-    from .get_plan_list_schema_data_product import GetPlanListSchema_data_product
-    from .get_plan_list_schema_data_tier_tag import GetPlanListSchema_data_tierTag
+    from .entitlements_list import EntitlementsList
+    from .line_items_list import LineItemsList
+    from .product import Product
+    from .tier_tag import TierTag
 
 @dataclass
-class GetPlanListSchema_data(AdditionalDataHolder, Parsable):
+class GetPlanListSchemaData(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
@@ -20,7 +20,7 @@ class GetPlanListSchema_data(AdditionalDataHolder, Parsable):
     # The createdAt property
     created_at: Optional[str] = None
     # The entitlements property
-    entitlements: Optional[GetPlanListSchema_data_entitlements] = None
+    entitlements: Optional[EntitlementsList] = None
     # The id property
     id: Optional[str] = None
     # The isActive property
@@ -28,17 +28,17 @@ class GetPlanListSchema_data(AdditionalDataHolder, Parsable):
     # The isPerpetual property
     is_perpetual: Optional[bool] = None
     # The lineItems property
-    line_items: Optional[GetPlanListSchema_data_lineItems] = None
+    line_items: Optional[LineItemsList] = None
     # The name property
     name: Optional[str] = None
     # The organisation property
     organisation: Optional[str] = None
     # The product property
-    product: Optional[GetPlanListSchema_data_product] = None
+    product: Optional[Product] = None
     # The productId property
     product_id: Optional[str] = None
     # The tierTag property
-    tier_tag: Optional[GetPlanListSchema_data_tierTag] = None
+    tier_tag: Optional[TierTag] = None
     # The tierTagId property
     tier_tag_id: Optional[str] = None
     # The trialPeriodDays property
@@ -47,44 +47,44 @@ class GetPlanListSchema_data(AdditionalDataHolder, Parsable):
     updated_at: Optional[str] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> GetPlanListSchema_data:
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetPlanListSchemaData:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: GetPlanListSchema_data
+        Returns: GetPlanListSchemaData
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return GetPlanListSchema_data()
+        return GetPlanListSchemaData()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_plan_list_schema_data_entitlements import GetPlanListSchema_data_entitlements
-        from .get_plan_list_schema_data_line_items import GetPlanListSchema_data_lineItems
-        from .get_plan_list_schema_data_product import GetPlanListSchema_data_product
-        from .get_plan_list_schema_data_tier_tag import GetPlanListSchema_data_tierTag
+        from .entitlements_list import EntitlementsList
+        from .line_items_list import LineItemsList
+        from .product import Product
+        from .tier_tag import TierTag
 
-        from .get_plan_list_schema_data_entitlements import GetPlanListSchema_data_entitlements
-        from .get_plan_list_schema_data_line_items import GetPlanListSchema_data_lineItems
-        from .get_plan_list_schema_data_product import GetPlanListSchema_data_product
-        from .get_plan_list_schema_data_tier_tag import GetPlanListSchema_data_tierTag
+        from .entitlements_list import EntitlementsList
+        from .line_items_list import LineItemsList
+        from .product import Product
+        from .tier_tag import TierTag
 
         fields: dict[str, Callable[[Any], None]] = {
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
-            "entitlements": lambda n : setattr(self, 'entitlements', n.get_object_value(GetPlanListSchema_data_entitlements)),
+            "entitlements": lambda n : setattr(self, 'entitlements', n.get_object_value(EntitlementsList)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "isPerpetual": lambda n : setattr(self, 'is_perpetual', n.get_bool_value()),
-            "lineItems": lambda n : setattr(self, 'line_items', n.get_object_value(GetPlanListSchema_data_lineItems)),
+            "lineItems": lambda n : setattr(self, 'line_items', n.get_object_value(LineItemsList)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "product": lambda n : setattr(self, 'product', n.get_object_value(GetPlanListSchema_data_product)),
+            "product": lambda n : setattr(self, 'product', n.get_object_value(Product)),
             "productId": lambda n : setattr(self, 'product_id', n.get_str_value()),
-            "tierTag": lambda n : setattr(self, 'tier_tag', n.get_object_value(GetPlanListSchema_data_tierTag)),
+            "tierTag": lambda n : setattr(self, 'tier_tag', n.get_object_value(TierTag)),
             "tierTagId": lambda n : setattr(self, 'tier_tag_id', n.get_str_value()),
             "trialPeriodDays": lambda n : setattr(self, 'trial_period_days', n.get_int_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),

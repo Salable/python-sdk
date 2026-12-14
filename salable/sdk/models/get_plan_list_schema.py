@@ -5,15 +5,15 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_plan_list_schema_data import GetPlanListSchema_data
-    from .get_plan_list_schema_filter_options import GetPlanListSchema_filterOptions
+    from .filter_options import FilterOptions
+    from .get_plan_list_schema_data import GetPlanListSchemaData
 
 @dataclass
 class GetPlanListSchema(Parsable):
     # The data property
-    data: Optional[list[GetPlanListSchema_data]] = None
+    data: Optional[list[GetPlanListSchemaData]] = None
     # The filterOptions property
-    filter_options: Optional[GetPlanListSchema_filterOptions] = None
+    filter_options: Optional[FilterOptions] = None
     # The hasMore property
     has_more: Optional[bool] = None
     # The nextCursor property
@@ -39,15 +39,15 @@ class GetPlanListSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_plan_list_schema_data import GetPlanListSchema_data
-        from .get_plan_list_schema_filter_options import GetPlanListSchema_filterOptions
+        from .filter_options import FilterOptions
+        from .get_plan_list_schema_data import GetPlanListSchemaData
 
-        from .get_plan_list_schema_data import GetPlanListSchema_data
-        from .get_plan_list_schema_filter_options import GetPlanListSchema_filterOptions
+        from .filter_options import FilterOptions
+        from .get_plan_list_schema_data import GetPlanListSchemaData
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetPlanListSchema_data)),
-            "filterOptions": lambda n : setattr(self, 'filter_options', n.get_object_value(GetPlanListSchema_filterOptions)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetPlanListSchemaData)),
+            "filterOptions": lambda n : setattr(self, 'filter_options', n.get_object_value(FilterOptions)),
             "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
             "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "previousCursor": lambda n : setattr(self, 'previous_cursor', n.get_str_value()),
