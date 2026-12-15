@@ -29,7 +29,7 @@ class InvoicesRequestBuilder(BaseRequestBuilder):
         param request_adapter: The request adapter to use to execute the requests.
         Returns: None
         """
-        super().__init__(request_adapter, "{+baseurl}/api/subscriptions/{id}/invoices?id={id}{&expand}", path_parameters)
+        super().__init__(request_adapter, "{+baseurl}/api/subscriptions/{id}/invoices{?expand}", path_parameters)
     
     async def get(self,request_configuration: Optional[RequestConfiguration[InvoicesRequestBuilderGetQueryParameters]] = None) -> Optional[GetSubscriptionInvoicesSchema]:
         """
@@ -84,8 +84,6 @@ class InvoicesRequestBuilder(BaseRequestBuilder):
         Returns a list of invoices for the specified subscription, including an upcoming invoice preview if the subscription is active and not set to cancel at period end. Not available for Salable-only or perpetual subscriptions.
         """
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
-
-        id: Optional[str] = None
 
     
     @dataclass
