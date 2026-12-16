@@ -41,11 +41,11 @@ pytest
 
 Use conventional commits. `feat` and `fix` drive minor and patch releases. A breaking spec change uses `feat!:` or a `BREAKING CHANGE:` footer.
 
-The first public releases are `0.x`. Those versions can still change shape. While the version is `0.x`, a breaking change bumps the minor version. `1.0.0` is the compatibility promise, after the OpenAPI names have settled. Turn `major_on_zero` on in `pyproject.toml` when that promise is ready.
+`1.0.0` is published from `main`. A breaking change after that is a major version.
 
 ## Releases
 
-Pushes to `beta` and `main` run `.github/workflows/release.yml` after the tests pass. `beta` publishes a prerelease such as `0.1.0-beta.1` (PyPI normalizes that to `0.1.0b1`). `main` publishes a stable release. There are no tags yet, so the first release is calculated from `0.0.0` plus the conventional commits on the branch.
+Pushes to `beta` and `main` run `.github/workflows/release.yml` after the tests pass. `beta` publishes a prerelease such as `1.0.0-beta.1` (PyPI normalizes that to `1.0.0b1`). `main` publishes a stable release.
 
 The version commit message includes `[skip ci]`, so that push does not start another run.
 
