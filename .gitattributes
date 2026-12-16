@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+salable/sdk/** linguist-generated=true
+
+/tests export-ignore
+/scripts export-ignore
+/.github export-ignore
+/openapi.yaml export-ignore

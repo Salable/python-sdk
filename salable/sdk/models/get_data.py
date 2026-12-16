@@ -1,0 +1,97 @@
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
+from typing import Any, Optional, TYPE_CHECKING, Union
+
+if TYPE_CHECKING:
+    from .api_subscription_plans_get_data_subscription_plan_line_i import ApiSubscriptionPlansGetDataSubscriptionPlanLineI
+    from .get_data_plan import GetDataPlan
+
+@dataclass
+class GetData(Parsable):
+    # The createdAt property
+    created_at: Optional[str] = None
+    # The expiryDate property
+    expiry_date: Optional[str] = None
+    # The groupId property
+    group_id: Optional[str] = None
+    # The id property
+    id: Optional[str] = None
+    # The organisation property
+    organisation: Optional[str] = None
+    # The ownerId property
+    owner_id: Optional[str] = None
+    # The plan property
+    plan: Optional[GetDataPlan] = None
+    # The planId property
+    plan_id: Optional[str] = None
+    # The seats property
+    seats: Optional[int] = None
+    # The subscriptionId property
+    subscription_id: Optional[str] = None
+    # The subscriptionPlanLineItems property
+    subscription_plan_line_items: Optional[ApiSubscriptionPlansGetDataSubscriptionPlanLineI] = None
+    # The updatedAt property
+    updated_at: Optional[str] = None
+    
+    @staticmethod
+    def create_from_discriminator_value(parse_node: ParseNode) -> GetData:
+        """
+        Creates a new instance of the appropriate class based on discriminator value
+        param parse_node: The parse node to use to read the discriminator value and create the object
+        Returns: GetData
+        """
+        if parse_node is None:
+            raise TypeError("parse_node cannot be null.")
+        return GetData()
+    
+    def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
+        """
+        The deserialization information for the current model
+        Returns: dict[str, Callable[[ParseNode], None]]
+        """
+        from .api_subscription_plans_get_data_subscription_plan_line_i import ApiSubscriptionPlansGetDataSubscriptionPlanLineI
+        from .get_data_plan import GetDataPlan
+
+        from .api_subscription_plans_get_data_subscription_plan_line_i import ApiSubscriptionPlansGetDataSubscriptionPlanLineI
+        from .get_data_plan import GetDataPlan
+
+        fields: dict[str, Callable[[Any], None]] = {
+            "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
+            "expiryDate": lambda n : setattr(self, 'expiry_date', n.get_str_value()),
+            "groupId": lambda n : setattr(self, 'group_id', n.get_str_value()),
+            "id": lambda n : setattr(self, 'id', n.get_str_value()),
+            "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
+            "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
+            "plan": lambda n : setattr(self, 'plan', n.get_object_value(GetDataPlan)),
+            "planId": lambda n : setattr(self, 'plan_id', n.get_str_value()),
+            "seats": lambda n : setattr(self, 'seats', n.get_int_value()),
+            "subscriptionId": lambda n : setattr(self, 'subscription_id', n.get_str_value()),
+            "subscriptionPlanLineItems": lambda n : setattr(self, 'subscription_plan_line_items', n.get_object_value(ApiSubscriptionPlansGetDataSubscriptionPlanLineI)),
+            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
+        }
+        return fields
+    
+    def serialize(self,writer: SerializationWriter) -> None:
+        """
+        Serializes information the current object
+        param writer: Serialization writer to use to serialize this model
+        Returns: None
+        """
+        if writer is None:
+            raise TypeError("writer cannot be null.")
+        writer.write_str_value("createdAt", self.created_at)
+        writer.write_str_value("expiryDate", self.expiry_date)
+        writer.write_str_value("groupId", self.group_id)
+        writer.write_str_value("id", self.id)
+        writer.write_str_value("organisation", self.organisation)
+        writer.write_str_value("ownerId", self.owner_id)
+        writer.write_object_value("plan", self.plan)
+        writer.write_str_value("planId", self.plan_id)
+        writer.write_int_value("seats", self.seats)
+        writer.write_str_value("subscriptionId", self.subscription_id)
+        writer.write_object_value("subscriptionPlanLineItems", self.subscription_plan_line_items)
+        writer.write_str_value("updatedAt", self.updated_at)
+    
+
