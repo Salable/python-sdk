@@ -14,7 +14,8 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ...models.api_payment_integrations_post import ApiPaymentIntegrationsPost
+    from ...models.create_payment_integration_request_schema import CreatePaymentIntegrationRequestSchema
+    from ...models.create_payment_integration_response_schema import CreatePaymentIntegrationResponseSchema
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_payment_integration_list_schema import GetPaymentIntegrationListSchema
     from .item.payment_integrations_item_request_builder import PaymentIntegrationsItemRequestBuilder
@@ -72,12 +73,12 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetPaymentIntegrationListSchema, error_mapping)
     
-    async def post(self,body: ApiPaymentIntegrationsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
+    async def post(self,body: CreatePaymentIntegrationRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CreatePaymentIntegrationResponseSchema]:
         """
         Create a new Stripe standard account for the organisation
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: None
+        Returns: Optional[CreatePaymentIntegrationResponseSchema]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -97,7 +98,9 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        return await self.request_adapter.send_no_response_content_async(request_info, error_mapping)
+        from ...models.create_payment_integration_response_schema import CreatePaymentIntegrationResponseSchema
+
+        return await self.request_adapter.send_async(request_info, CreatePaymentIntegrationResponseSchema, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[PaymentIntegrationsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
@@ -110,7 +113,7 @@ class PaymentIntegrationsRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: ApiPaymentIntegrationsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: CreatePaymentIntegrationRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Create a new Stripe standard account for the organisation
         param body: The request body

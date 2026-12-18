@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from .....models.create_onboarding_link_request_schema import CreateOnboardingLinkRequestSchema
     from .....models.error_response_body import ErrorResponseBody
     from .....models.generate_onboarding_link_response_schema import GenerateOnboardingLinkResponseSchema
 
@@ -30,14 +31,17 @@ class OnboardingRequestBuilder(BaseRequestBuilder):
         """
         super().__init__(request_adapter, "{+baseurl}/api/payment-integrations/{id}/onboarding", path_parameters)
     
-    async def post(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[GenerateOnboardingLinkResponseSchema]:
+    async def post(self,body: CreateOnboardingLinkRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[GenerateOnboardingLinkResponseSchema]:
         """
         Generate a new Stripe onboarding link for an existing payment integration
+        param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GenerateOnboardingLinkResponseSchema]
         """
+        if body is None:
+            raise TypeError("body cannot be null.")
         request_info = self.to_post_request_information(
-            request_configuration
+            body, request_configuration
         )
         from .....models.error_response_body import ErrorResponseBody
 
@@ -56,15 +60,19 @@ class OnboardingRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GenerateOnboardingLinkResponseSchema, error_mapping)
     
-    def to_post_request_information(self,request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: CreateOnboardingLinkRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Generate a new Stripe onboarding link for an existing payment integration
+        param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
+        if body is None:
+            raise TypeError("body cannot be null.")
         request_info = RequestInformation(Method.POST, self.url_template, self.path_parameters)
         request_info.configure(request_configuration)
         request_info.headers.try_add("Accept", "application/json")
+        request_info.set_content_from_parsable(self.request_adapter, "application/json", body)
         return request_info
     
     def with_url(self,raw_url: str) -> OnboardingRequestBuilder:

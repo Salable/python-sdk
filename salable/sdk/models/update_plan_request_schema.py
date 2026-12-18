@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
-class PlanRequestSchema(Parsable):
+class UpdatePlanRequestSchema(Parsable):
     # The isActive property
     is_active: Optional[bool] = None
     # The isPerpetual property
@@ -20,15 +20,15 @@ class PlanRequestSchema(Parsable):
     trial_period_days: Optional[float] = None
     
     @staticmethod
-    def create_from_discriminator_value(parse_node: ParseNode) -> PlanRequestSchema:
+    def create_from_discriminator_value(parse_node: ParseNode) -> UpdatePlanRequestSchema:
         """
         Creates a new instance of the appropriate class based on discriminator value
         param parse_node: The parse node to use to read the discriminator value and create the object
-        Returns: PlanRequestSchema
+        Returns: UpdatePlanRequestSchema
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
-        return PlanRequestSchema()
+        return UpdatePlanRequestSchema()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
         """

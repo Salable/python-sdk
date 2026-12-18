@@ -16,7 +16,7 @@ from warnings import warn
 if TYPE_CHECKING:
     from ....models.error_response_body import ErrorResponseBody
     from ....models.get_plan_detail_schema import GetPlanDetailSchema
-    from ....models.plan_request_schema import PlanRequestSchema
+    from ....models.update_plan_request_schema import UpdatePlanRequestSchema
     from ....models.update_plan_response_schema import UpdatePlanResponseSchema
     from .archive.archive_request_builder import ArchiveRequestBuilder
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
@@ -84,7 +84,7 @@ class PlansItemRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetPlanDetailSchema, error_mapping)
     
-    async def put(self,body: PlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[UpdatePlanResponseSchema]:
+    async def put(self,body: UpdatePlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[UpdatePlanResponseSchema]:
         """
         Update Plan
         param body: The request body
@@ -135,7 +135,7 @@ class PlansItemRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_put_request_information(self,body: PlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_put_request_information(self,body: UpdatePlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Update Plan
         param body: The request body

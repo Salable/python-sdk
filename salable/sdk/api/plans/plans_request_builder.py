@@ -14,10 +14,10 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.create_plan_request_schema import CreatePlanRequestSchema
     from ...models.create_plan_response_schema import CreatePlanResponseSchema
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_plan_list_schema import GetPlanListSchema
-    from ...models.plan_request_schema import PlanRequestSchema
     from .get_currency_query_parameter_type import GetCurrencyQueryParameterType
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
     from .get_include_filter_options_query_parameter_type import GetIncludeFilterOptionsQueryParameterType
@@ -78,7 +78,7 @@ class PlansRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetPlanListSchema, error_mapping)
     
-    async def post(self,body: PlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CreatePlanResponseSchema]:
+    async def post(self,body: CreatePlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CreatePlanResponseSchema]:
         """
         Create Plan
         param body: The request body
@@ -118,7 +118,7 @@ class PlansRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: PlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: CreatePlanRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Create Plan
         param body: The request body

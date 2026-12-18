@@ -42,6 +42,7 @@ class SigningKeysRequestBuilder(BaseRequestBuilder):
         from ...models.error_response_body import ErrorResponseBody
 
         error_mapping: dict[str, type[ParsableFactory]] = {
+            "400": ErrorResponseBody,
             "401": ErrorResponseBody,
             "403": ErrorResponseBody,
             "404": ErrorResponseBody,

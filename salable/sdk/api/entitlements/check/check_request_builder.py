@@ -32,7 +32,7 @@ class CheckRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[CheckRequestBuilderGetQueryParameters]] = None) -> Optional[CheckEntitlementsSchema]:
         """
-        Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
+        This endpoint accepts publishable API keys. Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CheckEntitlementsSchema]
         """
@@ -58,7 +58,7 @@ class CheckRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[CheckRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
+        This endpoint accepts publishable API keys. Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -80,7 +80,7 @@ class CheckRequestBuilder(BaseRequestBuilder):
     @dataclass
     class CheckRequestBuilderGetQueryParameters():
         """
-        Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
+        This endpoint accepts publishable API keys. Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
