@@ -15,7 +15,7 @@ from warnings import warn
 
 if TYPE_CHECKING:
     from ...models.error_response_body import ErrorResponseBody
-    from ...models.get_list import GetList
+    from ...models.get_subscription_plan_list_schema import GetSubscriptionPlanListSchema
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
     from .get_status_query_parameter_type import GetStatusQueryParameterType
     from .item.subscription_plans_item_request_builder import SubscriptionPlansItemRequestBuilder
@@ -47,11 +47,11 @@ class SubscriptionPlansRequestBuilder(BaseRequestBuilder):
         url_tpl_params["id"] = id
         return SubscriptionPlansItemRequestBuilder(self.request_adapter, url_tpl_params)
     
-    async def get(self,request_configuration: Optional[RequestConfiguration[SubscriptionPlansRequestBuilderGetQueryParameters]] = None) -> Optional[GetList]:
+    async def get(self,request_configuration: Optional[RequestConfiguration[SubscriptionPlansRequestBuilderGetQueryParameters]] = None) -> Optional[GetSubscriptionPlanListSchema]:
         """
         Returns a list of subscription plans. Each subscription plan represents a plan that a subscription is currently enrolled in. Subscription plans are returned sorted by creation date, with the most recently created appearing first.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[GetList]
+        Returns: Optional[GetSubscriptionPlanListSchema]
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -69,9 +69,9 @@ class SubscriptionPlansRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ...models.get_list import GetList
+        from ...models.get_subscription_plan_list_schema import GetSubscriptionPlanListSchema
 
-        return await self.request_adapter.send_async(request_info, GetList, error_mapping)
+        return await self.request_adapter.send_async(request_info, GetSubscriptionPlanListSchema, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[SubscriptionPlansRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """

@@ -15,8 +15,8 @@ from warnings import warn
 
 if TYPE_CHECKING:
     from ...models.create_cart_item_request_schema import CreateCartItemRequestSchema
+    from ...models.create_cart_item_response_schema import CreateCartItemResponseSchema
     from ...models.error_response_body import ErrorResponseBody
-    from ...models.post_object import PostObject
     from .item.cart_items_item_request_builder import CartItemsItemRequestBuilder
 
 class CartItemsRequestBuilder(BaseRequestBuilder):
@@ -46,12 +46,12 @@ class CartItemsRequestBuilder(BaseRequestBuilder):
         url_tpl_params["id"] = id
         return CartItemsItemRequestBuilder(self.request_adapter, url_tpl_params)
     
-    async def post(self,body: CreateCartItemRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[PostObject]:
+    async def post(self,body: CreateCartItemRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CreateCartItemResponseSchema]:
         """
         Adds a plan to an existing cart. Each cart item represents one plan a customer intends to purchase.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[PostObject]
+        Returns: Optional[CreateCartItemResponseSchema]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -71,9 +71,9 @@ class CartItemsRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ...models.post_object import PostObject
+        from ...models.create_cart_item_response_schema import CreateCartItemResponseSchema
 
-        return await self.request_adapter.send_async(request_info, PostObject, error_mapping)
+        return await self.request_adapter.send_async(request_info, CreateCartItemResponseSchema, error_mapping)
     
     def to_post_request_information(self,body: CreateCartItemRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """

@@ -7,9 +7,9 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .automatic_tax import AutomaticTax
     from .customer_address import CustomerAddress
-    from .data_metadata import DataMetadata
     from .data_parent import DataParent
     from .data_subscription_details import DataSubscriptionDetails
+    from .get_subscription_invoices_schema_data_metadata import GetSubscriptionInvoicesSchemaDataMetadata
     from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchemaData_status
     from .issuer import Issuer
     from .lines import Lines
@@ -80,7 +80,7 @@ class GetSubscriptionInvoicesSchemaData(AdditionalDataHolder, Parsable):
     # The livemode property
     livemode: Optional[bool] = None
     # The metadata property
-    metadata: Optional[DataMetadata] = None
+    metadata: Optional[GetSubscriptionInvoicesSchemaDataMetadata] = None
     # The number property
     number: Optional[str] = None
     # The object property
@@ -140,9 +140,9 @@ class GetSubscriptionInvoicesSchemaData(AdditionalDataHolder, Parsable):
         """
         from .automatic_tax import AutomaticTax
         from .customer_address import CustomerAddress
-        from .data_metadata import DataMetadata
         from .data_parent import DataParent
         from .data_subscription_details import DataSubscriptionDetails
+        from .get_subscription_invoices_schema_data_metadata import GetSubscriptionInvoicesSchemaDataMetadata
         from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchemaData_status
         from .issuer import Issuer
         from .lines import Lines
@@ -151,9 +151,9 @@ class GetSubscriptionInvoicesSchemaData(AdditionalDataHolder, Parsable):
 
         from .automatic_tax import AutomaticTax
         from .customer_address import CustomerAddress
-        from .data_metadata import DataMetadata
         from .data_parent import DataParent
         from .data_subscription_details import DataSubscriptionDetails
+        from .get_subscription_invoices_schema_data_metadata import GetSubscriptionInvoicesSchemaDataMetadata
         from .get_subscription_invoices_schema_data_status import GetSubscriptionInvoicesSchemaData_status
         from .issuer import Issuer
         from .lines import Lines
@@ -190,7 +190,7 @@ class GetSubscriptionInvoicesSchemaData(AdditionalDataHolder, Parsable):
             "issuer": lambda n : setattr(self, 'issuer', n.get_object_value(Issuer)),
             "lines": lambda n : setattr(self, 'lines', n.get_object_value(Lines)),
             "livemode": lambda n : setattr(self, 'livemode', n.get_bool_value()),
-            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(DataMetadata)),
+            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(GetSubscriptionInvoicesSchemaDataMetadata)),
             "number": lambda n : setattr(self, 'number', n.get_str_value()),
             "object": lambda n : setattr(self, 'object', n.get_str_value()),
             "paid": lambda n : setattr(self, 'paid', n.get_bool_value()),

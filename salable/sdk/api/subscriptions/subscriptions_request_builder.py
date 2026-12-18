@@ -14,8 +14,8 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from ...models.api_subscriptions_post import ApiSubscriptionsPost
-    from ...models.api_subscriptions_post_object import ApiSubscriptionsPostObject
+    from ...models.create_salable_only_subscription_request_schema import CreateSalableOnlySubscriptionRequestSchema
+    from ...models.create_salable_only_subscription_response_schema import CreateSalableOnlySubscriptionResponseSchema
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_subscription_list_schema import GetSubscriptionListSchema
     from .batch.batch_request_builder import BatchRequestBuilder
@@ -75,12 +75,12 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, GetSubscriptionListSchema, error_mapping)
     
-    async def post(self,body: ApiSubscriptionsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ApiSubscriptionsPostObject]:
+    async def post(self,body: CreateSalableOnlySubscriptionRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CreateSalableOnlySubscriptionResponseSchema]:
         """
         Creates a Salable Only Subscription
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
-        Returns: Optional[ApiSubscriptionsPostObject]
+        Returns: Optional[CreateSalableOnlySubscriptionResponseSchema]
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -101,9 +101,9 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         }
         if not self.request_adapter:
             raise Exception("Http core is null") 
-        from ...models.api_subscriptions_post_object import ApiSubscriptionsPostObject
+        from ...models.create_salable_only_subscription_response_schema import CreateSalableOnlySubscriptionResponseSchema
 
-        return await self.request_adapter.send_async(request_info, ApiSubscriptionsPostObject, error_mapping)
+        return await self.request_adapter.send_async(request_info, CreateSalableOnlySubscriptionResponseSchema, error_mapping)
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[SubscriptionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
@@ -116,7 +116,7 @@ class SubscriptionsRequestBuilder(BaseRequestBuilder):
         request_info.headers.try_add("Accept", "application/json")
         return request_info
     
-    def to_post_request_information(self,body: ApiSubscriptionsPost, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
+    def to_post_request_information(self,body: CreateSalableOnlySubscriptionRequestSchema, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
         Creates a Salable Only Subscription
         param body: The request body

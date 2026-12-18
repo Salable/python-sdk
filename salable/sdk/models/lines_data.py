@@ -5,9 +5,9 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .data_metadata import DataMetadata
     from .data_proration_details import DataProrationDetails
     from .lines_data_plan import LinesDataPlan
-    from .metadata import Metadata
     from .parent import Parent
     from .period import Period
     from .price import Price
@@ -37,7 +37,7 @@ class LinesData(AdditionalDataHolder, Parsable):
     # The livemode property
     livemode: Optional[bool] = None
     # The metadata property
-    metadata: Optional[Metadata] = None
+    metadata: Optional[DataMetadata] = None
     # The object property
     object: Optional[str] = None
     # The parent property
@@ -81,17 +81,17 @@ class LinesData(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .data_metadata import DataMetadata
         from .data_proration_details import DataProrationDetails
         from .lines_data_plan import LinesDataPlan
-        from .metadata import Metadata
         from .parent import Parent
         from .period import Period
         from .price import Price
         from .pricing import Pricing
 
+        from .data_metadata import DataMetadata
         from .data_proration_details import DataProrationDetails
         from .lines_data_plan import LinesDataPlan
-        from .metadata import Metadata
         from .parent import Parent
         from .period import Period
         from .price import Price
@@ -107,7 +107,7 @@ class LinesData(AdditionalDataHolder, Parsable):
             "invoice": lambda n : setattr(self, 'invoice', n.get_str_value()),
             "invoice_item": lambda n : setattr(self, 'invoice_item', n.get_str_value()),
             "livemode": lambda n : setattr(self, 'livemode', n.get_bool_value()),
-            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(Metadata)),
+            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(DataMetadata)),
             "object": lambda n : setattr(self, 'object', n.get_str_value()),
             "parent": lambda n : setattr(self, 'parent', n.get_object_value(Parent)),
             "period": lambda n : setattr(self, 'period', n.get_object_value(Period)),
