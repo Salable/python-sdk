@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .discounts import Discounts
-    from .generate_quick_checkout_link_request_schema_card_prefill_preference import GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference
-    from .generate_quick_checkout_link_request_schema_currency import GenerateQuickCheckoutLinkRequestSchema_currency
-    from .generate_quick_checkout_link_request_schema_interval import GenerateQuickCheckoutLinkRequestSchema_interval
-    from .generate_quick_checkout_link_request_schema_me2 import GenerateQuickCheckoutLinkRequestSchemaMe2
-    from .generate_quick_checkout_link_request_schema_payment_method_collection import GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection
+    from .billing_interval import BillingInterval
+    from .card_prefill_preference import CardPrefillPreference
+    from .currency import Currency
+    from .payment_method_collection import PaymentMethodCollection
+    from .quick_checkout_discount import QuickCheckoutDiscount
+    from .quick_checkout_metadata import QuickCheckoutMetadata
 
 @dataclass
 class GenerateQuickCheckoutLinkRequestSchema(Parsable):
@@ -21,29 +21,29 @@ class GenerateQuickCheckoutLinkRequestSchema(Parsable):
     # The URL to redirect the customer to if they cancel the checkout. If not provided, falls back to the product default setting, then the Salable-hosted cancel page.
     cancel_url: Optional[str] = None
     # Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-    card_prefill_preference: Optional[GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference] = None
+    card_prefill_preference: Optional[CardPrefillPreference] = None
     # Whether to collect the customer billing address during checkout. Defaults to product setting if not specified.
     collect_billing_address: Optional[bool] = None
     # Whether to collect the customer shipping address during checkout. Defaults to product setting if not specified.
     collect_shipping_address: Optional[bool] = None
     # The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-    currency: Optional[GenerateQuickCheckoutLinkRequestSchema_currency] = None
+    currency: Optional[Currency] = None
     # A single Stripe coupon or promotion code to apply to the checkout session.
-    discounts: Optional[list[Discounts]] = None
+    discounts: Optional[list[QuickCheckoutDiscount]] = None
     # The email address of the customer. If the owner already exists in the system and does not have a Stripe email it will be used to either create or update the Stripe customer record.
     email: Optional[str] = None
     # The unique identifier for the grantee who will receive access. Can be an individual grantee ID or a group ID (starting with grp_). If not provided, a new group will be created for the owner.
     grantee: Optional[str] = None
     # The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-    interval: Optional[GenerateQuickCheckoutLinkRequestSchema_interval] = None
+    interval: Optional[BillingInterval] = None
     # The number of intervals between billings. For example, intervalCount of 3 with interval of month represents billing every 3 months.
     interval_count: Optional[float] = None
     # Optionally set config for each line item by using the line item slug as the key in the object.
-    metadata: Optional[GenerateQuickCheckoutLinkRequestSchemaMe2] = None
+    metadata: Optional[QuickCheckoutMetadata] = None
     # The unique identifier for the owner who will purchase the subscription
     owner: Optional[str] = None
     # Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-    payment_method_collection: Optional[GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection] = None
+    payment_method_collection: Optional[PaymentMethodCollection] = None
     # The unique identifier of the plan to checkout
     plan_id: Optional[str] = None
     # The URL to redirect the customer to after successful payment. If not provided, falls back to the product default setting, then the Salable-hosted success page.
@@ -67,36 +67,36 @@ class GenerateQuickCheckoutLinkRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .discounts import Discounts
-        from .generate_quick_checkout_link_request_schema_card_prefill_preference import GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference
-        from .generate_quick_checkout_link_request_schema_currency import GenerateQuickCheckoutLinkRequestSchema_currency
-        from .generate_quick_checkout_link_request_schema_interval import GenerateQuickCheckoutLinkRequestSchema_interval
-        from .generate_quick_checkout_link_request_schema_me2 import GenerateQuickCheckoutLinkRequestSchemaMe2
-        from .generate_quick_checkout_link_request_schema_payment_method_collection import GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection
+        from .billing_interval import BillingInterval
+        from .card_prefill_preference import CardPrefillPreference
+        from .currency import Currency
+        from .payment_method_collection import PaymentMethodCollection
+        from .quick_checkout_discount import QuickCheckoutDiscount
+        from .quick_checkout_metadata import QuickCheckoutMetadata
 
-        from .discounts import Discounts
-        from .generate_quick_checkout_link_request_schema_card_prefill_preference import GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference
-        from .generate_quick_checkout_link_request_schema_currency import GenerateQuickCheckoutLinkRequestSchema_currency
-        from .generate_quick_checkout_link_request_schema_interval import GenerateQuickCheckoutLinkRequestSchema_interval
-        from .generate_quick_checkout_link_request_schema_me2 import GenerateQuickCheckoutLinkRequestSchemaMe2
-        from .generate_quick_checkout_link_request_schema_payment_method_collection import GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection
+        from .billing_interval import BillingInterval
+        from .card_prefill_preference import CardPrefillPreference
+        from .currency import Currency
+        from .payment_method_collection import PaymentMethodCollection
+        from .quick_checkout_discount import QuickCheckoutDiscount
+        from .quick_checkout_metadata import QuickCheckoutMetadata
 
         fields: dict[str, Callable[[Any], None]] = {
             "allowPromoCodes": lambda n : setattr(self, 'allow_promo_codes', n.get_bool_value()),
             "automaticTax": lambda n : setattr(self, 'automatic_tax', n.get_bool_value()),
             "cancelUrl": lambda n : setattr(self, 'cancel_url', n.get_str_value()),
-            "cardPrefillPreference": lambda n : setattr(self, 'card_prefill_preference', n.get_enum_value(GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference)),
+            "cardPrefillPreference": lambda n : setattr(self, 'card_prefill_preference', n.get_enum_value(CardPrefillPreference)),
             "collectBillingAddress": lambda n : setattr(self, 'collect_billing_address', n.get_bool_value()),
             "collectShippingAddress": lambda n : setattr(self, 'collect_shipping_address', n.get_bool_value()),
-            "currency": lambda n : setattr(self, 'currency', n.get_enum_value(GenerateQuickCheckoutLinkRequestSchema_currency)),
-            "discounts": lambda n : setattr(self, 'discounts', n.get_collection_of_object_values(Discounts)),
+            "currency": lambda n : setattr(self, 'currency', n.get_enum_value(Currency)),
+            "discounts": lambda n : setattr(self, 'discounts', n.get_collection_of_object_values(QuickCheckoutDiscount)),
             "email": lambda n : setattr(self, 'email', n.get_str_value()),
             "grantee": lambda n : setattr(self, 'grantee', n.get_str_value()),
-            "interval": lambda n : setattr(self, 'interval', n.get_object_value(GenerateQuickCheckoutLinkRequestSchema_interval)),
+            "interval": lambda n : setattr(self, 'interval', n.get_enum_value(BillingInterval)),
             "intervalCount": lambda n : setattr(self, 'interval_count', n.get_float_value()),
-            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(GenerateQuickCheckoutLinkRequestSchemaMe2)),
+            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(QuickCheckoutMetadata)),
             "owner": lambda n : setattr(self, 'owner', n.get_str_value()),
-            "paymentMethodCollection": lambda n : setattr(self, 'payment_method_collection', n.get_enum_value(GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection)),
+            "paymentMethodCollection": lambda n : setattr(self, 'payment_method_collection', n.get_enum_value(PaymentMethodCollection)),
             "planId": lambda n : setattr(self, 'plan_id', n.get_str_value()),
             "successUrl": lambda n : setattr(self, 'success_url', n.get_str_value()),
             "trialPeriodDays": lambda n : setattr(self, 'trial_period_days', n.get_float_value()),
@@ -121,7 +121,7 @@ class GenerateQuickCheckoutLinkRequestSchema(Parsable):
         writer.write_collection_of_object_values("discounts", self.discounts)
         writer.write_str_value("email", self.email)
         writer.write_str_value("grantee", self.grantee)
-        writer.write_object_value("interval", self.interval)
+        writer.write_enum_value("interval", self.interval)
         writer.write_float_value("intervalCount", self.interval_count)
         writer.write_object_value("metadata", self.metadata)
         writer.write_str_value("owner", self.owner)

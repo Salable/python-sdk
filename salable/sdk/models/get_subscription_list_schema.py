@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_subscription_list_schema_data import GetSubscriptionListSchemaData
+    from .subscription_list_item import SubscriptionListItem
 
 @dataclass
 class GetSubscriptionListSchema(Parsable):
     # The data property
-    data: Optional[list[GetSubscriptionListSchemaData]] = None
+    data: Optional[list[SubscriptionListItem]] = None
     # The hasMore property
     has_more: Optional[bool] = None
     # The nextCursor property
@@ -36,12 +36,12 @@ class GetSubscriptionListSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_subscription_list_schema_data import GetSubscriptionListSchemaData
+        from .subscription_list_item import SubscriptionListItem
 
-        from .get_subscription_list_schema_data import GetSubscriptionListSchemaData
+        from .subscription_list_item import SubscriptionListItem
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetSubscriptionListSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(SubscriptionListItem)),
             "hasMore": lambda n : setattr(self, 'has_more', n.get_bool_value()),
             "nextCursor": lambda n : setattr(self, 'next_cursor', n.get_str_value()),
             "previousCursor": lambda n : setattr(self, 'previous_cursor', n.get_str_value()),

@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.boolean_string import BooleanString
     from ...models.create_product_request_schema import CreateProductRequestSchema
     from ...models.create_product_response_schema import CreateProductResponseSchema
     from ...models.error_response_body import ErrorResponseBody
@@ -208,7 +209,7 @@ class ProductsRequestBuilder(BaseRequestBuilder):
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
         # When set to `true`, includes archived products in the results. Defaults to `false`.
-        include_archived: Optional[bool] = None
+        include_archived: Optional[BooleanString] = None
 
         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
         limit: Optional[int] = None

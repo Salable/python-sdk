@@ -1,0 +1,58 @@
+from __future__ import annotations
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
+from typing import Any, Optional, TYPE_CHECKING, Union
+
+if TYPE_CHECKING:
+    from .invoice_parent_subscription_details import InvoiceParentSubscriptionDetails
+
+@dataclass
+class InvoiceParent(AdditionalDataHolder, Parsable):
+    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    additional_data: dict[str, Any] = field(default_factory=dict)
+
+    # The subscription_details property
+    subscription_details: Optional[InvoiceParentSubscriptionDetails] = None
+    # The type property
+    type: Optional[str] = None
+    
+    @staticmethod
+    def create_from_discriminator_value(parse_node: ParseNode) -> InvoiceParent:
+        """
+        Creates a new instance of the appropriate class based on discriminator value
+        param parse_node: The parse node to use to read the discriminator value and create the object
+        Returns: InvoiceParent
+        """
+        if parse_node is None:
+            raise TypeError("parse_node cannot be null.")
+        return InvoiceParent()
+    
+    def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
+        """
+        The deserialization information for the current model
+        Returns: dict[str, Callable[[ParseNode], None]]
+        """
+        from .invoice_parent_subscription_details import InvoiceParentSubscriptionDetails
+
+        from .invoice_parent_subscription_details import InvoiceParentSubscriptionDetails
+
+        fields: dict[str, Callable[[Any], None]] = {
+            "subscription_details": lambda n : setattr(self, 'subscription_details', n.get_object_value(InvoiceParentSubscriptionDetails)),
+            "type": lambda n : setattr(self, 'type', n.get_str_value()),
+        }
+        return fields
+    
+    def serialize(self,writer: SerializationWriter) -> None:
+        """
+        Serializes information the current object
+        param writer: Serialization writer to use to serialize this model
+        Returns: None
+        """
+        if writer is None:
+            raise TypeError("writer cannot be null.")
+        writer.write_object_value("subscription_details", self.subscription_details)
+        writer.write_str_value("type", self.type)
+        writer.write_additional_data_value(self.additional_data)
+    
+

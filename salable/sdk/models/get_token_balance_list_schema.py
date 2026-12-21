@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_token_balance_list_schema_data import GetTokenBalanceListSchemaData
+    from .token_balance import TokenBalance
 
 @dataclass
 class GetTokenBalanceListSchema(Parsable):
     # The data property
-    data: Optional[list[GetTokenBalanceListSchemaData]] = None
+    data: Optional[list[TokenBalance]] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class GetTokenBalanceListSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_token_balance_list_schema_data import GetTokenBalanceListSchemaData
+        from .token_balance import TokenBalance
 
-        from .get_token_balance_list_schema_data import GetTokenBalanceListSchemaData
+        from .token_balance import TokenBalance
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(GetTokenBalanceListSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_collection_of_object_values(TokenBalance)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

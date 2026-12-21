@@ -14,13 +14,13 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ...models.boolean_string import BooleanString
     from ...models.create_plan_request_schema import CreatePlanRequestSchema
     from ...models.create_plan_response_schema import CreatePlanResponseSchema
+    from ...models.currency import Currency
     from ...models.error_response_body import ErrorResponseBody
     from ...models.get_plan_list_schema import GetPlanListSchema
-    from .get_currency_query_parameter_type import GetCurrencyQueryParameterType
     from .get_expand_query_parameter_type import GetExpandQueryParameterType
-    from .get_include_filter_options_query_parameter_type import GetIncludeFilterOptionsQueryParameterType
     from .get_interval_query_parameter_type import GetIntervalQueryParameterType
     from .item.plans_item_request_builder import PlansItemRequestBuilder
     from .save.save_request_builder import SaveRequestBuilder
@@ -199,13 +199,13 @@ class PlansRequestBuilder(BaseRequestBuilder):
 
         before: Optional[str] = None
 
-        currency: Optional[GetCurrencyQueryParameterType] = None
+        currency: Optional[Currency] = None
 
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
-        include_archived: Optional[bool] = None
+        include_archived: Optional[BooleanString] = None
 
-        include_filter_options: Optional[GetIncludeFilterOptionsQueryParameterType] = None
+        include_filter_options: Optional[BooleanString] = None
 
         interval: Optional[GetIntervalQueryParameterType] = None
 

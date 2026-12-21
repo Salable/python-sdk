@@ -1,19 +1,11 @@
 from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .plan_line_items import PlanLineItems
-    from .plan_tier_tag import PlanTierTag
-    from .product_object import ProductObject
-
 @dataclass
-class Plan(AdditionalDataHolder, Parsable):
-    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additional_data: dict[str, Any] = field(default_factory=dict)
-
+class Plan(Parsable):
     # The archivedAt property
     archived_at: Optional[str] = None
     # The createdAt property
@@ -24,18 +16,12 @@ class Plan(AdditionalDataHolder, Parsable):
     is_active: Optional[bool] = None
     # The isPerpetual property
     is_perpetual: Optional[bool] = None
-    # The lineItems property
-    line_items: Optional[PlanLineItems] = None
     # The name property
     name: Optional[str] = None
     # The organisation property
     organisation: Optional[str] = None
-    # The product property
-    product: Optional[ProductObject] = None
     # The productId property
     product_id: Optional[str] = None
-    # The tierTag property
-    tier_tag: Optional[PlanTierTag] = None
     # The tierTagId property
     tier_tag_id: Optional[str] = None
     # The trialPeriodDays property
@@ -59,26 +45,15 @@ class Plan(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .plan_line_items import PlanLineItems
-        from .plan_tier_tag import PlanTierTag
-        from .product_object import ProductObject
-
-        from .plan_line_items import PlanLineItems
-        from .plan_tier_tag import PlanTierTag
-        from .product_object import ProductObject
-
         fields: dict[str, Callable[[Any], None]] = {
             "archivedAt": lambda n : setattr(self, 'archived_at', n.get_str_value()),
             "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "isActive": lambda n : setattr(self, 'is_active', n.get_bool_value()),
             "isPerpetual": lambda n : setattr(self, 'is_perpetual', n.get_bool_value()),
-            "lineItems": lambda n : setattr(self, 'line_items', n.get_object_value(PlanLineItems)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "product": lambda n : setattr(self, 'product', n.get_object_value(ProductObject)),
             "productId": lambda n : setattr(self, 'product_id', n.get_str_value()),
-            "tierTag": lambda n : setattr(self, 'tier_tag', n.get_object_value(PlanTierTag)),
             "tierTagId": lambda n : setattr(self, 'tier_tag_id', n.get_str_value()),
             "trialPeriodDays": lambda n : setattr(self, 'trial_period_days', n.get_int_value()),
             "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
@@ -98,15 +73,11 @@ class Plan(AdditionalDataHolder, Parsable):
         writer.write_str_value("id", self.id)
         writer.write_bool_value("isActive", self.is_active)
         writer.write_bool_value("isPerpetual", self.is_perpetual)
-        writer.write_object_value("lineItems", self.line_items)
         writer.write_str_value("name", self.name)
         writer.write_str_value("organisation", self.organisation)
-        writer.write_object_value("product", self.product)
         writer.write_str_value("productId", self.product_id)
-        writer.write_object_value("tierTag", self.tier_tag)
         writer.write_str_value("tierTagId", self.tier_tag_id)
         writer.write_int_value("trialPeriodDays", self.trial_period_days)
         writer.write_str_value("updatedAt", self.updated_at)
-        writer.write_additional_data_value(self.additional_data)
     
 

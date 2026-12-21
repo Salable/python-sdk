@@ -1,17 +1,11 @@
 from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .owner import Owner
-
 @dataclass
-class Subscription(AdditionalDataHolder, Parsable):
-    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additional_data: dict[str, Any] = field(default_factory=dict)
-
+class Subscription(Parsable):
     # The cancelAtPeriodEnd property
     cancel_at_period_end: Optional[bool] = None
     # The cancelledAt property
@@ -32,8 +26,6 @@ class Subscription(AdditionalDataHolder, Parsable):
     is_salable_only: Optional[bool] = None
     # The organisation property
     organisation: Optional[str] = None
-    # The owner property
-    owner: Optional[Owner] = None
     # The ownerId property
     owner_id: Optional[str] = None
     # The startDate property
@@ -61,10 +53,6 @@ class Subscription(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .owner import Owner
-
-        from .owner import Owner
-
         fields: dict[str, Callable[[Any], None]] = {
             "cancelAtPeriodEnd": lambda n : setattr(self, 'cancel_at_period_end', n.get_bool_value()),
             "cancelledAt": lambda n : setattr(self, 'cancelled_at', n.get_str_value()),
@@ -76,7 +64,6 @@ class Subscription(AdditionalDataHolder, Parsable):
             "isPerpetual": lambda n : setattr(self, 'is_perpetual', n.get_bool_value()),
             "isSalableOnly": lambda n : setattr(self, 'is_salable_only', n.get_bool_value()),
             "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
-            "owner": lambda n : setattr(self, 'owner', n.get_object_value(Owner)),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
             "startDate": lambda n : setattr(self, 'start_date', n.get_str_value()),
             "status": lambda n : setattr(self, 'status', n.get_str_value()),
@@ -103,12 +90,10 @@ class Subscription(AdditionalDataHolder, Parsable):
         writer.write_bool_value("isPerpetual", self.is_perpetual)
         writer.write_bool_value("isSalableOnly", self.is_salable_only)
         writer.write_str_value("organisation", self.organisation)
-        writer.write_object_value("owner", self.owner)
         writer.write_str_value("ownerId", self.owner_id)
         writer.write_str_value("startDate", self.start_date)
         writer.write_str_value("status", self.status)
         writer.write_str_value("stripeSubscriptionId", self.stripe_subscription_id)
         writer.write_str_value("updatedAt", self.updated_at)
-        writer.write_additional_data_value(self.additional_data)
     
 

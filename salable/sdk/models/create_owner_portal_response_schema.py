@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_owner_portal_response_schema_data import CreateOwnerPortalResponseSchemaData
+    from .owner_portal_link import OwnerPortalLink
 
 @dataclass
 class CreateOwnerPortalResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateOwnerPortalResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateOwnerPortalResponseSchemaData] = None
+    data: Optional[OwnerPortalLink] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateOwnerPortalResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_owner_portal_response_schema_data import CreateOwnerPortalResponseSchemaData
+        from .owner_portal_link import OwnerPortalLink
 
-        from .create_owner_portal_response_schema_data import CreateOwnerPortalResponseSchemaData
+        from .owner_portal_link import OwnerPortalLink
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateOwnerPortalResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(OwnerPortalLink)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

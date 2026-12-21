@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_receipt_detail_schema_data import GetReceiptDetailSchemaData
+    from .receipt_expanded import ReceiptExpanded
 
 @dataclass
 class GetReceiptDetailSchema(Parsable):
     # The data property
-    data: Optional[GetReceiptDetailSchemaData] = None
+    data: Optional[ReceiptExpanded] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class GetReceiptDetailSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_receipt_detail_schema_data import GetReceiptDetailSchemaData
+        from .receipt_expanded import ReceiptExpanded
 
-        from .get_receipt_detail_schema_data import GetReceiptDetailSchemaData
+        from .receipt_expanded import ReceiptExpanded
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(GetReceiptDetailSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(ReceiptExpanded)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

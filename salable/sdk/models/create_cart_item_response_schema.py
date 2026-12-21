@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_cart_item_response_schema_data import CreateCartItemResponseSchemaData
+    from .cart_item import CartItem
 
 @dataclass
 class CreateCartItemResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateCartItemResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateCartItemResponseSchemaData] = None
+    data: Optional[CartItem] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateCartItemResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_cart_item_response_schema_data import CreateCartItemResponseSchemaData
+        from .cart_item import CartItem
 
-        from .create_cart_item_response_schema_data import CreateCartItemResponseSchemaData
+        from .cart_item import CartItem
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateCartItemResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CartItem)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

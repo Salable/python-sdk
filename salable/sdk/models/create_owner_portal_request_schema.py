@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_owner_portal_request_schema_features import CreateOwnerPortalRequestSchemaFeatures
+    from .owner_portal_features import OwnerPortalFeatures
 
 @dataclass
 class CreateOwnerPortalRequestSchema(Parsable):
     # The portal features to enable for this session.
-    features: Optional[CreateOwnerPortalRequestSchemaFeatures] = None
+    features: Optional[OwnerPortalFeatures] = None
     # The URL to redirect customers to after they have finished managing their subscription in the portal.
     return_url: Optional[str] = None
     
@@ -30,12 +30,12 @@ class CreateOwnerPortalRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_owner_portal_request_schema_features import CreateOwnerPortalRequestSchemaFeatures
+        from .owner_portal_features import OwnerPortalFeatures
 
-        from .create_owner_portal_request_schema_features import CreateOwnerPortalRequestSchemaFeatures
+        from .owner_portal_features import OwnerPortalFeatures
 
         fields: dict[str, Callable[[Any], None]] = {
-            "features": lambda n : setattr(self, 'features', n.get_object_value(CreateOwnerPortalRequestSchemaFeatures)),
+            "features": lambda n : setattr(self, 'features', n.get_object_value(OwnerPortalFeatures)),
             "returnUrl": lambda n : setattr(self, 'return_url', n.get_str_value()),
         }
         return fields

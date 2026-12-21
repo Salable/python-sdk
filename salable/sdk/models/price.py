@@ -1,48 +1,27 @@
 from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
-if TYPE_CHECKING:
-    from .price_metadata import PriceMetadata
-    from .recurring import Recurring
-
 @dataclass
-class Price(AdditionalDataHolder, Parsable):
-    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additional_data: dict[str, Any] = field(default_factory=dict)
-
-    # The active property
-    active: Optional[bool] = None
-    # The billing_scheme property
-    billing_scheme: Optional[str] = None
-    # The created property
-    created: Optional[int] = None
-    # The currency property
-    currency: Optional[str] = None
+class Price(Parsable):
+    # The archivedAt property
+    archived_at: Optional[str] = None
+    # The createdAt property
+    created_at: Optional[str] = None
     # The id property
     id: Optional[str] = None
-    # The livemode property
-    livemode: Optional[bool] = None
-    # The metadata property
-    metadata: Optional[PriceMetadata] = None
-    # The nickname property
-    nickname: Optional[str] = None
-    # The object property
-    object: Optional[str] = None
-    # The product property
-    product: Optional[str] = None
-    # The recurring property
-    recurring: Optional[Recurring] = None
-    # The tax_behavior property
-    tax_behavior: Optional[str] = None
-    # The type property
-    type: Optional[str] = None
-    # The unit_amount property
-    unit_amount: Optional[int] = None
-    # The unit_amount_decimal property
-    unit_amount_decimal: Optional[str] = None
+    # The intervalCount property
+    interval_count: Optional[int] = None
+    # The lineItemId property
+    line_item_id: Optional[str] = None
+    # The organisation property
+    organisation: Optional[str] = None
+    # The stripePriceId property
+    stripe_price_id: Optional[str] = None
+    # The updatedAt property
+    updated_at: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> Price:
@@ -60,28 +39,15 @@ class Price(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .price_metadata import PriceMetadata
-        from .recurring import Recurring
-
-        from .price_metadata import PriceMetadata
-        from .recurring import Recurring
-
         fields: dict[str, Callable[[Any], None]] = {
-            "active": lambda n : setattr(self, 'active', n.get_bool_value()),
-            "billing_scheme": lambda n : setattr(self, 'billing_scheme', n.get_str_value()),
-            "created": lambda n : setattr(self, 'created', n.get_int_value()),
-            "currency": lambda n : setattr(self, 'currency', n.get_str_value()),
+            "archivedAt": lambda n : setattr(self, 'archived_at', n.get_str_value()),
+            "createdAt": lambda n : setattr(self, 'created_at', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
-            "livemode": lambda n : setattr(self, 'livemode', n.get_bool_value()),
-            "metadata": lambda n : setattr(self, 'metadata', n.get_object_value(PriceMetadata)),
-            "nickname": lambda n : setattr(self, 'nickname', n.get_str_value()),
-            "object": lambda n : setattr(self, 'object', n.get_str_value()),
-            "product": lambda n : setattr(self, 'product', n.get_str_value()),
-            "recurring": lambda n : setattr(self, 'recurring', n.get_object_value(Recurring)),
-            "tax_behavior": lambda n : setattr(self, 'tax_behavior', n.get_str_value()),
-            "type": lambda n : setattr(self, 'type', n.get_str_value()),
-            "unit_amount": lambda n : setattr(self, 'unit_amount', n.get_int_value()),
-            "unit_amount_decimal": lambda n : setattr(self, 'unit_amount_decimal', n.get_str_value()),
+            "intervalCount": lambda n : setattr(self, 'interval_count', n.get_int_value()),
+            "lineItemId": lambda n : setattr(self, 'line_item_id', n.get_str_value()),
+            "organisation": lambda n : setattr(self, 'organisation', n.get_str_value()),
+            "stripePriceId": lambda n : setattr(self, 'stripe_price_id', n.get_str_value()),
+            "updatedAt": lambda n : setattr(self, 'updated_at', n.get_str_value()),
         }
         return fields
     
@@ -93,21 +59,13 @@ class Price(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_bool_value("active", self.active)
-        writer.write_str_value("billing_scheme", self.billing_scheme)
-        writer.write_int_value("created", self.created)
-        writer.write_str_value("currency", self.currency)
+        writer.write_str_value("archivedAt", self.archived_at)
+        writer.write_str_value("createdAt", self.created_at)
         writer.write_str_value("id", self.id)
-        writer.write_bool_value("livemode", self.livemode)
-        writer.write_object_value("metadata", self.metadata)
-        writer.write_str_value("nickname", self.nickname)
-        writer.write_str_value("object", self.object)
-        writer.write_str_value("product", self.product)
-        writer.write_object_value("recurring", self.recurring)
-        writer.write_str_value("tax_behavior", self.tax_behavior)
-        writer.write_str_value("type", self.type)
-        writer.write_int_value("unit_amount", self.unit_amount)
-        writer.write_str_value("unit_amount_decimal", self.unit_amount_decimal)
-        writer.write_additional_data_value(self.additional_data)
+        writer.write_int_value("intervalCount", self.interval_count)
+        writer.write_str_value("lineItemId", self.line_item_id)
+        writer.write_str_value("organisation", self.organisation)
+        writer.write_str_value("stripePriceId", self.stripe_price_id)
+        writer.write_str_value("updatedAt", self.updated_at)
     
 

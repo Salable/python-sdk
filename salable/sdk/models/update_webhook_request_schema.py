@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .update_webhook_request_schema_events import UpdateWebhookRequestSchema_events
+    from .webhook_event import WebhookEvent
 
 @dataclass
 class UpdateWebhookRequestSchema(Parsable):
@@ -14,7 +14,7 @@ class UpdateWebhookRequestSchema(Parsable):
     # When true, new events are dropped until the webhook is enabled; dropped events are not replayed.
     disabled: Optional[bool] = None
     # The events property
-    events: Optional[list[UpdateWebhookRequestSchema_events]] = None
+    events: Optional[list[WebhookEvent]] = None
     # The name property
     name: Optional[str] = None
     # The url property
@@ -36,14 +36,14 @@ class UpdateWebhookRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_webhook_request_schema_events import UpdateWebhookRequestSchema_events
+        from .webhook_event import WebhookEvent
 
-        from .update_webhook_request_schema_events import UpdateWebhookRequestSchema_events
+        from .webhook_event import WebhookEvent
 
         fields: dict[str, Callable[[Any], None]] = {
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "disabled": lambda n : setattr(self, 'disabled', n.get_bool_value()),
-            "events": lambda n : setattr(self, 'events', n.get_collection_of_enum_values(UpdateWebhookRequestSchema_events)),
+            "events": lambda n : setattr(self, 'events', n.get_collection_of_enum_values(WebhookEvent)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "url": lambda n : setattr(self, 'url', n.get_str_value()),
         }

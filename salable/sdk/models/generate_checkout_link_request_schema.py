@@ -5,9 +5,9 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .generate_checkout_link_request_schema_card_prefill_preference import GenerateCheckoutLinkRequestSchema_cardPrefillPreference
-    from .generate_checkout_link_request_schema_discounts import GenerateCheckoutLinkRequestSchemaDiscounts
-    from .generate_checkout_link_request_schema_payment_method_collection import GenerateCheckoutLinkRequestSchema_paymentMethodCollection
+    from .card_prefill_preference import CardPrefillPreference
+    from .checkout_discount import CheckoutDiscount
+    from .payment_method_collection import PaymentMethodCollection
 
 @dataclass
 class GenerateCheckoutLinkRequestSchema(Parsable):
@@ -18,17 +18,17 @@ class GenerateCheckoutLinkRequestSchema(Parsable):
     # The cancelUrl property
     cancel_url: Optional[str] = None
     # The cardPrefillPreference property
-    card_prefill_preference: Optional[GenerateCheckoutLinkRequestSchema_cardPrefillPreference] = None
+    card_prefill_preference: Optional[CardPrefillPreference] = None
     # The collectBillingAddress property
     collect_billing_address: Optional[bool] = None
     # The collectShippingAddress property
     collect_shipping_address: Optional[bool] = None
     # A single Stripe coupon or promotion code to apply to the checkout session.
-    discounts: Optional[list[GenerateCheckoutLinkRequestSchemaDiscounts]] = None
+    discounts: Optional[list[CheckoutDiscount]] = None
     # The email property
     email: Optional[str] = None
     # Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-    payment_method_collection: Optional[GenerateCheckoutLinkRequestSchema_paymentMethodCollection] = None
+    payment_method_collection: Optional[PaymentMethodCollection] = None
     # The successUrl property
     success_url: Optional[str] = None
     # The trialPeriodDays property
@@ -50,24 +50,24 @@ class GenerateCheckoutLinkRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .generate_checkout_link_request_schema_card_prefill_preference import GenerateCheckoutLinkRequestSchema_cardPrefillPreference
-        from .generate_checkout_link_request_schema_discounts import GenerateCheckoutLinkRequestSchemaDiscounts
-        from .generate_checkout_link_request_schema_payment_method_collection import GenerateCheckoutLinkRequestSchema_paymentMethodCollection
+        from .card_prefill_preference import CardPrefillPreference
+        from .checkout_discount import CheckoutDiscount
+        from .payment_method_collection import PaymentMethodCollection
 
-        from .generate_checkout_link_request_schema_card_prefill_preference import GenerateCheckoutLinkRequestSchema_cardPrefillPreference
-        from .generate_checkout_link_request_schema_discounts import GenerateCheckoutLinkRequestSchemaDiscounts
-        from .generate_checkout_link_request_schema_payment_method_collection import GenerateCheckoutLinkRequestSchema_paymentMethodCollection
+        from .card_prefill_preference import CardPrefillPreference
+        from .checkout_discount import CheckoutDiscount
+        from .payment_method_collection import PaymentMethodCollection
 
         fields: dict[str, Callable[[Any], None]] = {
             "allowPromoCodes": lambda n : setattr(self, 'allow_promo_codes', n.get_bool_value()),
             "automaticTax": lambda n : setattr(self, 'automatic_tax', n.get_bool_value()),
             "cancelUrl": lambda n : setattr(self, 'cancel_url', n.get_str_value()),
-            "cardPrefillPreference": lambda n : setattr(self, 'card_prefill_preference', n.get_enum_value(GenerateCheckoutLinkRequestSchema_cardPrefillPreference)),
+            "cardPrefillPreference": lambda n : setattr(self, 'card_prefill_preference', n.get_enum_value(CardPrefillPreference)),
             "collectBillingAddress": lambda n : setattr(self, 'collect_billing_address', n.get_bool_value()),
             "collectShippingAddress": lambda n : setattr(self, 'collect_shipping_address', n.get_bool_value()),
-            "discounts": lambda n : setattr(self, 'discounts', n.get_collection_of_object_values(GenerateCheckoutLinkRequestSchemaDiscounts)),
+            "discounts": lambda n : setattr(self, 'discounts', n.get_collection_of_object_values(CheckoutDiscount)),
             "email": lambda n : setattr(self, 'email', n.get_str_value()),
-            "paymentMethodCollection": lambda n : setattr(self, 'payment_method_collection', n.get_enum_value(GenerateCheckoutLinkRequestSchema_paymentMethodCollection)),
+            "paymentMethodCollection": lambda n : setattr(self, 'payment_method_collection', n.get_enum_value(PaymentMethodCollection)),
             "successUrl": lambda n : setattr(self, 'success_url', n.get_str_value()),
             "trialPeriodDays": lambda n : setattr(self, 'trial_period_days', n.get_float_value()),
         }

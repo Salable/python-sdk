@@ -5,14 +5,14 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_webhook_request_schema_events import CreateWebhookRequestSchema_events
+    from .webhook_event import WebhookEvent
 
 @dataclass
 class CreateWebhookRequestSchema(Parsable):
     # The description property
     description: Optional[str] = None
     # The events property
-    events: Optional[list[CreateWebhookRequestSchema_events]] = None
+    events: Optional[list[WebhookEvent]] = None
     # The name property
     name: Optional[str] = None
     # The url property
@@ -34,13 +34,13 @@ class CreateWebhookRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_webhook_request_schema_events import CreateWebhookRequestSchema_events
+        from .webhook_event import WebhookEvent
 
-        from .create_webhook_request_schema_events import CreateWebhookRequestSchema_events
+        from .webhook_event import WebhookEvent
 
         fields: dict[str, Callable[[Any], None]] = {
             "description": lambda n : setattr(self, 'description', n.get_str_value()),
-            "events": lambda n : setattr(self, 'events', n.get_collection_of_enum_values(CreateWebhookRequestSchema_events)),
+            "events": lambda n : setattr(self, 'events', n.get_collection_of_enum_values(WebhookEvent)),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "url": lambda n : setattr(self, 'url', n.get_str_value()),
         }

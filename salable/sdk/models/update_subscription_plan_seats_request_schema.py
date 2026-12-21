@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .update_subscription_plan_seats_request_schema_proration import UpdateSubscriptionPlanSeatsRequestSchema_proration
+    from .proration import Proration
 
 @dataclass
 class UpdateSubscriptionPlanSeatsRequestSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class UpdateSubscriptionPlanSeatsRequestSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-    proration: Optional[UpdateSubscriptionPlanSeatsRequestSchema_proration] = None
+    proration: Optional[Proration] = None
     # The new seat quantity. Must be within the line item's minimum and maximum allowed quantities, and cannot be less than the number of current grantees on the group.
     quantity: Optional[float] = None
     
@@ -33,12 +33,12 @@ class UpdateSubscriptionPlanSeatsRequestSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_subscription_plan_seats_request_schema_proration import UpdateSubscriptionPlanSeatsRequestSchema_proration
+        from .proration import Proration
 
-        from .update_subscription_plan_seats_request_schema_proration import UpdateSubscriptionPlanSeatsRequestSchema_proration
+        from .proration import Proration
 
         fields: dict[str, Callable[[Any], None]] = {
-            "proration": lambda n : setattr(self, 'proration', n.get_enum_value(UpdateSubscriptionPlanSeatsRequestSchema_proration)),
+            "proration": lambda n : setattr(self, 'proration', n.get_enum_value(Proration)),
             "quantity": lambda n : setattr(self, 'quantity', n.get_float_value()),
         }
         return fields

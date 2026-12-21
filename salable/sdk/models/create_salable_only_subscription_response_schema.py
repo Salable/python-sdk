@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_salable_only_subscription_response_schema_data import CreateSalableOnlySubscriptionResponseSchemaData
+    from .subscription import Subscription
 
 @dataclass
 class CreateSalableOnlySubscriptionResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateSalableOnlySubscriptionResponseSchema(AdditionalDataHolder, Parsable
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateSalableOnlySubscriptionResponseSchemaData] = None
+    data: Optional[Subscription] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateSalableOnlySubscriptionResponseSchema(AdditionalDataHolder, Parsable
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_salable_only_subscription_response_schema_data import CreateSalableOnlySubscriptionResponseSchemaData
+        from .subscription import Subscription
 
-        from .create_salable_only_subscription_response_schema_data import CreateSalableOnlySubscriptionResponseSchemaData
+        from .subscription import Subscription
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateSalableOnlySubscriptionResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(Subscription)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

@@ -5,15 +5,15 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .cart_items import CartItems
-    from .update_cart_request_schema_currency import UpdateCartRequestSchema_currency
+    from .cart_item_update import CartItemUpdate
+    from .currency import Currency
 
 @dataclass
 class UpdateCartRequestSchema(Parsable):
     # The cartItems property
-    cart_items: Optional[list[CartItems]] = None
+    cart_items: Optional[list[CartItemUpdate]] = None
     # The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-    currency: Optional[UpdateCartRequestSchema_currency] = None
+    currency: Optional[Currency] = None
     # An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
     owner: Optional[str] = None
     
@@ -33,15 +33,15 @@ class UpdateCartRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .cart_items import CartItems
-        from .update_cart_request_schema_currency import UpdateCartRequestSchema_currency
+        from .cart_item_update import CartItemUpdate
+        from .currency import Currency
 
-        from .cart_items import CartItems
-        from .update_cart_request_schema_currency import UpdateCartRequestSchema_currency
+        from .cart_item_update import CartItemUpdate
+        from .currency import Currency
 
         fields: dict[str, Callable[[Any], None]] = {
-            "cartItems": lambda n : setattr(self, 'cart_items', n.get_collection_of_object_values(CartItems)),
-            "currency": lambda n : setattr(self, 'currency', n.get_object_value(UpdateCartRequestSchema_currency)),
+            "cartItems": lambda n : setattr(self, 'cart_items', n.get_collection_of_object_values(CartItemUpdate)),
+            "currency": lambda n : setattr(self, 'currency', n.get_enum_value(Currency)),
             "owner": lambda n : setattr(self, 'owner', n.get_str_value()),
         }
         return fields
@@ -55,7 +55,7 @@ class UpdateCartRequestSchema(Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_collection_of_object_values("cartItems", self.cart_items)
-        writer.write_object_value("currency", self.currency)
+        writer.write_enum_value("currency", self.currency)
         writer.write_str_value("owner", self.owner)
     
 

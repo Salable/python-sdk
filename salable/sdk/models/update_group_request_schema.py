@@ -6,12 +6,12 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
-    from .update_group_request_schema_grantees import UpdateGroupRequestSchemaGrantees
+    from .update_group_grantee import UpdateGroupGrantee
 
 @dataclass
 class UpdateGroupRequestSchema(Parsable):
     # The grantees property
-    grantees: Optional[list[UpdateGroupRequestSchemaGrantees]] = None
+    grantees: Optional[list[UpdateGroupGrantee]] = None
     # Deprecated: this property is no longer required and will be removed in the next API version.
     id: Optional[str] = None
     # The name property
@@ -33,12 +33,12 @@ class UpdateGroupRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_group_request_schema_grantees import UpdateGroupRequestSchemaGrantees
+        from .update_group_grantee import UpdateGroupGrantee
 
-        from .update_group_request_schema_grantees import UpdateGroupRequestSchemaGrantees
+        from .update_group_grantee import UpdateGroupGrantee
 
         fields: dict[str, Callable[[Any], None]] = {
-            "grantees": lambda n : setattr(self, 'grantees', n.get_collection_of_object_values(UpdateGroupRequestSchemaGrantees)),
+            "grantees": lambda n : setattr(self, 'grantees', n.get_collection_of_object_values(UpdateGroupGrantee)),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
         }

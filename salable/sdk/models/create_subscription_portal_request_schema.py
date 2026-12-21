@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .features import Features
+    from .portal_features import PortalFeatures
 
 @dataclass
 class CreateSubscriptionPortalRequestSchema(Parsable):
     # The portal features to enable for this session.
-    features: Optional[Features] = None
+    features: Optional[PortalFeatures] = None
     # The URL to redirect customers to after they have finished managing their subscription in the portal.
     return_url: Optional[str] = None
     
@@ -30,12 +30,12 @@ class CreateSubscriptionPortalRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .features import Features
+        from .portal_features import PortalFeatures
 
-        from .features import Features
+        from .portal_features import PortalFeatures
 
         fields: dict[str, Callable[[Any], None]] = {
-            "features": lambda n : setattr(self, 'features', n.get_object_value(Features)),
+            "features": lambda n : setattr(self, 'features', n.get_object_value(PortalFeatures)),
             "returnUrl": lambda n : setattr(self, 'return_url', n.get_str_value()),
         }
         return fields

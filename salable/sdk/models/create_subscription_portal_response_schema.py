@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchemaData
+    from .subscription_portal_link import SubscriptionPortalLink
 
 @dataclass
 class CreateSubscriptionPortalResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateSubscriptionPortalResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateSubscriptionPortalResponseSchemaData] = None
+    data: Optional[SubscriptionPortalLink] = None
     # The message property
     message: Optional[str] = None
     # The type property
@@ -35,12 +35,12 @@ class CreateSubscriptionPortalResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchemaData
+        from .subscription_portal_link import SubscriptionPortalLink
 
-        from .create_subscription_portal_response_schema_data import CreateSubscriptionPortalResponseSchemaData
+        from .subscription_portal_link import SubscriptionPortalLink
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateSubscriptionPortalResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(SubscriptionPortalLink)),
             "message": lambda n : setattr(self, 'message', n.get_str_value()),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }

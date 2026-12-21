@@ -14,6 +14,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 from warnings import warn
 
 if TYPE_CHECKING:
+    from ....models.boolean_string import BooleanString
     from ....models.error_response_body import ErrorResponseBody
     from ....models.get_plan_detail_schema import GetPlanDetailSchema
     from ....models.update_plan_request_schema import UpdatePlanRequestSchema
@@ -197,7 +198,7 @@ class PlansItemRequestBuilder(BaseRequestBuilder):
         
         expand: list[GetExpandQueryParameterType] = field(default_factory=list)
 
-        include_archived: Optional[bool] = None
+        include_archived: Optional[BooleanString] = None
 
     
     @dataclass

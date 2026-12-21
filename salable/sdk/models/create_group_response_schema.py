@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_group_response_schema_data import CreateGroupResponseSchemaData
+    from .group import Group
 
 @dataclass
 class CreateGroupResponseSchema(AdditionalDataHolder, Parsable):
@@ -13,7 +13,7 @@ class CreateGroupResponseSchema(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The data property
-    data: Optional[CreateGroupResponseSchemaData] = None
+    data: Optional[Group] = None
     # The type property
     type: Optional[str] = None
     
@@ -33,12 +33,12 @@ class CreateGroupResponseSchema(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_group_response_schema_data import CreateGroupResponseSchemaData
+        from .group import Group
 
-        from .create_group_response_schema_data import CreateGroupResponseSchemaData
+        from .group import Group
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateGroupResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(Group)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

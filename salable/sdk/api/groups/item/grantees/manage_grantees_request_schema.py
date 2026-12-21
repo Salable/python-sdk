@@ -5,21 +5,21 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .....models.manage_grantees_request_schema_add import ManageGranteesRequestSchemaAdd
-    from .....models.manage_grantees_request_schema_remove import ManageGranteesRequestSchemaRemove
-    from .....models.manage_grantees_request_schema_replace import ManageGranteesRequestSchemaReplace
+    from .....models.grantee_add import GranteeAdd
+    from .....models.grantee_remove import GranteeRemove
+    from .....models.grantee_replace import GranteeReplace
 
 @dataclass
 class ManageGranteesRequestSchema(ComposedTypeWrapper, Parsable):
     """
-    Composed type wrapper for classes ManageGranteesRequestSchemaAdd, ManageGranteesRequestSchemaRemove, ManageGranteesRequestSchemaReplace
+    Composed type wrapper for classes GranteeAdd, GranteeRemove, GranteeReplace
     """
-    # Composed type representation for type ManageGranteesRequestSchemaAdd
-    manage_grantees_request_schema_add: Optional[ManageGranteesRequestSchemaAdd] = None
-    # Composed type representation for type ManageGranteesRequestSchemaRemove
-    manage_grantees_request_schema_remove: Optional[ManageGranteesRequestSchemaRemove] = None
-    # Composed type representation for type ManageGranteesRequestSchemaReplace
-    manage_grantees_request_schema_replace: Optional[ManageGranteesRequestSchemaReplace] = None
+    # Composed type representation for type GranteeAdd
+    grantee_add: Optional[GranteeAdd] = None
+    # Composed type representation for type GranteeRemove
+    grantee_remove: Optional[GranteeRemove] = None
+    # Composed type representation for type GranteeReplace
+    grantee_replace: Optional[GranteeReplace] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> ManageGranteesRequestSchema:
@@ -31,15 +31,15 @@ class ManageGranteesRequestSchema(ComposedTypeWrapper, Parsable):
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
         result = ManageGranteesRequestSchema()
-        from .....models.manage_grantees_request_schema_add import ManageGranteesRequestSchemaAdd
+        from .....models.grantee_add import GranteeAdd
 
-        result.manage_grantees_request_schema_add = ManageGranteesRequestSchemaAdd()
-        from .....models.manage_grantees_request_schema_remove import ManageGranteesRequestSchemaRemove
+        result.grantee_add = GranteeAdd()
+        from .....models.grantee_remove import GranteeRemove
 
-        result.manage_grantees_request_schema_remove = ManageGranteesRequestSchemaRemove()
-        from .....models.manage_grantees_request_schema_replace import ManageGranteesRequestSchemaReplace
+        result.grantee_remove = GranteeRemove()
+        from .....models.grantee_replace import GranteeReplace
 
-        result.manage_grantees_request_schema_replace = ManageGranteesRequestSchemaReplace()
+        result.grantee_replace = GranteeReplace()
         return result
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
@@ -47,12 +47,12 @@ class ManageGranteesRequestSchema(ComposedTypeWrapper, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .....models.manage_grantees_request_schema_add import ManageGranteesRequestSchemaAdd
-        from .....models.manage_grantees_request_schema_remove import ManageGranteesRequestSchemaRemove
-        from .....models.manage_grantees_request_schema_replace import ManageGranteesRequestSchemaReplace
+        from .....models.grantee_add import GranteeAdd
+        from .....models.grantee_remove import GranteeRemove
+        from .....models.grantee_replace import GranteeReplace
 
-        if self.manage_grantees_request_schema_add or self.manage_grantees_request_schema_remove or self.manage_grantees_request_schema_replace:
-            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.manage_grantees_request_schema_add, self.manage_grantees_request_schema_remove, self.manage_grantees_request_schema_replace)
+        if self.grantee_add or self.grantee_remove or self.grantee_replace:
+            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.grantee_add, self.grantee_remove, self.grantee_replace)
         return {}
     
     def serialize(self,writer: SerializationWriter) -> None:
@@ -63,6 +63,6 @@ class ManageGranteesRequestSchema(ComposedTypeWrapper, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value(None, self.manage_grantees_request_schema_add, self.manage_grantees_request_schema_remove, self.manage_grantees_request_schema_replace)
+        writer.write_object_value(None, self.grantee_add, self.grantee_remove, self.grantee_replace)
     
 

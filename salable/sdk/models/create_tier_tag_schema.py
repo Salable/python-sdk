@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_tier_tag_schema_data import CreateTierTagSchemaData
+    from .tier_tag import TierTag
 
 @dataclass
 class CreateTierTagSchema(Parsable):
     # The data property
-    data: Optional[CreateTierTagSchemaData] = None
+    data: Optional[TierTag] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class CreateTierTagSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_tier_tag_schema_data import CreateTierTagSchemaData
+        from .tier_tag import TierTag
 
-        from .create_tier_tag_schema_data import CreateTierTagSchemaData
+        from .tier_tag import TierTag
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateTierTagSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(TierTag)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

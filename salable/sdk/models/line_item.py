@@ -1,18 +1,14 @@
 from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, ParseNode, SerializationWriter
+from kiota_abstractions.serialization import Parsable, ParseNode, SerializationWriter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .line_item_price_type import LineItem_priceType
-    from .line_item_token import LineItemToken
 
 @dataclass
-class LineItem(AdditionalDataHolder, Parsable):
-    # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    additional_data: dict[str, Any] = field(default_factory=dict)
-
+class LineItem(Parsable):
     # The allowChangingQuantity property
     allow_changing_quantity: Optional[bool] = None
     # The archivedAt property
@@ -45,8 +41,6 @@ class LineItem(AdditionalDataHolder, Parsable):
     slug: Optional[str] = None
     # The stripeProductId property
     stripe_product_id: Optional[str] = None
-    # The token property
-    token: Optional[LineItemToken] = None
     # The tokenExpiryDays property
     token_expiry_days: Optional[int] = None
     # The tokenId property
@@ -75,10 +69,8 @@ class LineItem(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .line_item_price_type import LineItem_priceType
-        from .line_item_token import LineItemToken
 
         from .line_item_price_type import LineItem_priceType
-        from .line_item_token import LineItemToken
 
         fields: dict[str, Callable[[Any], None]] = {
             "allowChangingQuantity": lambda n : setattr(self, 'allow_changing_quantity', n.get_bool_value()),
@@ -97,7 +89,6 @@ class LineItem(AdditionalDataHolder, Parsable):
             "priceType": lambda n : setattr(self, 'price_type', n.get_object_value(LineItem_priceType)),
             "slug": lambda n : setattr(self, 'slug', n.get_str_value()),
             "stripeProductId": lambda n : setattr(self, 'stripe_product_id', n.get_str_value()),
-            "token": lambda n : setattr(self, 'token', n.get_object_value(LineItemToken)),
             "tokenExpiryDays": lambda n : setattr(self, 'token_expiry_days', n.get_int_value()),
             "tokenId": lambda n : setattr(self, 'token_id', n.get_str_value()),
             "tokenQuantity": lambda n : setattr(self, 'token_quantity', n.get_int_value()),
@@ -130,12 +121,10 @@ class LineItem(AdditionalDataHolder, Parsable):
         writer.write_object_value("priceType", self.price_type)
         writer.write_str_value("slug", self.slug)
         writer.write_str_value("stripeProductId", self.stripe_product_id)
-        writer.write_object_value("token", self.token)
         writer.write_int_value("tokenExpiryDays", self.token_expiry_days)
         writer.write_str_value("tokenId", self.token_id)
         writer.write_int_value("tokenQuantity", self.token_quantity)
         writer.write_str_value("unitLabel", self.unit_label)
         writer.write_str_value("updatedAt", self.updated_at)
-        writer.write_additional_data_value(self.additional_data)
     
 

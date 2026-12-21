@@ -5,21 +5,21 @@ from kiota_abstractions.serialization import ComposedTypeWrapper, Parsable, Pars
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .update_subscription_items_request_schema_add import UpdateSubscriptionItemsRequestSchemaAdd
-    from .update_subscription_items_request_schema_remove import UpdateSubscriptionItemsRequestSchemaRemove
-    from .update_subscription_items_request_schema_replace import UpdateSubscriptionItemsRequestSchemaReplace
+    from .subscription_item_add import SubscriptionItemAdd
+    from .subscription_item_remove import SubscriptionItemRemove
+    from .subscription_item_replace import SubscriptionItemReplace
 
 @dataclass
 class UpdateSubscriptionItemsRequestSchema_items(ComposedTypeWrapper, Parsable):
     """
-    Composed type wrapper for classes UpdateSubscriptionItemsRequestSchemaAdd, UpdateSubscriptionItemsRequestSchemaRemove, UpdateSubscriptionItemsRequestSchemaReplace
+    Composed type wrapper for classes SubscriptionItemAdd, SubscriptionItemRemove, SubscriptionItemReplace
     """
-    # Composed type representation for type UpdateSubscriptionItemsRequestSchemaAdd
-    update_subscription_items_request_schema_add: Optional[UpdateSubscriptionItemsRequestSchemaAdd] = None
-    # Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemove
-    update_subscription_items_request_schema_remove: Optional[UpdateSubscriptionItemsRequestSchemaRemove] = None
-    # Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplace
-    update_subscription_items_request_schema_replace: Optional[UpdateSubscriptionItemsRequestSchemaReplace] = None
+    # Composed type representation for type SubscriptionItemAdd
+    subscription_item_add: Optional[SubscriptionItemAdd] = None
+    # Composed type representation for type SubscriptionItemRemove
+    subscription_item_remove: Optional[SubscriptionItemRemove] = None
+    # Composed type representation for type SubscriptionItemReplace
+    subscription_item_replace: Optional[SubscriptionItemReplace] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> UpdateSubscriptionItemsRequestSchema_items:
@@ -31,15 +31,15 @@ class UpdateSubscriptionItemsRequestSchema_items(ComposedTypeWrapper, Parsable):
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
         result = UpdateSubscriptionItemsRequestSchema_items()
-        from .update_subscription_items_request_schema_add import UpdateSubscriptionItemsRequestSchemaAdd
+        from .subscription_item_add import SubscriptionItemAdd
 
-        result.update_subscription_items_request_schema_add = UpdateSubscriptionItemsRequestSchemaAdd()
-        from .update_subscription_items_request_schema_remove import UpdateSubscriptionItemsRequestSchemaRemove
+        result.subscription_item_add = SubscriptionItemAdd()
+        from .subscription_item_remove import SubscriptionItemRemove
 
-        result.update_subscription_items_request_schema_remove = UpdateSubscriptionItemsRequestSchemaRemove()
-        from .update_subscription_items_request_schema_replace import UpdateSubscriptionItemsRequestSchemaReplace
+        result.subscription_item_remove = SubscriptionItemRemove()
+        from .subscription_item_replace import SubscriptionItemReplace
 
-        result.update_subscription_items_request_schema_replace = UpdateSubscriptionItemsRequestSchemaReplace()
+        result.subscription_item_replace = SubscriptionItemReplace()
         return result
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
@@ -47,12 +47,12 @@ class UpdateSubscriptionItemsRequestSchema_items(ComposedTypeWrapper, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .update_subscription_items_request_schema_add import UpdateSubscriptionItemsRequestSchemaAdd
-        from .update_subscription_items_request_schema_remove import UpdateSubscriptionItemsRequestSchemaRemove
-        from .update_subscription_items_request_schema_replace import UpdateSubscriptionItemsRequestSchemaReplace
+        from .subscription_item_add import SubscriptionItemAdd
+        from .subscription_item_remove import SubscriptionItemRemove
+        from .subscription_item_replace import SubscriptionItemReplace
 
-        if self.update_subscription_items_request_schema_add or self.update_subscription_items_request_schema_remove or self.update_subscription_items_request_schema_replace:
-            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.update_subscription_items_request_schema_add, self.update_subscription_items_request_schema_remove, self.update_subscription_items_request_schema_replace)
+        if self.subscription_item_add or self.subscription_item_remove or self.subscription_item_replace:
+            return ParseNodeHelper.merge_deserializers_for_intersection_wrapper(self.subscription_item_add, self.subscription_item_remove, self.subscription_item_replace)
         return {}
     
     def serialize(self,writer: SerializationWriter) -> None:
@@ -63,6 +63,6 @@ class UpdateSubscriptionItemsRequestSchema_items(ComposedTypeWrapper, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
-        writer.write_object_value(None, self.update_subscription_items_request_schema_add, self.update_subscription_items_request_schema_remove, self.update_subscription_items_request_schema_replace)
+        writer.write_object_value(None, self.subscription_item_add, self.subscription_item_remove, self.subscription_item_replace)
     
 

@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .get_currency_option_detail_schema_data import GetCurrencyOptionDetailSchemaData
+    from .currency_option_expanded import CurrencyOptionExpanded
 
 @dataclass
 class GetCurrencyOptionDetailSchema(Parsable):
     # The data property
-    data: Optional[GetCurrencyOptionDetailSchemaData] = None
+    data: Optional[CurrencyOptionExpanded] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class GetCurrencyOptionDetailSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .get_currency_option_detail_schema_data import GetCurrencyOptionDetailSchemaData
+        from .currency_option_expanded import CurrencyOptionExpanded
 
-        from .get_currency_option_detail_schema_data import GetCurrencyOptionDetailSchemaData
+        from .currency_option_expanded import CurrencyOptionExpanded
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(GetCurrencyOptionDetailSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(CurrencyOptionExpanded)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

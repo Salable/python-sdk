@@ -5,12 +5,12 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .create_api_key_response_schema_data import CreateApiKeyResponseSchemaData
+    from .api_key import ApiKey
 
 @dataclass
 class CreateApiKeyResponseSchema(Parsable):
     # The data property
-    data: Optional[CreateApiKeyResponseSchemaData] = None
+    data: Optional[ApiKey] = None
     # The type property
     type: Optional[str] = None
     
@@ -30,12 +30,12 @@ class CreateApiKeyResponseSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .create_api_key_response_schema_data import CreateApiKeyResponseSchemaData
+        from .api_key import ApiKey
 
-        from .create_api_key_response_schema_data import CreateApiKeyResponseSchemaData
+        from .api_key import ApiKey
 
         fields: dict[str, Callable[[Any], None]] = {
-            "data": lambda n : setattr(self, 'data', n.get_object_value(CreateApiKeyResponseSchemaData)),
+            "data": lambda n : setattr(self, 'data', n.get_object_value(ApiKey)),
             "type": lambda n : setattr(self, 'type', n.get_str_value()),
         }
         return fields

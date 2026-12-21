@@ -5,15 +5,15 @@ from kiota_abstractions.serialization import Parsable, ParseNode, SerializationW
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .proration import Proration
     from .update_subscription_items_request_schema_items import UpdateSubscriptionItemsRequestSchema_items
-    from .update_subscription_items_request_schema_proration import UpdateSubscriptionItemsRequestSchema_proration
 
 @dataclass
 class UpdateSubscriptionItemsRequestSchema(Parsable):
     # The list of plan changes to apply to the subscription. Maximum of 100 items per request.
     items: Optional[list[UpdateSubscriptionItemsRequestSchema_items]] = None
     # Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-    proration: Optional[UpdateSubscriptionItemsRequestSchema_proration] = None
+    proration: Optional[Proration] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> UpdateSubscriptionItemsRequestSchema:
@@ -31,15 +31,15 @@ class UpdateSubscriptionItemsRequestSchema(Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .proration import Proration
         from .update_subscription_items_request_schema_items import UpdateSubscriptionItemsRequestSchema_items
-        from .update_subscription_items_request_schema_proration import UpdateSubscriptionItemsRequestSchema_proration
 
+        from .proration import Proration
         from .update_subscription_items_request_schema_items import UpdateSubscriptionItemsRequestSchema_items
-        from .update_subscription_items_request_schema_proration import UpdateSubscriptionItemsRequestSchema_proration
 
         fields: dict[str, Callable[[Any], None]] = {
             "items": lambda n : setattr(self, 'items', n.get_collection_of_object_values(UpdateSubscriptionItemsRequestSchema_items)),
-            "proration": lambda n : setattr(self, 'proration', n.get_enum_value(UpdateSubscriptionItemsRequestSchema_proration)),
+            "proration": lambda n : setattr(self, 'proration', n.get_enum_value(Proration)),
         }
         return fields
     
