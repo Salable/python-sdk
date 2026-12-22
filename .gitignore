@@ -31,3 +31,10 @@ env/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Built by scripts/generate.sh from versions.json on every run
+specs/
+openapi.yaml
+salable/sdk/
+salable/_versions.py
+pinned-specs/
