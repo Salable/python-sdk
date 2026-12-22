@@ -14,15 +14,21 @@ from kiota_abstractions.request_information import RequestInformation
 from kiota_http.middleware.retry_handler import RetryHandler
 from kiota_http.middleware.user_agent_handler import UserAgentHandler
 
+import salable
 from salable import (
+    API_VERSIONS,
     DEFAULT_TIMEOUT,
-    PINNED_API_VERSION,
     ErrorResponseBody,
     Salable,
+    SalableBase,
     version,
 )
 from salable.sdk.api.products.products_request_builder import ProductsRequestBuilder
 from salable.sdk.models.create_product_request_schema import CreateProductRequestSchema
+
+# The hand-written tests use the plain client, which is API v1. test_every_built_version
+# covers the other versions in versions.json without naming any.
+API_VERSION = "v1"
 
 
 @pytest.fixture
@@ -45,14 +51,12 @@ def test_rejects_empty_api_key() -> None:
             Salable(api_key)
 
 
-def test_rejects_empty_api_version() -> None:
-    with pytest.raises(ValueError, match="api version is empty"):
-        Salable("key", version="  ")
+def test_rejects_version_argument() -> None:
+    with pytest.raises(TypeError):
+        Salable("key", version="v2")  # type: ignore[call-arg]
 
 
-async def test_default_client_sends_pinned_version(
-    open_client: Callable[..., Salable],
-) -> None:
+async def test_client_sends_its_version(open_client: Callable[..., Salable]) -> None:
     seen: dict[str, str] = {}
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -67,59 +71,9 @@ async def test_default_client_sends_pinned_version(
     client = open_client("secret-key", transport=httpx.MockTransport(handler))
     await client.api.products.get()
 
-    assert client.api_version == PINNED_API_VERSION
-    assert seen["version"] == PINNED_API_VERSION
+    assert client.api_version == API_VERSION
+    assert seen["version"] == API_VERSION
     assert seen["auth"] == "Bearer secret-key"
-
-
-async def test_version_sends_chosen_string(open_client: Callable[..., Salable]) -> None:
-    seen: dict[str, str] = {}
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        seen["version"] = request.headers.get("version", "")
-        seen["auth"] = request.headers.get("Authorization", "")
-        return httpx.Response(
-            200,
-            headers={"Content-Type": "application/json"},
-            json={"data": [], "hasMore": False},
-        )
-
-    client = open_client("secret-key", version="v2", transport=httpx.MockTransport(handler))
-    await client.api.products.get()
-
-    assert client.api_version == "v2"
-    assert seen["version"] == "v2"
-    assert seen["auth"] == "Bearer secret-key"
-
-
-async def test_two_clients_send_their_own_versions() -> None:
-    seen: list[tuple[str, str]] = []
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        seen.append(
-            (
-                request.headers.get("version", ""),
-                request.headers.get("Authorization", ""),
-            )
-        )
-        return httpx.Response(
-            200,
-            headers={"Content-Type": "application/json"},
-            json={"data": [], "hasMore": False},
-        )
-
-    transport = httpx.MockTransport(handler)
-    other = httpx.MockTransport(handler)
-    first = Salable("first-key", transport=transport)
-    second = Salable("second-key", version="v2", transport=other)
-    try:
-        await first.api.products.get()
-        await second.api.products.get()
-    finally:
-        await first.aclose()
-        await second.aclose()
-
-    assert seen == [("v1", "Bearer first-key"), ("v2", "Bearer second-key")]
 
 
 async def test_custom_http_client_sends_version_header() -> None:
@@ -135,14 +89,47 @@ async def test_custom_http_client_sends_version_header() -> None:
         )
 
     custom = httpx.AsyncClient(transport=httpx.MockTransport(handler))
-    client = Salable("secret-key", version="v2", http_client=custom)
+    client = Salable("secret-key", http_client=custom)
     try:
         await client.api.products.get()
     finally:
         await client.aclose()
 
-    assert seen["version"] == "v2"
+    assert seen["version"] == API_VERSION
     assert seen["auth"] == "Bearer secret-key"
+
+
+@pytest.mark.filterwarnings("ignore:Salable API:DeprecationWarning")
+async def test_every_built_version_has_an_entry_point_and_sends_its_own_header() -> None:
+    """Covers every version in versions.json without naming one."""
+    assert API_VERSIONS
+    clients = [
+        value
+        for value in vars(salable).values()
+        if isinstance(value, type) and issubclass(value, SalableBase) and value is not SalableBase
+    ]
+    assert len(clients) == len(API_VERSIONS)
+
+    for api_version in API_VERSIONS:
+        seen: dict[str, str] = {}
+
+        def handler(request: httpx.Request, seen: dict[str, str] = seen) -> httpx.Response:
+            seen["version"] = request.headers.get("version", "")
+            return httpx.Response(200, headers={"Content-Type": "application/json"}, json={})
+
+        # v1 is the plain client. Every later version is a factory on it.
+        create = Salable if api_version == "v1" else getattr(Salable, api_version)
+        client = create("secret-key", transport=httpx.MockTransport(handler))
+        try:
+            package = "salable.sdk" if api_version == "v1" else f"salable.sdk.{api_version}"
+            assert type(client) in clients
+            assert type(client.api).__module__ == f"{package}.api.api_request_builder"
+            await client.http_client.get("https://salable.app/api/products")
+        finally:
+            await client.aclose()
+
+        assert client.api_version == api_version
+        assert seen["version"] == api_version
 
 
 def test_rejects_invalid_base_url() -> None:
@@ -181,13 +168,13 @@ def test_version_falls_back_for_local_checkout(monkeypatch: pytest.MonkeyPatch) 
     def missing(name: str) -> str:
         raise PackageNotFoundError
 
-    monkeypatch.setattr("salable.metadata_version", missing)
+    monkeypatch.setattr("salable._base.metadata_version", missing)
     assert version() == "0.0.0"
 
-    monkeypatch.setattr("salable.metadata_version", lambda name: "dev-local")
+    monkeypatch.setattr("salable._base.metadata_version", lambda name: "dev-local")
     assert version() == "0.0.0"
 
-    monkeypatch.setattr("salable.metadata_version", lambda name: "v1.2.3")
+    monkeypatch.setattr("salable._base.metadata_version", lambda name: "v1.2.3")
     assert version() == "1.2.3"
 
 
@@ -225,7 +212,7 @@ async def test_products_list_sends_bearer_token_user_agent_and_query(
 
     client = open_client("secret-key", transport=httpx.MockTransport(handler))
     query = ProductsRequestBuilder.ProductsRequestBuilderGetQueryParameters(
-        limit=20,
+        limit="20",
         after="cursor-from-previous-page",
     )
     products = await client.api.products.get(
